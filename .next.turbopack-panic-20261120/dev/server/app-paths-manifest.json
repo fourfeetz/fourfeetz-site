@@ -1,0 +1,6 @@
+{
+  "/admin/insights/page": "app/admin/insights/page.js",
+  "/api/admin/posts/route": "app/api/admin/posts/route.js",
+  "/ko/[...segments]/page": "app/ko/[...segments]/page.js",
+  "/ko/insights/[slug]/page": "app/ko/insights/[slug]/page.js"
+}

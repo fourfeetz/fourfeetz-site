@@ -1,0 +1,16 @@
+{
+  "node": {
+    "00db952a6ae426d580cdd3bde96a9f3f5538f3b1d1": {
+      "workers": {
+        "app/admin/insights/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/insights/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/admin/insights/page.tsx [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "filename": "app/admin/insights/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "OuQvrpRbRsJgwXzW233FCc9aNLsAgZ9y1u1IqTctabg="
+}

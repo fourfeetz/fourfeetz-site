@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/PARK/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/fourfeetz/app/ko/layout.tsx"],"sourcesContent":["export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {\n  return children;\n}\n"],"names":["Layout","children"],"mappings":";;;;AAAe,SAASA,OAAO,EAAEC,QAAQ,EAA2C;IAClF,OAAOA;AACT"}}]
+}

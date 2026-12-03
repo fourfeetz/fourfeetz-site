@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/PARK/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/fourfeetz/app/admin/layout.tsx"],"sourcesContent":["import type { Metadata } from \"next\";\nexport const metadata: Metadata = { title: \"FourFeetz 관리자\", robots: { index: false, follow: false, noarchive: true, nocache: true } };\nexport default function AdminLayout({children}:{children:React.ReactNode}) { return <div className=\"min-h-screen bg-[#f7f0e7]\">{children}</div>; }\n"],"names":["metadata","title","robots","index","follow","noarchive","nocache","AdminLayout","children","className"],"mappings":";;;;;;;;AACO,MAAMA,WAAqB;IAAEC,OAAO;IAAiBC,QAAQ;QAAEC,OAAO;QAAOC,QAAQ;QAAOC,WAAW;QAAMC,SAAS;IAAK;AAAE;AACrH,SAASC,YAAY,EAACC,QAAQ,EAA4B;IAAI,qBAAO,8OAAC;QAAIC,WAAU;kBAA6BD;;;;;;AAAiB"}}]
+}
