@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { VideoPricingSection } from "@/components/korean/VideoPricingSection";
 
@@ -63,10 +62,22 @@ export default function PetCelebrationPage({ language }: { language: "ko" | "en"
           <p className="mt-5 text-sm leading-7 text-[#76685d]">{ko ? "99,000원부터 · 사진과 원하는 수령일을 먼저 상담해 주세요." : "Custom production · Contact us with photos and your preferred delivery date."}</p>
         </div>
         <figure className="mx-auto w-full max-w-[390px]">
-          <div className="relative aspect-[9/16] overflow-hidden rounded-[36px] border-8 border-white shadow-xl shadow-[#6f4e37]/15">
-            <Image src="/images/services/pet-celebration-garden.jpg" alt={ko ? "풍선과 케이크로 꾸민 햇살 가득한 정원에서 생일을 축하하는 푸들 컨셉 이미지" : "A poodle celebrating in a sunlit garden with balloons and a birthday cake"} fill priority sizes="(min-width: 1024px) 390px, 90vw" className="object-cover" />
+          <div className="overflow-hidden rounded-[36px] border-8 border-white bg-black shadow-xl shadow-[#6f4e37]/15">
+            <video
+              className="block aspect-[9/16] h-auto w-full object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/images/services/puppy-birthday-surprise-poster.jpg"
+              aria-label={ko ? "어린 웰시코기의 첫 생일 축하영상" : "A Puppy’s First Birthday celebration video"}
+            >
+              <source src="/videos/services/puppy-birthday-surprise-30s.mp4" type="video/mp4" />
+            </video>
           </div>
-          <figcaption className="mt-4 text-center text-sm leading-6 text-[#76685d]">{ko ? "AI 제작 컨셉 이미지 · 완성 영상은 준비 중입니다." : "AI concept artwork · Sample film in preparation."}</figcaption>
+          <figcaption className="mt-4 text-center text-sm leading-6 text-[#76685d]">
+            <span className="block font-bold text-[#6f4e37]">{ko ? "어린 웰시코기의 첫 생일" : "A Puppy’s First Birthday"}</span>
+            <span className="mt-1 block">{ko ? "케이크 축하부터 선물 놀이, 포근한 낮잠까지 이어지는 30초 생일 영상입니다." : "A 30-second birthday film that moves from cake celebrations to gift play and a cozy nap."}</span>
+          </figcaption>
         </figure>
       </div>
     </section>
