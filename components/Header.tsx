@@ -71,8 +71,8 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#e6d8c8] bg-[#fbf7f0]/90 backdrop-blur-xl print:hidden">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-6 py-4 xl:gap-4">
-        <Link href={homeHref} className="relative shrink-0 min-[1400px]:translate-x-[66px]">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-[clamp(0.75rem,1.5vw,1.5rem)] px-[clamp(1rem,2vw,2rem)] py-4">
+        <Link href={homeHref} className="relative shrink-0">
           <Image
             src="/images/ui/logos/fourfeetz-logo.png"
             alt="FourFeetz Studios"
@@ -83,7 +83,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex min-[1400px]:gap-[0.7cm]">
+        <nav aria-label="Primary navigation" className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-[clamp(0.75rem,calc(5vw-3rem),2rem)] xl:flex">
           {activeNavItems.map((item) => item.key === "personal" ? (
             <div key={item.href} className="group/menu relative py-2">
               <Link
