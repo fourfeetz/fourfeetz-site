@@ -57,7 +57,9 @@ export default function Header() {
   const memorialLabel = lang === "ko" ? "추모영상" : "Memorial Video";
   const celebrationHref = lang === "ko" ? "/ko/services/pet-celebration-video" : "/services/pet-celebration-video";
   const celebrationLabel = lang === "ko" ? "축하영상" : "Celebration Video";
-  const personalIsActive = isActive(personalHref) || isActive(memorialHref) || isActive(celebrationHref);
+  const mindHref = lang === "ko" ? "/ko/services/pet-mind" : "/services/pet-mind";
+  const mindLabel = lang === "ko" ? "멍냥마음" : "Pet Mind";
+  const personalIsActive = isActive(mindHref) || isActive(personalHref) || isActive(memorialHref) || isActive(celebrationHref);
   const videoLabel = lang === "ko" ? "영상 콘텐츠" : "Video Content";
   const videoToggleLabel = lang === "ko" ? "영상 콘텐츠 하위 메뉴" : "Video Content submenu";
   const videoIsActive = !personalIsActive && videoItems.some(({ href }) => isActive(href));
@@ -101,6 +103,9 @@ export default function Header() {
                   </Link>
                   <Link href={memorialHref} aria-current={pathname === memorialHref ? "page" : undefined} className="block rounded-xl px-4 py-3 text-sm font-bold text-[#6f4e37] transition hover:bg-white hover:text-[#2b2119] focus-visible:bg-white focus-visible:text-[#2b2119] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a67c52]">
                     {memorialLabel}
+                  </Link>
+                  <Link href={mindHref} aria-current={pathname === mindHref ? "page" : undefined} className="block rounded-xl px-4 py-3 text-sm font-bold text-[#6f4e37] transition hover:bg-white hover:text-[#2b2119] focus-visible:bg-white focus-visible:text-[#2b2119] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a67c52]">
+                    {mindLabel}
                   </Link>
                 </div>
               </div>
@@ -204,6 +209,9 @@ export default function Header() {
                   </Link>
                   <Link href={memorialHref} aria-current={pathname === memorialHref ? "page" : undefined} tabIndex={mobileOpen && mobilePersonalOpen ? 0 : -1} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold transition ${pathname === memorialHref ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70 hover:text-[#2b2119]"}`}>
                     {memorialLabel}
+                  </Link>
+                  <Link href={mindHref} aria-current={pathname === mindHref ? "page" : undefined} tabIndex={mobileOpen && mobilePersonalOpen ? 0 : -1} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold transition ${pathname === mindHref ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70 hover:text-[#2b2119]"}`}>
+                    {mindLabel}
                   </Link>
                 </div>
               </div>
