@@ -1,3 +1,4 @@
+import { petMindInsights, petMindSlugs } from "@/lib/petMindInsights";
 import type { Metadata } from "next";
 import {
   experienceProductionGuides,
@@ -24,6 +25,7 @@ export const newProductionGuideSlugs = [
   "seamless-loops-relaxing-ai-videos",
   ...experienceProductionGuideSlugs,
   ...studioWorkflowInsightSlugs,
+  ...petMindSlugs,
   ...recentProductionExperienceSlugs,
   ...petMemoryProductionExperienceSlugs,
   ...protofaceWorkflowInsightSlugs,
@@ -1263,6 +1265,7 @@ export const newProductionGuides = {
   ...existingProductionGuides,
   ...experienceProductionGuides,
   ...studioWorkflowInsights,
+  ...petMindInsights,
   ...recentProductionExperiences,
   ...petMemoryProductionExperiences,
   ...protofaceWorkflowInsights,
