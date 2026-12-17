@@ -42,7 +42,7 @@ export type NewProductionGuide = ProductionInsight & {
 
 type LocalizedCopy = Pick<
   NewProductionGuide,
-  "title" | "shortTitle" | "description" | "eyebrow" | "readTime" | "verdict" | "category" | "sections" | "faqs"
+  "title" | "seoTitle" | "shortTitle" | "description" | "eyebrow" | "readTime" | "verdict" | "category" | "sections" | "faqs"
 >;
 
 type GuideSeed = {
@@ -297,10 +297,11 @@ const guides: GuideSeed[] = [
     characters: ["HARU", "HUGO", "OLI"],
     en: {
       ...guideBasics,
+      seoTitle: "8 AI Video Glitches and How to Diagnose Them",
       title: "8 Common AI Video Generation Failures We Encountered",
       shortTitle: "8 Common AI Video Generation Failures We Encountered",
       description:
-        "Eight recurring AI video failures observed during FourFeetz production, with practical ways to identify the first broken layer before regenerating.",
+        "See how to spot sliding paws, changing characters and camera errors in AI videos. Use eight examples to decide what to fix before generating another clip.",
       readTime: "12 min read",
       verdict:
         "The fastest repair begins with a precise rejection reason. We separate body, identity, object, environment, camera and action failures instead of treating every weak result as a prompt problem.",

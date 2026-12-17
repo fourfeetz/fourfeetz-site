@@ -1,3 +1,4 @@
+import PetVideoExercise from "@/components/insights/PetVideoExercise";
 import Image from "next/image";
 import Link from "next/link";
 import { toolNewsInsights, type ToolNewsInsight } from "@/lib/toolNewsInsights";
@@ -156,6 +157,7 @@ export default function ToolNewsInsightArticle({ article }: { article: ToolNewsI
             </section>
           </div>
         </div>
+        <PetVideoExercise slug={article.slug} />
         <section className="border-t border-[#eadfce] bg-[#f2e8dc]/65 px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <div className="flex flex-wrap items-end justify-between gap-4">

@@ -70,5 +70,19 @@ export default function StoreProductPage({ product, language }: { product: Store
     <section className="border-y border-[#eadfce] bg-white px-6 py-20"><div className="mx-auto max-w-7xl"><h2 className="text-4xl font-black">{text.how}</h2><ol className="mt-8 grid gap-5 md:grid-cols-4">{text.howItems.map((item, index) => <li key={item} className="rounded-3xl bg-[#fbf7f0] p-6"><span className="text-sm font-black text-[#a67c52]">0{index + 1}</span><p className="mt-4 font-bold leading-7">{item}</p></li>)}</ol></div></section>
 
     <section className="px-6 py-20"><div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2"><article className="rounded-[28px] border border-[#eadfce] bg-white p-7"><AlertCircle className="text-[#a67c52]" /><h2 className="mt-4 text-3xl font-black">{text.before}</h2><ul className="mt-5 space-y-4 text-[#76685d]">{notices.map(item => <li key={item} className="flex gap-3"><Check className="mt-1 shrink-0" size={17} />{item}</li>)}</ul></article><article className="rounded-[28px] border border-[#eadfce] bg-white p-7"><ShieldCheck className="text-[#a67c52]" /><h2 className="mt-4 text-3xl font-black">{text.license}</h2><ul className="mt-5 space-y-4 text-[#76685d]">{text.licenseItems.map(item => <li key={item} className="flex gap-3"><Check className="mt-1 shrink-0" size={17} />{item}</li>)}</ul></article><article className="rounded-[28px] border border-[#eadfce] bg-white p-7"><Wrench className="text-[#a67c52]" /><h2 className="mt-4 text-3xl font-black">{text.support}</h2><p className="mt-5 leading-8 text-[#76685d]">{text.supportText}</p></article><article className="rounded-[28px] border border-[#eadfce] bg-white p-7"><CircleDollarSign className="text-[#a67c52]" /><h2 className="mt-4 text-3xl font-black">{text.refund}</h2><p className="mt-5 leading-8 text-[#76685d]">{text.refundText}</p><Link href={`${prefix}/refund-policy`} className="mt-5 inline-flex font-black text-[#6f4e37] underline underline-offset-4">{ko ? "전체 환불정책 보기" : "Read the full refund policy"}</Link></article></div><div className="mx-auto mt-10 flex max-w-7xl flex-wrap gap-3"><Link href={`${prefix}/store/support`} className="inline-flex min-h-12 items-center rounded-full bg-[#6f4e37] px-7 py-3.5 font-black text-white">{text.supportLink}</Link><Link href={`${prefix}/services#contact`} className="inline-flex min-h-12 items-center rounded-full border border-[#6f4e37]/40 bg-white px-7 py-3.5 font-black text-[#6f4e37]">{text.service}</Link></div></section>
+    {product.slug === "free-pet-video-prompt" && (
+      <section className="mx-auto max-w-4xl px-6 pb-16">
+        <h2 className="text-2xl font-bold">{ko ? "첫 영상 다음에 어떤 장면을 만들고 싶으세요?" : "What would you like to film next?"}</h2>
+        <p className="mt-3">{ko ? "무료 가이드로 한 장면을 완성한 뒤, 필요한 경우 유료 자료를 비교해 보세요." : "Try one scene with the free guide, then compare these optional paid packs."}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <Link className="rounded-2xl border border-[#decab6] bg-white p-5 font-bold underline underline-offset-4" href={`${prefix}/store/pet-video-starter-pack`}>
+            {ko ? "한 장면씩 연습하기 · 스타터 팩 한영 프롬프트 3종" : "Practice individual scenes with 3 Starter Pack prompts"}
+          </Link>
+          <Link className="rounded-2xl border border-[#decab6] bg-white p-5 font-bold underline underline-offset-4" href={`${prefix}/store/pet-creator-pack`}>
+            {ko ? "장면 이어 붙이기 · 크리에이터 팩 5컷 프로젝트 4개" : "Build a sequence with 4 five-shot Creator Pack projects"}
+          </Link>
+        </div>
+      </section>
+    )}
   </main>;
 }

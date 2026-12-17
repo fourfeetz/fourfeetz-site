@@ -1,3 +1,4 @@
+import PetVideoExercise from "@/components/insights/PetVideoExercise";
 import Image from "next/image";
 import Link from "next/link";
 import type { ProductionInsight, ProductionInsightSection } from "@/lib/productionInsights";
@@ -386,6 +387,7 @@ export default function ProductionInsightArticle({
                   : null}
               </div>
             ))}
+            {!isKorean && <PetVideoExercise slug={article.slug} />}
             <section id="faq" className="scroll-mt-28 border-t border-[#eadfce] py-16"><p className="text-xs font-black uppercase tracking-[0.22em] text-[#a67c52]">FAQ</p><h2 className="mt-3 text-3xl font-black text-[#2b2119] md:text-5xl">{labels.faqTitle}</h2><div className="mt-8 space-y-3">{article.faqs.map((faq) => <details key={faq.question} className="rounded-2xl border border-[#eadfce] bg-white p-5"><summary className="cursor-pointer font-black text-[#2b2119]">{faq.question}</summary><p className="mt-4 leading-7 text-[#665a50]">{faq.answer}</p></details>)}</div></section>
           </div>
         </div>

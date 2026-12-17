@@ -316,9 +316,9 @@ export const toolNewsInsights: Record<ToolNewsInsightSlug, ToolNewsInsight> = {
   "luma-ray-3-2-production-control": {
     slug: "luma-ray-3-2-production-control",
     title: "Luma Ray3.2 Pushes AI Video Toward the Post Pipeline: What the Specs Really Change",
-    shortTitle: "Luma Ray3.2 Multi-Keyframe, HDR & EXR",
+    shortTitle: "Luma Ray3.2 Keyframes, HDR and EXR Explained",
     description:
-      "Ray3.2 adds multi-keyframe direction, longer 1080p clips, HDR and EXR output, performance tracking and API access. Here is what those features could change—and what still requires a real production test.",
+      "Explore what Luma Ray3.2 keyframes, HDR and EXR could mean for shot planning and editing, plus a simple test for motion between two poses.",
     category: "AI Video",
     hero: "/images/insights/news/luma-ray-3-2-production-control.svg",
     publishedAt: "2026-07-27",
