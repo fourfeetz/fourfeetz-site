@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import StoreLandingPage from "@/components/store/StoreLandingPage";
 import { englishLanguageAlternates } from "@/lib/localization";
 
-const title = "AI Video Prompt Store | FourFeetz";
-const description = "Beginner and intermediate AI pet video prompt packs and practical guides from FourFeetz. Product files and checkout are currently in preparation.";
+const title = "AI Pet Video Prompts & Free PDF Guide | FourFeetz";
+const description = "Turn a dog or cat photo into an AI video. Start with a free PDF guide, then compare three starter prompts with the Creator Pack’s four five-shot projects.";
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,

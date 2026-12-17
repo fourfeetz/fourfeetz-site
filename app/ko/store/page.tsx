@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import StoreLandingPage from "@/components/store/StoreLandingPage";
 import { languageAlternates } from "@/lib/localization";
 
-const title = "AI 영상 프롬프트 스토어 | FourFeetz";
-const description = "직접 AI 반려동물 영상을 만들고 싶은 초급·중급 사용자를 위한 범용 프롬프트와 실전 가이드입니다. 상품 파일과 결제는 현재 준비 중입니다.";
+const title = "반려동물 AI 영상 프롬프트와 무료 PDF 가이드 | FourFeetz";
+const description = "강아지와 고양이 사진으로 첫 AI 영상을 만들어 보세요. 무료 PDF 입문 가이드부터 한영 프롬프트 3종이 담긴 스타터 팩, 5컷 영상용 크리에이터 팩까지 구성과 예시를 비교할 수 있습니다.";
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,
