@@ -148,7 +148,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } else if (section === "characters") {
     const item = characterDetails.find((entry) => entry.slug === slug); if (!item) return {};
     const koreanCharacter = koreanCharacters[slug];
-    title = `${koreanCharacter.displayName ?? item.name} ${koreanCharacter.species} | FourFeetz 캐릭터`; description = koreanCharacter.metaDescription; englishPath = `/characters/${slug}`; image = item.gallery[0]?.image ?? "/images/characters-hero-v2.png";
+    title = slug === "feni" ? "아기 사막여우 캐릭터 페니(FENI) | 성격과 이야기 | FourFeetz" : `${koreanCharacter.displayName ?? item.name} ${koreanCharacter.species} | FourFeetz 캐릭터`; description = koreanCharacter.metaDescription; englishPath = `/characters/${slug}`; image = item.gallery[0]?.image ?? "/images/characters-hero-v2.png";
   } else if (section === "music") {
     const item = getMusicTrack(slug); if (!item) return {};
     title = `${item.koreanTitle ?? item.title} | FourFeetz 음악`; description = koreanOrFallback(koreanMusicDescriptions, slug, "FourFeetz 오리지널 음악입니다."); englishPath = `/music/${slug}`; image = item.cover;

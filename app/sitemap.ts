@@ -1,3 +1,5 @@
+import { mediaUrl } from "@/lib/videoStructuredData";
+import { koreanShortTitles, koreanShortDescriptions, koreanFilmDescriptions } from "@/lib/koreanContent";
 import { toolSlugs } from "@/lib/creator-tools/calculations";
 import type { MetadataRoute } from "next";
 import { shorts } from "@/data/shorts";
@@ -28,10 +30,21 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const musicPages=musicTracks.filter(t=>!t.koreanOnly).map(t=>({url:`${baseUrl}/music/${t.slug}`,changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:al(`/music/${t.slug}`,`/ko/music/${t.slug}`)}}));
  const koreanOnlyMusicPages=musicTracks.filter(t=>t.koreanOnly).map(t=>({url:`${baseUrl}/ko/music/${t.slug}`,lastModified:t.updatedAt??t.publishedAt,changeFrequency:"monthly" as const,priority:0.7}));
  const videoText=(value:string)=>value.replace(/&(?!(?:#\d+|#x[\dA-Fa-f]+|amp|lt|gt|quot|apos);)/g,"&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;");
- const video=(title:string,thumbnail:string,description:string,content:string,publicationDate:string)=>[{title:videoText(title),thumbnail_loc:`${baseUrl}${thumbnail}`,description:videoText(description),content_loc:`${baseUrl}${content}`,publication_date:publicationDate}];
+ const video=(title:string,thumbnail:string,description:string,content:string,publicationDate:string)=>[{title:videoText(title),thumbnail_loc:`${baseUrl}${thumbnail}`,description:videoText(description),content_loc:mediaUrl(content),publication_date:publicationDate}];
  const filmPages=films.map(f=>({url:`${baseUrl}/works/${f.slug}`,lastModified:f.updatedAt??f.publishedAt,changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:al(`/works/${f.slug}`,`/ko/films/${f.slug}`)},videos:video(f.title,f.thumbnail,f.description,f.video,(f.uploadDate??f.publishedAt)!)}));
  const shortPages=shorts.filter(s=>!s.koreanOnly).map(s=>({url:`${baseUrl}/shorts/${s.slug}`,lastModified:s.updatedAt??s.publishedAt,changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:al(`/shorts/${s.slug}`,`/ko/shorts/${s.slug}`)},...(s.poster?{videos:video(s.title,s.poster,s.description,s.video,(s.uploadDate??s.publishedAt)!)}:{})}));
- const koreanPages=[...new Set(pairedPaths.values())].map(k=>{const e=[...pairedPaths.entries()].find(([,v])=>v===k)?.[0]??"";const i=k.startsWith("/ko/insights/")?publishedInsights.find(x=>`/ko/insights/${x.slug}`===k):undefined;return{url:`${baseUrl}${k}`,...(i?.updatedAt||i?.publishedAt?{lastModified:i.updatedAt??i.publishedAt}:{}),changeFrequency:k==="/ko"?("weekly" as const):("monthly" as const),priority:k==="/ko"?1:k.startsWith("/ko/insights/")?0.8:k.split("/").filter(Boolean).length===2?0.8:0.7,alternates:{languages:al(e,k)}}});
+ const localizedVideos = new Map<string, ReturnType<typeof video>>();
+ for (const s of shorts) {
+   const published = s.uploadDate ?? s.publishedAt;
+   if (!s.koreanOnly && s.poster && published) {
+     localizedVideos.set("/ko/shorts/" + s.slug, video(koreanShortTitles[s.slug] ?? s.title, s.poster, koreanShortDescriptions[s.slug] ?? s.description, s.video, published));
+   }
+ }
+ for (const film of films) {
+   const published = film.uploadDate ?? film.publishedAt;
+   if (published) localizedVideos.set("/ko/films/" + film.slug, video(film.title, film.thumbnail, koreanFilmDescriptions[film.slug] ?? film.description, film.video, published));
+ }
+ const koreanPages=[...new Set(pairedPaths.values())].map(k=>{const e=[...pairedPaths.entries()].find(([,v])=>v===k)?.[0]??"";const i=k.startsWith("/ko/insights/")?publishedInsights.find(x=>`/ko/insights/${x.slug}`===k):undefined;return{url:`${baseUrl}${k}`,videos:localizedVideos.get(k),...(i?.updatedAt||i?.publishedAt?{lastModified:i.updatedAt??i.publishedAt}:{}),changeFrequency:k==="/ko"?("weekly" as const):("monthly" as const),priority:k==="/ko"?1:k.startsWith("/ko/insights/")?0.8:k.split("/").filter(Boolean).length===2?0.8:0.7,alternates:{languages:al(e,k)}}});
  const koreanOnlyServicePages=petServiceSlugs.filter(slug=>slug!=="personal-pet-video").map(slug=>({url:`${baseUrl}/ko/services/${slug}`,lastModified:"2026-08-17",changeFrequency:"monthly" as const,priority:slug==="pet-video"?0.8:0.7}));
  const catMemorialPage={url:`${baseUrl}/ko/shorts/cat-memorial-video`,lastModified:"2026-11-03",changeFrequency:"monthly" as const,priority:0.8,images:[`${baseUrl}/images/shorts/cat-memorial/cat-in-pink-flower-field.png`,`${baseUrl}/images/shorts/cat-memorial/cat-with-guardian.png`],videos:video("고양이 추모영상 | 다시 만날 그날까지","/images/shorts/cat-memorial/cat-in-pink-flower-field.png","따뜻한 햇살과 꽃길 속에서 평화롭게 다시 만나는 순간을 담은 고양이 추모영상입니다.","/videos/shorts/cat-memorial/cat-memorial-video.mp4","2026-11-03T21:35:00+09:00")};
  const koreanOnlyInsightPages=Object.values(koreanMemorialInsights).map(article=>({url:`${baseUrl}/ko/insights/${article.slug}`,lastModified:article.updated,changeFrequency:"monthly" as const,priority:0.8}));

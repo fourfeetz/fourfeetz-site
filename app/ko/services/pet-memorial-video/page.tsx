@@ -20,9 +20,9 @@ import SyncedVideoPlayer from "@/components/SyncedVideoPlayer";
 import { languageAlternates } from "@/lib/localization";
 
 const pageUrl = "https://fourfeetz.com/ko/services/pet-memorial-video";
-const pageTitle = "반려동물 추모영상 제작 | 강아지·고양이 메모리얼 영상 | FourFeetz";
+const pageTitle = "반려동물 추모영상 제작 | 강아지·고양이 영상 예시와 가격 | FourFeetz";
 const pageDescription =
-  "반려동물 사진과 이야기를 바탕으로 강아지·고양이 추모영상을 제작합니다. 소중한 아이와의 추억을 맞춤 영상으로 간직하세요.";
+  "강아지와 고양이 사진 1~3장으로 추모영상 제작 상담을 시작하세요. 99,000원부터 제공하는 세 가지 구성과 영상 예시, 준비할 사진, 제작 기간을 확인하세요.";
 const socialImageUrl = "https://fourfeetz.com/images/services/pet-memorial-0914-cover.jpg";
 
 export const metadata: Metadata = {
@@ -236,13 +236,17 @@ export default function Page() {
               </Link>
 
               <p className="mt-4 text-sm text-[#8a8179]">
-                지금, 소중한 추억을 영상으로 남겨보세요.
+                사진 1~3장으로 상담 가능 · 99,000원부터
+              </p>
+              <p className="mt-3 flex flex-wrap gap-5 font-bold text-[#765139] underline underline-offset-4">
+                <a href="#memorial-sample">영상 예시 보기</a>
+                <a href="#memorial-prices">가격과 제작 기간 비교</a>
               </p>
             </div>
 
             <div className="mx-auto w-full max-w-[390px] lg:max-w-none">
               <div className="overflow-hidden rounded-[28px] border border-white/90 bg-black shadow-[0_24px_65px_rgba(91,62,38,.20)]">
-                <video
+                <video id="memorial-sample"
                   controls
                   playsInline
                   preload="metadata"
@@ -425,6 +429,7 @@ export default function Page() {
         </div>
       </section>
 
+      <div id="memorial-prices" className="scroll-mt-24" />
       <VideoPricingSection
         description="간단한 15초 추억 영상부터 여러 장면으로 구성된 스토리형 추모영상까지, 소중하게 남기고 싶은 기억에 맞춰 선택할 수 있습니다."
         ctaHref="#memorial-inquiry"

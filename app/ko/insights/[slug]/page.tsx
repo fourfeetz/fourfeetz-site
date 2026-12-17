@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!legacy) return {};
     const localized = localizeInsightArticle(legacy, "ko");
     const path = `/ko/insights/${slug}`;
-    return { title: { absolute: `${localized.title} | FourFeetz 인사이트` }, description: localized.description, robots: { index: false, follow: true }, alternates: { canonical: path }, openGraph: { type: "article", url: path, locale: "ko_KR", title: localized.title, description: localized.description, images: [legacy.image] }, twitter: { card: "summary_large_image", title: localized.title, description: localized.description, images: [legacy.image] } };
+    return { title: { absolute: `${localized.title} | FourFeetz 인사이트` }, description: localized.description, alternates: { canonical: path, languages: { ko: path, en: legacy.href, "x-default": path } }, openGraph: { type: "article", url: path, locale: "ko_KR", title: localized.title, description: localized.description, images: [legacy.image] }, twitter: { card: "summary_large_image", title: localized.title, description: localized.description, images: [legacy.image] } };
   }
   const path = `/ko/insights/${post.slug}`;
   return { title: { absolute: `${post.title} | FourFeetz 인사이트` }, description: post.summary, alternates: { canonical: path }, openGraph: { type: "article", url: path, locale: "ko_KR", title: post.title, description: post.summary, publishedTime: post.publishedAt ?? undefined, modifiedTime: post.updatedAt, images: post.heroImageUrl ? [{ url: post.heroImageUrl, alt: post.heroImageAlt ?? post.title }] : [] }, twitter: { card: "summary_large_image", title: post.title, description: post.summary, images: post.heroImageUrl ? [post.heroImageUrl] : [] } };

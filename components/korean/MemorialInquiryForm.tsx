@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { trackAction } from "@/lib/commerceEvents";
+import { useRef, useState, type FormEvent } from "react";
 
 const inquiryEmail = "fourfeetzstudio@gmail.com";
 const fieldClass = "rounded-2xl border border-[#d8c3ad] bg-[#fffdf8] px-4 py-3.5 outline-none transition focus:border-[#8b6548] focus:ring-2 focus:ring-[#a17859]/25";
@@ -13,6 +14,7 @@ function value(formData: FormData, name: string) {
 }
 
 export function MemorialInquiryForm() {
+  const started = useRef(false);
   const [errors, setErrors] = useState<FormErrors>({});
 
   function clearError(field: FieldName) {
@@ -72,11 +74,17 @@ export function MemorialInquiryForm() {
       "참고사항:",
       values.notes || "미입력",
     ].join("\n");
+    trackAction("memorial_email_intent");
     window.location.href = `mailto:${inquiryEmail}?subject=${encodeURIComponent(`[FourFeetz 추모영상 제작 상담] ${values.petName}`)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid gap-5 rounded-[30px] border border-[#ece3da] bg-[#fdfbf8] p-6 shadow-[0_8px_24px_rgba(80,57,37,.035)] md:grid-cols-2 md:p-9">
+    <form onFocus={() => {
+      if (!started.current) {
+        started.current = true;
+        trackAction("memorial_form_start");
+      }
+    }} noValidate onSubmit={handleSubmit} className="grid gap-5 rounded-[30px] border border-[#ece3da] bg-[#fdfbf8] p-6 shadow-[0_8px_24px_rgba(80,57,37,.035)] md:grid-cols-2 md:p-9">
       <Field label="보호자 이름" name="guardianName" required error={errors.guardianName} onChange={() => clearError("guardianName")} />
       <Field label="연락처" name="contact" type="tel" required error={errors.contact} onChange={() => clearError("contact")} />
       <Field label="반려동물 이름" name="petName" required error={errors.petName} onChange={() => clearError("petName")} />
@@ -100,8 +108,8 @@ export function MemorialInquiryForm() {
         {errors.privacy ? <p role="alert" className="mt-2 text-sm font-semibold text-[#a13f2f]">{errors.privacy}</p> : null}
       </div>
       <div className="md:col-span-2">
-        <button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#8b6548] px-7 py-4 font-bold text-white transition hover:bg-[#765237] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a17859] focus-visible:ring-offset-2">추모영상 제작 상담하기</button>
-        <p className="mt-3 text-sm leading-6 text-[#8a8179]">상담 신청을 누르면 이메일 작성창이 열립니다. 사진은 상담 안내에 따라 별도로 보내주세요.</p>
+        <button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#8b6548] px-7 py-4 font-bold text-white transition hover:bg-[#765237] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a17859] focus-visible:ring-offset-2">상담 이메일 작성하기</button>
+        <p className="mt-3 text-sm leading-6 text-[#8a8179]">이메일 앱에서 보내기를 눌러야 접수됩니다. 앱이 열리지 않으면 {inquiryEmail}으로 직접 문의해 주세요.</p>
       </div>
     </form>
   );

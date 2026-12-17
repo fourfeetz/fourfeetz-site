@@ -1,3 +1,10 @@
+import media from "./media-files.json";
+
+export function mediaUrl(path: string) {
+  const file = (media as Record<string, string>)[path];
+  return file ? "https://media.fourfeetz.com/" + file : absoluteSiteUrl(path);
+}
+
 const baseUrl = "https://fourfeetz.com";
 
 export function absoluteSiteUrl(path: string) {
@@ -44,7 +51,8 @@ export function createVideoStructuredData({
     thumbnailUrl: [absoluteSiteUrl(thumbnailUrl)],
     uploadDate,
     ...(videoDurationToIso8601(duration) ? { duration: videoDurationToIso8601(duration) } : {}),
-    contentUrl: absoluteSiteUrl(contentUrl),
+    contentUrl: mediaUrl(contentUrl),
+    mainEntityOfPage: absoluteSiteUrl(canonicalPath),
     ...(inLanguage ? { inLanguage } : {}),
     url: absoluteSiteUrl(canonicalPath),
   };

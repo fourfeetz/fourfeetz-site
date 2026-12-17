@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
     const access = createDownloadAccess(order.id, order.productId, "en", entitlement.expiresAt);
     await repository.createDownloadAccessToken(access.record);
     const downloadUrl = `/api/store/downloads/${orderNumber}`;
-    const response = NextResponse.json({ orderNumber, downloadUrl }, { headers: { "Cache-Control": "no-store" } });
+    const response = NextResponse.json({ orderNumber, downloadUrl, amountUsd: order.amount / 100, productId: order.productId }, { headers: { "Cache-Control": "no-store" } });
     response.cookies.set("ff_store_download", access.rawToken, {
       path: downloadUrl, httpOnly: true, sameSite: "strict", secure: request.nextUrl.protocol === "https:", expires: new Date(entitlement.expiresAt),
     });
