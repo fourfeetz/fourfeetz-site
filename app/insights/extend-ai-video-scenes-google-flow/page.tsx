@@ -8,7 +8,8 @@ const slug = "extend-ai-video-scenes-google-flow";
 
 export const metadata = {
   ...createNewProductionGuideMetadata(slug, "en"),
-  title: { absolute: "Extend AI Video Scenes in Google Flow | FourFeetz" },
+  title: { absolute: "How to Extend a Video in Google Flow Without a Jump Cut | FourFeetz" },
+  description: "Learn how to end your first clip on a stable frame, prompt the next movement with Extend, and decide when to use a separate shot instead.",
 };
 
 export default function Page() {

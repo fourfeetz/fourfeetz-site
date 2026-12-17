@@ -1,5 +1,6 @@
 "use client";
 
+import { trackPurchase } from "@/lib/commerceEvents";
 import { useState } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
@@ -21,6 +22,7 @@ export default function PayPalReturn({ token, sandbox }: { token: string | null;
       const result = await response.json();
       if (!response.ok || typeof result.downloadUrl !== "string") throw new Error();
       setDownloadUrl(result.downloadUrl);
+      if (!sandbox) void trackPurchase(result.orderNumber, result.amountUsd, "USD", result.productId);
     } catch {
       setError(true);
     } finally {

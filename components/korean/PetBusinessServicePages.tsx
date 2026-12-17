@@ -54,7 +54,7 @@ export function PetIndustryCards({ compact = false, onBusinessPage = false }: { 
             <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-[#f2e8dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#6f4e37]">
               <Image
                 src={service.image}
-                alt={service.imageAlt}
+                alt={service.imageAlt?.trim() || service.cardTitle + " 제작 예시"}
                 fill
                 sizes={compact ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"}
                 className="object-cover transition duration-300 group-hover:scale-[1.02]"
@@ -123,7 +123,7 @@ export function PetVideoLandingPage() {
           ].map((item, index) => (
             <article key={item.title} className={`${cardClass} grid overflow-hidden sm:grid-cols-[40%_1fr] sm:items-stretch`}>
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eee3d6] sm:aspect-auto sm:min-h-[190px]">
-                <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 40vw, 100vw" className="object-cover" />
+                <Image src={item.image} alt={item.alt?.trim() || item.title} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 40vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-col justify-center p-6 md:p-7">
                 <h3 className="flex items-center gap-3 text-xl font-black leading-tight text-[#2b2119] md:text-2xl"><span className="inline-grid size-8 shrink-0 place-items-center rounded-full bg-[#6f4e37] text-xs font-black text-white">0{index + 1}</span>{item.title}</h3>
@@ -264,7 +264,7 @@ function ServiceVisual({ service }: { service: PetIndustryService }) {
     <section className="border-y border-[#eadfce] bg-white px-6 py-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] border border-[#eadfce] bg-[#f2e8dc] shadow-xl">
-          <Image src={service.image} alt={service.imageAlt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <Image src={service.image} alt={service.imageAlt?.trim() || service.cardTitle + " 제작 예시"} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
           <span className="absolute bottom-4 left-4 rounded-full border border-[#e6d8c8] bg-white/95 px-4 py-2 text-sm font-black text-[#6f4e37] shadow-sm">{service.imageLabel}</span>
         </div>
         <div>
@@ -295,7 +295,7 @@ export function PetIndustryServicePage({ service }: { service: PetIndustryServic
           <HeroVideoPanel locale="ko" video={koreanHeroVideos.petBusiness} />
         ) : (
           <div className="relative aspect-[4/3] overflow-hidden rounded-[36px] border border-[#d8c3ad] bg-[#f2e8dc] shadow-2xl shadow-[#6f4e37]/15">
-            <Image src={service.image} alt={service.imageAlt} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            <Image src={service.image} alt={service.imageAlt?.trim() || service.cardTitle + " 제작 예시"} fill priority sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
             <span className="absolute bottom-4 left-4 rounded-full border border-[#e6d8c8] bg-white/95 px-4 py-2 text-sm font-black text-[#6f4e37] shadow-sm">{service.imageLabel}</span>
           </div>
         )}

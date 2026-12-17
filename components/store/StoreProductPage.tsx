@@ -46,6 +46,14 @@ export default function StoreProductPage({ product, language }: { product: Store
     description: product.shortDescription[language],
     image: `https://fourfeetz.com${product.image}`,
     sku: product.slug,
+    offers: {
+      "@type": "Offer",
+      url: `https://fourfeetz.com${prefix}/store/${product.slug}`,
+      priceCurrency: ko ? "KRW" : "USD",
+      price: ko ? product.priceKrw : product.priceUsd,
+      availability: freeDownloadEnabled || tossLiveEnabled || paypalMode === "live"
+        ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    },
     brand: { "@type": "Brand", name: "FourFeetz" },
   };
 

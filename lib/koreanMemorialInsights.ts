@@ -13,8 +13,8 @@ const dates = { published: "2026-10-23", updated: "2026-10-23" } as const;
 const serviceCta = {
   href: serviceHref,
   title: "소중한 아이의 이야기를 영상으로 남겨보세요",
-  description: "반려동물의 사진과 이야기를 바탕으로 세상에 하나뿐인 추모영상을 제작합니다.",
-  label: "반려동물 추모영상 제작 알아보기",
+  description: "선명한 사진 1~3장으로 상담을 시작할 수 있어요. 99,000원부터 시작하는 세 가지 구성과 완성 영상을 확인해 보세요.",
+  label: "추모영상 예시와 제작비 보기",
 } as const;
 
 export const koreanMemorialInsights: Record<KoreanMemorialInsightSlug, ProductionInsight> = {

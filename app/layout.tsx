@@ -50,6 +50,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang={language}>
+      <head><link rel="alternate" type="application/rss+xml" title="FourFeetz 인사이트" href="https://fourfeetz.com/rss.xml" /></head>
       <body className="font-sans">
         <LanguageProvider>
           <Header />

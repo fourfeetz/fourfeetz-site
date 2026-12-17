@@ -1,5 +1,6 @@
 "use client";
 
+import { trackPurchase } from "@/lib/commerceEvents";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { StoreLanguage } from "@/lib/store";
@@ -25,13 +26,17 @@ export default function CheckoutVerification({ language, paymentKey, orderId, am
       signal: controller.signal,
     }).then(async (response) => {
       if (!response.ok) { setState("failed"); return; }
-      setPayment(await response.json() as VerifiedPayment);
+      const verified = await response.json() as VerifiedPayment & { status: string };
+      setPayment(verified);
+      if (!sandbox && verified.status === "PAID") {
+        void trackPurchase(verified.orderNumber, verified.amount, verified.currency, verified.productName ?? "FourFeetz PDF");
+      }
       setState("paid");
     }).catch((error: unknown) => {
       if ((error as { name?: string }).name !== "AbortError") setState("failed");
     });
     return () => controller.abort();
-  }, [amount, language, orderId, paymentKey]);
+  }, [amount, language, orderId, paymentKey, sandbox]);
 
   const content = state === "verifying"
     ? { title: ko ? "결제 승인 확인 중" : "Verifying payment", body: ko ? "창을 닫지 마세요. 토스페이먼츠 승인 결과와 저장된 주문을 확인하고 있습니다." : "Please keep this page open while the provider result and stored order are verified." }

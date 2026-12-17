@@ -16,7 +16,7 @@ export default function InsightCard({
   const contentType = insightContentTypeLabels[article.contentType][language];
   const hasPortraitThumbnail = article.imageFit === "contain";
   const imageAlt =
-    article.imageAlt?.[language] ??
+    article.imageAlt?.[language]?.trim() ||
     `${article.title} ${language === "ko" ? "대표 이미지" : "thumbnail"}`;
 
   return (
