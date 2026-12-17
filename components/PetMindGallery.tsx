@@ -200,7 +200,7 @@ export default function Gallery({
         </aside>
         <dialog
           ref={dialog}
-          className="fixed m-auto w-[min(94vw,45dvh)] overflow-hidden rounded-2xl bg-black text-white backdrop:bg-black/80"
+          className="fixed m-auto w-[min(94vw,45dvh)] overflow-y-auto rounded-2xl bg-black text-white backdrop:bg-black/80"
           aria-label={current?.title}
           onClose={() => {
             setCurrent(null);
@@ -208,7 +208,19 @@ export default function Gallery({
               history.replaceState(null, "", location.pathname);
           }}
         >
-          <div className="flex items-center justify-between px-3 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 px-3 py-2 text-sm">
+            {current?.video && (
+              <a
+                href={`https://www.youtube.com/shorts/${current.video}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold underline"
+              >
+                {t("YouTube에서 보기", "Watch on YouTube")}
+                <ArrowUpRight aria-hidden="true" size={14} />
+                <span className="sr-only">{t("새 탭에서 열기", "Opens in a new tab")}</span>
+              </a>
+            )}
             <Link
               href={(ko ? "" : "/ko") + "/services/pet-mind#ep" + current?.id}
               className="font-bold underline"

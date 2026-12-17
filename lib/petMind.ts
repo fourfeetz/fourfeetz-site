@@ -42,7 +42,7 @@ const originals: Episode[] = [
     "GDuX6RQpFXQ",
     "Why the head tilt?",
     "A familiar toy has a name. Listen for the word that makes those ears perk up.",
-    "",
+    "xQ7oH2FeEPQ",
   ],
   [
     4,
@@ -52,7 +52,7 @@ const originals: Episode[] = [
     "LUBizwRkjes",
     "One hour, four seasons",
     "Mom goes out for an hour. At the front door, Lulu watches four seasons drift by.",
-    "",
+    "tOTSGBCrdFc",
   ],
   [
     5,
@@ -62,7 +62,7 @@ const originals: Episode[] = [
     "m2k0vHXbS4A",
     "Why cats make biscuits",
     "Momo kneads the blanket while Mom takes a break. Who will fall asleep first?",
-    "",
+    "qjSgUVcb8rU",
   ],
 ].map(([num, kind, kt, kd, kv, et, ed, ev]) => ({
   id: Number(num),
