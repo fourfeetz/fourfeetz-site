@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { workshops } from "@/lib/creator-tools/workshops";
 import ProtofaceBanner from "./ProtofaceBanner";
+import KoreanQuickGuide from "./KoreanQuickGuide";
 import Calculator from "./Calculator";
 import { creatorTools, type CreatorTool, type ToolLanguage } from "@/lib/creator-tools/content";
 
@@ -12,7 +13,12 @@ export function toolMetadata(tool: CreatorTool, language: ToolLanguage): Metadat
   const enPath = `/tools/${tool.slug}`;
   const koPath = `/ko${enPath}`;
   const path = ko ? koPath : enPath;
-  const title = `${copy.title} | ${ko ? "무료·로그인 없음" : "Free, No Signup"} | FourFeetz`;
+  const guide = ko && tool.slug !== "video-file-size-calculator";
+  const title = guide
+    ? tool.slug === "ai-video-cost-calculator"
+      ? "AI 영상 제작 비용 계산기 | 크레딧 예산 가이드와 재생성 실무 팁 | FourFeetz"
+      : "화면비·해상도 계산기 | 쇼츠 9:16 변환 가이드와 해상도 기준 | FourFeetz"
+    : `${copy.title} | ${ko ? "무료·로그인 없음" : "Free, No Signup"} | FourFeetz`;
   return {
     title: { absolute: title }, description: copy.description,
     alternates: { canonical: path, languages: { en: enPath, ko: koPath, "x-default": koPath } },
@@ -44,6 +50,7 @@ export default function ToolPage({ tool, language }: { tool: CreatorTool; langua
     <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-6"><Calculator key={tool.slug} slug={tool.slug} language={language} /><noscript><p className="mt-4 rounded-xl border border-[#d7c5b0] bg-white p-4">{ko ? "계산 기능을 사용하려면 JavaScript를 켜주세요. 아래 계산식과 예시는 JavaScript 없이도 읽을 수 있습니다." : "Enable JavaScript to use the calculator. The formulas and examples below remain readable without it."}</p></noscript></div>
     <section className="border-y border-[#eadfce] bg-white px-5 py-12 sm:px-6"><div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2"><div><h2 className="text-2xl font-black">{ko ? "사용 방법" : "How to use it"}</h2><ol className="mt-5 list-decimal space-y-4 pl-5 text-base leading-8 text-[#76685d]">{copy.steps.map(step => <li key={step} className="pl-1">{step}</li>)}</ol></div><div className="rounded-2xl bg-[#fbf7f0] p-6"><h2 className="text-2xl font-black">{ko ? "계산 예시" : "Worked example"}</h2><p className="mt-4 text-base leading-8 text-[#76685d]">{copy.example}</p></div></div></section>
     <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6"><h2 className="text-2xl font-black">{ko ? "계산식과 결과 읽는 법" : "Formula and assumptions"}</h2><p className="mt-4 max-w-4xl text-base leading-8 text-[#76685d]">{copy.formula}</p><ul className="mt-6 list-disc space-y-3 pl-5 text-base leading-8 text-[#76685d]">{copy.notes.map(note => <li key={note}>{note}</li>)}</ul></section>
+    {ko && <KoreanQuickGuide slug={tool.slug} />}
     <article className="mb-12 border-y border-[#eadfce] bg-white px-5 py-12 sm:px-6">
       <div className="mx-auto max-w-3xl">
         <p className="mb-3 text-sm font-bold tracking-widest text-[#824a24]">FourFeetz Studios · {ko ? "제작 실습" : "Production workshop"}</p>
