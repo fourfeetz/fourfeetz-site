@@ -1,4 +1,5 @@
 "use client";
+import PetMindShop from "@/components/PetMindShop";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
@@ -137,6 +138,7 @@ export default function Gallery({
         {!visible.length && (
           <p>{t("아직 공개된 영상이 없습니다.", "No episodes here yet.")}</p>
         )}
+        {ko && <PetMindShop />}
         <section className="mt-14 rounded-3xl bg-[#422e20] px-6 py-10 text-center text-white">
           <h2 className="text-2xl font-bold">
             {t(
