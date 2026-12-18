@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MarkdownContent from "@/components/blog/MarkdownContent";
@@ -39,5 +40,23 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   }
   const url = `${base}/ko/insights/${post.slug}`;
   const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.summary, inLanguage: "ko-KR", datePublished: post.publishedAt, dateModified: post.updatedAt, mainEntityOfPage: url, image: post.heroImageUrl ? [post.heroImageUrl] : undefined, author: { "@type": "Organization", name: "FourFeetz Studios" }, publisher: { "@type": "Organization", name: "FourFeetz Studios" } };
-  return <main className="mx-auto max-w-3xl px-6 py-16"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} /><p className="text-sm font-black text-[#a67c52]">{post.category} · {post.tags.join(" · ")}</p><h1 className="mt-4 text-5xl font-black leading-tight">{post.title}</h1><p className="mt-6 text-xl leading-8 text-[#76685d]">{post.summary}</p><p className="mt-4 text-sm text-[#76685d]">발행 {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("ko-KR") : ""} · 수정 {new Date(post.updatedAt).toLocaleDateString("ko-KR")}</p>{post.heroImageUrl ? <img src={post.heroImageUrl} alt={post.heroImageAlt ?? ""} className="mt-8 w-full rounded-3xl" /> : null}<article className="mt-12"><MarkdownContent markdown={post.published.markdown} /></article></main>;
+  const breadcrumbs = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "홈", item: base + "/ko" },
+      { "@type": "ListItem", position: 2, name: "인사이트", item: base + "/ko/insights" },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+  return <main className="mx-auto max-w-3xl px-6 py-16">
+    <nav aria-label="경로" className="mb-7 flex flex-wrap gap-2 text-sm font-bold text-[#725538]">
+      <Link href="/ko">홈</Link> / <Link href="/ko/insights">인사이트</Link> / <span aria-current="page">{post.title}</span>
+    </nav>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} /><p className="text-sm font-black text-[#a67c52]">{post.category} · {post.tags.join(" · ")}</p><h1 className="mt-4 text-5xl font-black leading-tight">{post.title}</h1><p className="mt-6 text-xl leading-8 text-[#76685d]">{post.summary}</p><p className="mt-4 text-sm text-[#76685d]">발행 {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("ko-KR") : ""} · 수정 {new Date(post.updatedAt).toLocaleDateString("ko-KR")}</p>{post.heroImageUrl ? <img src={post.heroImageUrl} alt={post.heroImageAlt ?? ""} className="mt-8 w-full rounded-3xl" /> : null}<article className="mt-12"><MarkdownContent markdown={post.published.markdown} /></article>
+    <nav aria-label="이어서 보기" className="mt-10 flex flex-wrap gap-5 border-t py-6 font-bold underline">
+      <Link href="/ko/insights">다른 제작 기록 보기</Link>
+      {slug === "ai-video-editing-checklist" && <Link href="/ko/tools/video-file-size-calculator">편집한 영상의 파일 용량 계산하기 →</Link>}
+    </nav>
+  </main>;
 }

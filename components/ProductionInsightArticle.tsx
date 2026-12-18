@@ -269,6 +269,11 @@ export default function ProductionInsightArticle({
   const contentType = classifyInsight(article.slug, "guides");
   const isStudioAnalysis = contentType === "studio-analysis";
   const labels = articleLabels[language];
+  const exerciseLink = [
+    { slugs: ["ai-pet-video-production-cost-guide", "pet-mind-lulu-narration", "repeatable-ai-video-workflow", "why-ai-video-production-fails"], tool: "ai-video-cost-calculator", label: isKorean ? "재생성 횟수에 따른 크레딧 비용 비교하기" : "Compare credit costs for different retry counts" },
+    { slugs: ["create-ai-shorts-9-16-from-start", "reframing-16-9-guide", "ai-storyboarding-guide"], tool: "aspect-ratio-calculator", label: isKorean ? "세로로 잘랐을 때 남는 화면 계산하기" : "Calculate how much of the frame survives a vertical crop" },
+    { slugs: ["animal-character-short-publishing-checklist", "pet-mind-momo-english-edit"], tool: "video-file-size-calculator", label: isKorean ? "내보내기 전 영상 용량 계산하기" : "Estimate the file size before export" },
+  ].find(item => item.slugs.includes(article.slug));
   const homePath = isKorean ? "/ko" : "/en";
   const insightsPath = isKorean ? "/ko/insights" : "/insights";
   const guidesPath = `${insightsPath}?group=guides`;
@@ -387,6 +392,7 @@ export default function ProductionInsightArticle({
                   : null}
               </div>
             ))}
+            {exerciseLink && <Link className="my-6 block rounded-xl bg-[#f2e8dc] p-5 font-bold underline" href={`${isKorean ? "/ko" : ""}/tools/${exerciseLink.tool}`}>{exerciseLink.label} →</Link>}
             {!isKorean && <PetVideoExercise slug={article.slug} />}
             <section id="faq" className="scroll-mt-28 border-t border-[#eadfce] py-16"><p className="text-xs font-black uppercase tracking-[0.22em] text-[#a67c52]">FAQ</p><h2 className="mt-3 text-3xl font-black text-[#2b2119] md:text-5xl">{labels.faqTitle}</h2><div className="mt-8 space-y-3">{article.faqs.map((faq) => <details key={faq.question} className="rounded-2xl border border-[#eadfce] bg-white p-5"><summary className="cursor-pointer font-black text-[#2b2119]">{faq.question}</summary><p className="mt-4 leading-7 text-[#665a50]">{faq.answer}</p></details>)}</div></section>
           </div>
