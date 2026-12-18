@@ -15,6 +15,8 @@ const productionRecordSlugs = new Set([
   "why-fourfeetz-starts-animal-shorts-first-shot",
   "pet-mind-lulu-narration",
   "pet-mind-momo-english-edit",
+  "pet-mind-motion-review",
+  "pet-mind-five-english-shorts",
   "dog-cat-comedy-short-production-notes",
   "pet-hotel-promo-video-production-notes",
   "protoface-real-production-experience",
