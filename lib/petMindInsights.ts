@@ -84,6 +84,7 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
     text: ko ? n + "편 보기" : "Watch episode " + n,
     href: base + "/services/pet-mind/ep" + n,
   });
+  const viewing = (...episodes: number[]) => episodes.map(n => watch(n).text).join(" · ");
   const title = motion
     ? ko ? "강아지의 고개가 너무 일찍 움직였다면? 멍냥마음 다섯 편의 동작 검수법" : "Did the dog tilt too soon? Reviewing motion in five Pet Mind shorts"
     : ko ? "멍냥마음 쇼츠 5편을 영어로 옮기며 발견한 자막과 로고 문제" : "Five Pet Mind shorts in English, from subtitle timing to a double logo";
@@ -113,54 +114,54 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
     sections: motion ? [
       {
         id: "cue", title: ko ? "1편과 3편에서 소리를 한 번씩 지워 보기" : "Mute the keys and the toy’s name",
-        paragraphs: ko ? [
+        paragraphs: (ko ? [
           "1편에서 강아지가 현관으로 향하는 구간을 무음으로 봅니다. 시선이 처음 바뀌는 순간에 멈추고 그 자리에 표시를 남깁니다. 이제 열쇠가 처음 부딪히는 소리를 찾아 두 표시의 순서를 비교해 보세요. 달리기 시작한 순간을 기준으로 잡으면 앞서 움직인 눈과 귀를 놓치기 쉽습니다.",
           "3편에서는 장난감 이름의 첫 음절을 표시합니다. 원본을 복제해 한쪽에서만 음성을 세 프레임 당겨 보세요. 초당 30프레임이라면 0.1초입니다. 두 버전을 정상 속도로 번갈아 보고 어느 쪽에서 말을 듣고 고개를 기울이는 것처럼 느껴지는지 고릅니다. 세 프레임은 차이를 듣기 위한 실험값입니다."
         ] : [
           "Play the doorway scene in episode one without sound. Stop at the first change in the dog’s gaze and drop a marker. Restore the audio and mark the first clink of the keys. Which comes first? Starting your review at the first running step can hide an earlier reaction in the eyes or ears.",
           "In episode three, mark the first syllable of the toy’s name. Duplicate the sequence and move the voice three frames earlier in one copy. At 30 frames per second that gives you a tenth of a second to compare. Alternate the two at normal speed. Keep the version where the dog seems to hear the word. The three frames simply make the difference easier to hear."
-        ], links: [watch(1), watch(3)],
+        ]).concat(viewing(1, 3)), links: [watch(1), watch(3)],
       },
       {
         id: "contact", title: ko ? "모모의 눈과 앞발에서 중간 프레임 찾기" : "Catch the middle of Momo’s blink and knead",
-        paragraphs: ko ? [
+        paragraphs: (ko ? [
           "2편에서 모모의 눈이 완전히 감기기 직전과 다시 뜨기 시작한 직후를 나란히 놓습니다. 눈꺼풀이 움직이는 동안 콧등의 무늬까지 옆으로 밀린다면 얼굴 전체가 흔들리는 것처럼 보입니다. 화면을 작게 줄여도 그 흔들림이 먼저 보이는지 확인합니다.",
           "5편에서는 한쪽 앞발만 따라갑니다. 발끝이 담요에 닿고, 천이 눌리고, 발이 들릴 때 주름이 돌아오는지 봅니다. 양발을 함께 보면 규칙적인 리듬에 가려 한쪽 발이 천을 통과하는 순간을 놓칠 수 있습니다. 반대쪽도 같은 순서로 살펴봅니다."
         ] : [
           "In episode two, compare the frame just before Momo’s eyes close with the first frame as they open. Watch the markings on the bridge of her nose. If they slide with the eyelids, the entire face can seem to wobble. Check again at phone size to see what draws your eye first.",
           "For episode five, follow one paw through a full press. Find contact, the dip in the blanket and the release of the fold as the paw lifts. The alternating rhythm can disguise a paw passing straight through the fabric. Replay the same interval following the other paw."
-        ], links: [watch(2), watch(5)],
+        ]).concat(viewing(2, 5)), links: [watch(2), watch(5)],
       },
       {
         id: "replace", title: ko ? "루루의 두 컷을 다시 만든 이유" : "Why we replaced two views of the door",
-        paragraphs: ko ? [
+        paragraphs: (ko ? [
           "4편 초안에서는 루루의 콧등 너머로 같은 문이 두 번 보였습니다. 두 장면의 순서를 뒤집어도 어느 쪽이 나중인지 구분하기 어려웠습니다. 앉아서 문을 보는 뒷모습 다음에 몸을 말고 누운 옆모습을 배치하자 자세만으로 시간이 흘렀다는 단서가 생겼습니다.",
           "비슷한 컷이 반복된다면 두 장면을 캡처해 순서를 바꿔 보세요. 기다림이 길어지는 이야기라면 일어나 앉는 순간이 귀가를 기대하는 신호처럼 읽힐 수도 있습니다. 먼저 두 자세의 순서를 정하고 필요한 구간만 영상으로 다시 만들면 됩니다."
         ] : [
           "Our first cut of episode four looked past Lulu’s nose at the same door twice. It was hard to tell which view came later. We replaced them with a rear view of Lulu sitting and a side view curled up by the door. The change of posture gave us a clock.",
           "Try reversing those two stills. A dog sitting up after lying down can look as though someone is about to return. Choose the order that tells your story before generating the missing motion. For Lulu we used moving shots for both replacements."
-        ], links: [watch(4)],
+        ]).concat(viewing(4)), links: [watch(4)],
       },
     ] : [
       {
         id: "source", title: ko ? "첫 두 편에서 발견한 작은 글씨" : "Trace the smaller mark in episodes one and two",
-        paragraphs: ko ? [
+        paragraphs: (ko ? [
           "첫 두 편의 소스에는 하단 중앙에 기존 로고가 남아 있었습니다. 그 위에 새 FourFeetz Studios 로고를 더하니 크기가 다른 두 줄이 생겼습니다. 이후 다섯 편의 하단 위치와 이미지를 통일하고 새 로고 크기를 처음보다 20% 줄였습니다.",
           "같은 작업을 한다면 먼저 편집 프로그램에서 로고 트랙을 끄고 밝은 바닥과 어두운 배경을 각각 찾아보세요. 작은 반투명 글씨는 배경에 따라 거의 사라집니다. 글씨가 계속 보이면 로고를 넣기 전 원본부터 찾습니다. 새 로고의 크기를 줄여도 원본에 들어간 글씨는 그대로 남습니다."
         ] : [
           "The source cuts for the first two episodes already carried a small mark at the bottom center. Adding our FourFeetz Studios artwork left two sizes of type on screen. We standardized the artwork and position across all five shorts and reduced the new mark to 80% of its initial size.",
           "Switch off the logo track and find a bright floor and a dark background in each source. Faint type can disappear against one of them. If the mark survives, go back to the export made before branding. Resizing the top layer leaves every pixel in the underlying picture untouched."
-        ], links: [watch(1), watch(2)],
+        ]).concat(viewing(1, 2)), links: [watch(1), watch(2)],
       },
       {
         id: "offset", title: ko ? "모모의 자막을 한꺼번에 옮길 수 없었던 이유" : "Measure three cue shifts before moving a subtitle track",
-        paragraphs: ko ? [
+        paragraphs: (ko ? [
           "5편의 첫 문장은 영어판이 0.2초 빠릅니다. 이 차이만 보고 모든 자막을 0.2초씩 당기면 앞발 클로즈업의 질문이 9.9초에 뜹니다. 영어판에서 질문이 시작되는 10.6초보다 0.7초 빠른 셈입니다.",
           "아래 표는 장면별 발화 시작점을 비교한 기록입니다. 첫 문장은 내용 자체가 바뀌어 두 언어의 같은 단어를 맞추기 어렵습니다. 반면 앞발이 크게 보이는 순간은 두 편집본에서 쉽게 찾을 수 있어 다시 맞추기 좋은 지점입니다."
         ] : [
           "The English opening starts 0.2 seconds earlier. Shift every Korean cue earlier by that amount and the question over the paw close-up appears at 9.9 seconds. The English question starts at 10.6 seconds. That leaves the viewer reading the question 0.7 seconds early.",
           "These markers compare the start of each spoken beat. The opening idea changed, so matching individual words there is awkward. The close-up of the paws gives both editors an unmistakable place to start timing again."
-        ],
+        ]).concat(viewing(5)),
         table: {
           title: ko ? "5편 발화 시작 시각과 차이(초)" : "Episode five cue starts and differences in seconds",
           headers: ko ? ["구간", "한국어", "영어", "영어−한국어"] : ["Beat", "Korean", "English", "EN − KO"],
@@ -173,13 +174,13 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
       },
       {
         id: "handoff", title: ko ? "다섯 편을 휴대폰에서 다시 보는 순서" : "A phone check for the five exported files",
-        paragraphs: ko ? [
+        paragraphs: (ko ? [
           "먼저 다섯 편을 무음으로 넘기며 첫 화면의 상단 문구와 하단 로고를 살펴봅니다. 편집 화면에서 숨겨 둔 트랙이 최종 파일에도 빠졌는지 확인하는 단계입니다. 두 번째에는 소리만 듣고 3편의 장난감 이름과 4편의 마지막 문장이 끝나는 곳에 표시합니다.",
           "마지막으로 화면을 켜고 3편에서는 단어를 듣는 순간과 고개가 기울어지는 순간을 비교합니다. 4편에서는 마지막 문장이 끝나기 전에 포옹이 잘리는지 확인합니다. 파일 이름 뒤에 언어와 버전을 붙이고, 수정할 때는 편 번호와 시간을 함께 남겨야 다른 언어의 같은 장면을 잘못 고치는 일을 줄일 수 있습니다."
         ] : [
           "Swipe through the five exported files muted. Check the top edge for stray episode labels and the bottom for a second logo. Then listen with the picture hidden. Mark the toy’s name in episode three and the end of the closing line in episode four.",
           "Bring the picture back. Does the tilt follow the word? Does the hug last through the final syllable? Put the language and revision in each filename and record the episode and time beside each correction. A note that just says “extend the hug” is easy to apply to the wrong language."
-        ], links: [watch(3), watch(4)],
+        ]).concat(viewing(3, 4)), links: [watch(3), watch(4)],
       },
     ],
     faqs: [motion ? {
