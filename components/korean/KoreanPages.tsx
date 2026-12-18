@@ -418,7 +418,7 @@ export function KoreanInsightDetail({ slug }: { slug: string }) {
         <nav aria-label="경로" className="text-sm font-bold text-[#8a7768]">
           <Link href="/ko">홈</Link><span className="px-2">/</span>
           <Link href="/ko/insights">인사이트</Link><span className="px-2">/</span>
-          <Link href={listing.href}>{listing.label}</Link>
+          <Link href={listing.href}>{listing.label}</Link><span className="px-2">/</span><span aria-current="page">{localized.title}</span>
         </nav>
         <p className="mt-10 text-sm font-black uppercase tracking-[0.28em] text-[#a67c52]">{contentTypeLabel} · {localized.category}</p>
         <h1 className="mt-4 text-5xl font-black leading-tight text-[#2b2119] md:text-7xl">{localized.title}</h1>
