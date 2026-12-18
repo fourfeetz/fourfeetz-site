@@ -1,3 +1,4 @@
+import { getKoreanInsightPath } from "@/lib/koreanInsightAvailability";
 import Image from "next/image";
 import Link from "next/link";
 import HeroIllustrationCard from "@/components/HeroIllustrationCard";
@@ -39,6 +40,11 @@ function newestFirst(left: VideoCard, right: VideoCard) {
 
 export default function VideosHub({ language, activeFilter }: VideosHubProps) {
   const isKorean = language === "ko";
+  const localInsight = (href: string) =>
+    isKorean && href.startsWith("/insights/")
+      ? getKoreanInsightPath(href.slice("/insights/".length))
+      : href;
+
   const basePath = isKorean ? "/ko/videos" : "/videos";
   const longFormVideos: VideoCard[] = films.map((film) => ({
     id: `film-${film.slug}`,
@@ -50,7 +56,7 @@ export default function VideosHub({ language, activeFilter }: VideosHubProps) {
     characters: [film.character],
     type: "long-form" as const,
     insightHref: film.relatedInsights?.[0]?.href
-      ? (isKorean ? `/ko${film.relatedInsights[0].href}` : film.relatedInsights[0].href)
+      ? localInsight(film.relatedInsights[0].href)
       : undefined,
     publishedAt: film.publishedAt,
   })).sort(newestFirst);
@@ -64,7 +70,7 @@ export default function VideosHub({ language, activeFilter }: VideosHubProps) {
     duration: short.duration,
     characters: short.characters ?? [],
     type: "shorts" as const,
-    insightHref: short.insight?.href ? (isKorean ? `/ko${short.insight.href}` : short.insight.href) : undefined,
+    insightHref: short.insight?.href ? localInsight(short.insight.href) : undefined,
     aspectRatio: short.aspectRatio,
     spokenLanguage: isKorean ? (short.koreanSpokenLanguage ?? short.spokenLanguage) : short.spokenLanguage,
     moods: isKorean ? (short.koreanMoods ?? short.moods) : short.moods,
@@ -181,7 +187,7 @@ export default function VideosHub({ language, activeFilter }: VideosHubProps) {
                 </p>
               ) : null}
               <span className="mt-6 text-sm font-black uppercase tracking-[0.18em] text-[#6f4e37]">{labels.view} →</span>
-              {video.insightHref ? <Link href={video.insightHref} className="pointer-events-auto relative z-20 mt-4 w-fit rounded-full border border-[#6f4e37]/40 bg-white px-4 py-2 text-sm font-black text-[#6f4e37] transition hover:border-[#6f4e37]">{labels.productionStory}</Link> : null}
+              {video.insightHref ? <Link href={video.insightHref} className="pointer-events-auto relative z-20 mt-4 w-fit rounded-full border border-[#6f4e37]/40 bg-white px-4 py-2 text-sm font-black text-[#6f4e37] transition hover:border-[#6f4e37]">{labels.productionStory}{isKorean && video.insightHref.startsWith("/insights/") ? " (영문)" : ""}</Link> : null}
             </div>
           </div>
         </article>
