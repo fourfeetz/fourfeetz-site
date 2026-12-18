@@ -37,6 +37,15 @@ export default function KoreanSalesHome({ newsSection }: { newsSection?: React.R
       <div><p className="text-sm font-black uppercase tracking-[.25em] text-[#a67c52]">FourFeetz Creative Studio</p><h1 className="mt-4 text-5xl font-black leading-[1.12] tracking-tight text-[#2b2119] md:text-7xl">사진 속 우리 아이를<br />특별한 이야기로 만들어드립니다</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[#76685d] md:text-xl">반려동물 맞춤 영상과 디지털 작품부터 반려동물 업체를 위한 감성 홍보 콘텐츠까지, FourFeetz가 사진과 이야기를 기억에 남는 장면으로 완성합니다.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/ko/services/personal-pet-video" aria-label="무료 상담받기" className={primary}>My Pet Story</Link><Link href="/ko/services/pet-video" className={secondary}>업체 홍보 콘텐츠 알아보기</Link><Link href="/ko/videos" className={secondary}>제작 사례 보기</Link></div></div>
       <HeroVideoPanel locale="ko" video={koreanHeroVideos.home} />
     </section>
+      <section className="bg-[#f5ebdf] px-6 py-9 text-[#352319]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5">
+          <div>
+            <p className="mb-2 text-sm font-black tracking-widest text-[#814622]">멍냥마음 · EP.04</p>
+            <h2 className="text-xl font-extrabold md:text-2xl"><Link className="hover:underline" href="/ko/services/pet-mind/ep4">루루가 기다린 한 시간은 왜 사계절로 흘렀을까요?</Link></h2>
+          </div>
+          <Link className="font-bold underline underline-offset-4" href="/ko/services/pet-mind">강아지와 고양이 이야기 전체 보기 →</Link>
+        </div>
+      </section>
 
     <section className="border-y border-[#eadfce] bg-white px-6 py-16"><div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
       <Link href="/ko/services/personal-pet-video" aria-label="My Pet Story 자세히 보기" className={`${card} group`}><Heart className="text-[#a67c52]" /><p className="mt-6 text-sm font-black text-[#a67c52]">개인 고객</p><h2 className="mt-2 text-3xl font-black text-[#2b2119]">My Pet Story</h2><p className="mt-4 leading-8 text-[#76685d]">생일·입양 기념, 일상의 추억과 추모를 위한 맞춤 영상·디지털 작품을 상담합니다.</p><span className="mt-6 inline-flex font-black text-[#6f4e37]">My Pet Story →</span></Link>

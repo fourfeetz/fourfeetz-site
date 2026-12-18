@@ -125,6 +125,12 @@ export default function Gallery({
               <p className="mt-2 text-sm leading-relaxed text-[#705b4a]">
                 {e.description}
               </p>
+              {e.id >= 1 && e.id <= 5 && (
+                <Link className="mt-3 inline-block text-sm font-bold text-[#803d19] underline underline-offset-4"
+                  href={prefix + "/services/pet-mind/ep" + e.id}>
+                  {t("행동 해설과 제작 노트 읽기 →", "Read the story and studio notes →")}
+                </Link>
+              )}
             </article>
           ))}
         </div>
