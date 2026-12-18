@@ -100,10 +100,10 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
     eyebrow: ko ? "FourFeetz 제작 기록" : "FourFeetz Production Record",
     category: ko ? "제작 기록" : "Production Notes",
     readTime: ko ? "3분" : "3 min read",
-    hero: motion ? "/pet-mind/story4.webp" : "/pet-mind/story5.webp",
+    hero: motion ? "/pet-mind/banner-ko.webp" : "/pet-mind/banner-en.webp",
     heroAlt: motion
-      ? ko ? "현관에서 기다리다 엄마 품에 안기는 루루" : "Lulu waiting by the door and finally in Mom’s arms"
-      : ko ? "담요를 누르는 모모의 앞발과 잠든 보호자" : "Momo’s paws on the blanket and her sleeping owner",
+      ? ko ? "햇살 아래 고개를 기울인 루루의 볼에 앞발을 댄 모모" : "Momo touches Lulu’s cheek as the puppy tilts her head"
+      : ko ? "영문 Pet Mind 시리즈 표지에서 소파에 나란히 기댄 루루와 모모" : "Lulu and Momo snuggling on the sofa in the English Pet Mind cover",
     tags: ["Pet Mind", "Shorts", motion ? "Motion" : "Localization"],
     keywords: [shortTitle, "Pet Mind", "FourFeetz"],
     tools: ["FFmpeg"], characters: ["Lulu", "Momo"],
