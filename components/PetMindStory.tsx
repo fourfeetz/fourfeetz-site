@@ -1,3 +1,4 @@
+import PetMindShop from "@/components/PetMindShop";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -61,6 +62,7 @@ export async function Story({ props, ko }: { props: StoryProps; ko: boolean }) {
           <p className="text-sm">{ko ? "행동 해설 참고 자료" : "Behavior reference"} · <a className="underline" href={source[1]}>{source[0]}</a></p>
         </div>
       </div>
+      {ko && <PetMindShop />}
       <nav className="mt-12 grid gap-3 border-t border-[#dbc5af] py-8 sm:grid-cols-2">
         {all.filter(e => e.id !== item.id).map(e => <Link key={e.id} className="rounded-xl bg-white px-5 py-4 font-bold hover:underline" href={home + "/ep" + e.id}>0{e.id} · {e[lang].title} →</Link>)}
       </nav>
