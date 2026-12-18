@@ -1,3 +1,5 @@
+import { episodes } from "@/lib/petMind";
+import { notes } from "@/lib/petMindNotes";
 import { mediaUrl } from "@/lib/videoStructuredData";
 import { koreanShortTitles, koreanShortDescriptions, koreanFilmDescriptions } from "@/lib/koreanContent";
 import { toolSlugs } from "@/lib/creator-tools/calculations";
@@ -50,6 +52,10 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const koreanOnlyInsightPages=Object.values(koreanMemorialInsights).map(article=>({url:`${baseUrl}/ko/insights/${article.slug}`,lastModified:article.updated,changeFrequency:"monthly" as const,priority:0.8}));
  const cmsInsightPages=(await listPublicPosts()).map(article=>({url:`${baseUrl}/ko/insights/${article.slug}`,lastModified:article.updatedAt,changeFrequency:"monthly" as const,priority:0.8}));
  const newsPages=[...newsArticles.flatMap(article=>{const alternates=englishNews.has(article.slug)?{alternates:{languages:al(`/news/${article.slug}`,`/ko/news/${article.slug}`)}}:{};return[{url:`${baseUrl}/ko/news/${article.slug}`,lastModified:article.updatedAt??article.publishedAt,changeFrequency:"weekly" as const,priority:0.7,...alternates},...(englishNews.has(article.slug)?[{url:`${baseUrl}/news/${article.slug}`,lastModified:article.updatedAt??article.publishedAt,changeFrequency:"weekly" as const,priority:0.7,...alternates}]:[])]})];
- const pages=[...staticPages,...insightPages,...filmPages,...shortPages,...musicPages,...koreanPages,...koreanOnlyMusicPages,...koreanOnlyServicePages,catMemorialPage,...koreanOnlyInsightPages,...cmsInsightPages,...newsPages];
+ const stories=(await episodes()).filter(e=>e.published && notes[e.id-1]).flatMap(e=>{
+   const path="/services/pet-mind/ep"+e.id;
+   return [path,"/ko"+path].map(p=>({url:baseUrl+p,alternates:{languages:al(path,"/ko"+path)}}));
+ });
+ const pages=[...stories,...staticPages,...insightPages,...filmPages,...shortPages,...musicPages,...koreanPages,...koreanOnlyMusicPages,...koreanOnlyServicePages,catMemorialPage,...koreanOnlyInsightPages,...cmsInsightPages,...newsPages];
  return NEWS_PUBLIC ? pages : pages.filter(({ url }) => url !== `${baseUrl}/news` && url !== `${baseUrl}/ko/news`);
 }

@@ -43,6 +43,15 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
   return (
     <main>
       <CinematicHero />
+      <section className="bg-[#f5ebdf] px-6 py-9 text-[#352319]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5">
+          <div>
+            <p className="mb-2 text-sm font-black tracking-widest text-[#814622]">Pet Mind · EP.04</p>
+            <h2 className="text-xl font-extrabold md:text-2xl"><Link className="hover:underline" href="/services/pet-mind/ep4">Why does one hour feel like four seasons for Lulu?</Link></h2>
+          </div>
+          <Link className="font-bold underline underline-offset-4" href="/services/pet-mind">Explore all dog and cat stories →</Link>
+        </div>
+      </section>
 
       <section className="px-6 py-20 md:py-24">
         <SectionHeader
