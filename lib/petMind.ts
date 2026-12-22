@@ -64,6 +64,16 @@ const originals: Episode[] = [
     "Momo kneads the blanket while Mom takes a break. Who will fall asleep first?",
     "qjSgUVcb8rU",
   ],
+  [
+    6,
+    "dog",
+    "강아지는 왜 내 옷 위에서 잘까?",
+    "푹신한 침대를 두고 지안의 니트 위에 누운 루루. 익숙한 냄새에는 어떤 의미가 있을까요?",
+    "xYEL-znyMO8",
+    "Why does my dog sleep on my clothes?",
+    "Lulu settles on Jian’s sweater instead of the dog bed. What might a familiar scent mean to a dog?",
+    "QBvlk-HwgSg",
+  ],
 ].map(([num, kind, kt, kd, kv, et, ed, ev]) => ({
   id: Number(num),
   animal: kind === "cat" ? "cat" : "dog",

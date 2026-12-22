@@ -84,5 +84,22 @@ export const notes = [
       "As one paw presses down, the other releases and the blanket springs back. If claws prick your lap, try a thick folded blanket. Notice which textures your cat chooses and whether kneading tends to happen before a nap.",
       "We kept Jian silent and let one narrator carry the scene. In Korean, 꾹꾹이 echoes the repeated little presses. In English, “making biscuits” invites you to picture dough being kneaded. Switch languages and listen to how each phrase fits the rhythm of the paws."
     ]
+  },
+  {
+    source: ["Horii et al. · The effects of everyday odors on behavior of dogs separated from their owners", "https://www.jstage.jst.go.jp/article/jabm/57/1/57_1/_article"],
+    ko: [
+      "강아지는 왜 내 옷 위에서 잘까?",
+      "푹신한 침대가 비어 있는데도 루루는 지안의 니트에 코를 묻고 잠듭니다. 보호자의 익숙한 냄새가 반려견에게 어떤 의미일 수 있는지 보여 주는 AI 창작 장면입니다. 2021년 건강한 반려견 12마리를 대상으로 한 연구에서는 보호자의 양말 냄새를 오래 탐색한 개가 그 주변에 더 오래 누워 있는 경향을 보였습니다. 다만 냄새 없는 면과 비교했을 때 전체 탐색 시간의 차이가 뚜렷하지 않았고, 더 잘 잔다거나 분리불안이 줄어든다는 사실까지 입증한 것은 아닙니다.",
+      "옷을 선택하는 모습을 관찰해 보세요",
+      "평소 강아지가 어떤 옷에 눕는지, 천의 부드러움이나 자리가 따뜻한지도 함께 살펴보세요. 옷 위에서 편안히 쉬는 행동만으로 분리불안을 판단할 필요는 없습니다. 혼자 있을 때 계속 짖거나 서성이는 모습이 반복된다면 수의사와 상담하세요. 천을 씹거나 삼키는 습관이 있는 반려견에게는 옷을 방치하지 마세요.",
+      "이번 편은 기존 1~4번 장면을 유지하고 HappyWan으로 다섯 번째 장면을 다시 만들었습니다. 최초 결과에서 손이 중복되어 보였기 때문에 지안의 얼굴을 화면 밖에 두고 루루와 니트의 연속성을 유지한 장면으로 교체했습니다. 엔딩 자막과 배경음악을 다시 맞춰 약 50.6초로 완성했으며, 영문판에는 영어 내레이션을 추가했습니다."
+    ],
+    en: [
+      "Why does my dog sleep on my clothes?",
+      "Lulu settles on Jian’s sweater while the dog bed sits empty. This AI-made story dramatizes what a familiar scent might mean to a dog. In a 2021 study involving 12 healthy pet dogs, those that spent longer investigating their owner’s sock also tended to lie near it for longer. Overall investigation time did not differ significantly from unscented cotton, however, and the study did not establish better sleep or reduced separation anxiety.",
+      "Watch which resting spot your dog chooses",
+      "Notice which clothes your dog chooses and whether the fabric is soft or the spot is warm. Resting comfortably on clothing alone does not indicate separation anxiety. If persistent barking or pacing occurs when your dog is alone, speak with your veterinarian. Keep clothing out of reach if your dog tends to chew or swallow fabric.",
+      "We retained the first four shots and regenerated the fifth in HappyWan. The initial result showed a duplicate hand, so we reframed the retake to keep Jian’s face out of view while preserving Lulu and the sweater. We retimed the closing captions and music for a final cut of about 50.6 seconds and added English narration to the English edition."
+    ]
   }
 ];
