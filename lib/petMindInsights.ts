@@ -268,12 +268,12 @@ export const petMindInsights = {
         "id": "average",
         "title": "한 컷만 다시 만들었다면 평균은 1.2회",
         "paragraphs": [
-          "앞 네 컷은 한 번씩, 마지막 컷만 두 번 만들었다고 가정해 보세요. 평균은 6 ÷ 5 = 1.2회입니다. 계산기는 정수만 받으므로 생성당 36크레딧, 장면당 10초로 두고 두 번 계산합니다. 먼저 장면 수 4와 시도 횟수 1을 넣으면 144크레딧, 다음으로 장면 수 1과 시도 횟수 2를 넣으면 72크레딧입니다. 두 사용량을 더하면 216크레딧입니다. 묶음 구매액은 합산하지 마세요.",
+          "앞 네 컷은 한 번씩, 마지막 컷만 두 번 만들었다고 가정해 보세요. 평균은 6 ÷ 5 = 1.2회입니다. 영상 제작 비용 계산기는 정수만 받으므로 생성당 36크레딧, 장면당 10초로 두고 두 번 계산합니다. 먼저 장면 수 4와 시도 횟수 1을 넣으면 144크레딧, 다음으로 장면 수 1과 시도 횟수 2를 넣으면 72크레딧입니다. 두 사용량을 더하면 216크레딧입니다. 묶음 구매액은 합산하지 마세요.",
           "모델을 바꾸면 계산도 달라집니다. 첫 다섯 번에 180을 썼고 새 모델의 화면에 48이 표시된다면 합계는 228입니다. 여기서 48은 계산 연습용 숫자입니다. 실제 작업에서는 새 모델의 생성 버튼 옆 단가를 기록하세요."
         ],
         "links": [
           {
-            "text": "영상 제작 비용 계산기에 입력하기",
+            "text": "영상 제작 비용 계산기",
             "href": "/ko/tools/ai-video-cost-calculator"
           }
         ]
@@ -382,12 +382,12 @@ export const petMindInsights = {
         "id": "average",
         "title": "One extra run means 1.2 attempts per shot",
         "paragraphs": [
-          "Suppose four shots take one run each and the fifth takes two. The average is 6 ÷ 5 = 1.2. The calculator accepts whole attempts. Set 36 credits per run and ten seconds per shot. Calculate four shots at one attempt each (144 credits), then one shot at two attempts (72 credits). Add the usage totals to get 216 credits. Keep pack purchases separate.",
+          "Suppose four shots take one run each and the fifth takes two. The average is 6 ÷ 5 = 1.2. The video cost calculator accepts whole attempts. Set 36 credits per run and ten seconds per shot. Calculate four shots at one attempt each (144 credits), then one shot at two attempts (72 credits). Add the usage totals to get 216 credits. Keep pack purchases separate.",
           "If a different model quotes 48 credits after the first five runs, the total becomes 228. The 48 is illustrative. Record the quote on the generation screen whenever the model changes."
         ],
         "links": [
           {
-            "text": "Try the cost calculator",
+            "text": "video cost calculator",
             "href": "/tools/ai-video-cost-calculator"
           }
         ]
