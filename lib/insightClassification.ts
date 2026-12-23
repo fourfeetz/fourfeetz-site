@@ -16,6 +16,7 @@ const productionRecordSlugs = new Set([
   "pet-mind-lulu-narration",
   "pet-mind-momo-english-edit",
   "pet-mind-motion-review",
+  "pet-mind-retake-budget",
   "pet-mind-sweater-retake",
   "pet-mind-five-english-shorts",
   "dog-cat-comedy-short-production-notes",

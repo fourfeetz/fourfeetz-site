@@ -384,6 +384,9 @@ export const musicTracks: MusicTrack[] = [
   },
   {
     slug: "porchlight-afternoon",
+    koreanMood: "집 앞에 잠시 머무는 하루의 느긋한 오후",
+    koreanProduction: "어쿠스틱 기타와 피아노에 가벼운 타악기를 더한 1분 길이의 곡입니다. 집 앞 풍경을 떠올리며 기타의 박자 사이로 주변 소리가 들어갈 여백을 들어 보세요. 같은 길이의 Ambient Version은 리듬을 덜 강조합니다. 두 버전의 첫 10초에 같은 장면을 떠올려 보면 걷는 모습과 가만히 쉬는 모습 중 어디에 더 잘 어울리는지 비교하기 좋습니다.",
+    koreanUsage: ["귀가 장면에서는 발걸음이 멈출 때 음악의 움직임도 자연스럽게 이어지는지 들어 보세요.", "현관에서 방 안으로 장면이 바뀔 때는 문 여는 소리가 묻히지 않는지 확인하세요.", "하루가 잠드는 장면처럼 움직임이 적을 때는 앰비언트 버전과 비교해 보세요."],
     title: "Porchlight Afternoon",
     artist: "FourFeetz Studios",
     category: "Original Soundtrack",

@@ -174,6 +174,12 @@ export const shorts: Short[] = [
   {
     id: "short-010",
     slug: "oli-peaceful-swim",
+    koreanProductionNotes: [
+      { label: "물 위에 뜬 몸과 물속의 발", value: "올리가 등을 대고 떠 있는 장면에서 가장 까다로웠던 부분은 물속의 다리였습니다. 얼굴에 시선을 두면 자연스러워 보여도 발만 따라가 보면 다리가 움직이는 방향이 어색한 순간이 있었습니다." },
+      { label: "반사와 실제 움직임 구별하기", value: "물결이 발끝을 가리는 순간을 기준으로 앞뒤를 비교합니다. 수면 아래로 들어간 발이 어느 위치에서 다시 나타나는지, 그사이 몸통이 얼마나 이동했는지 함께 보면 반사에 가려진 오류를 찾기 쉽습니다." },
+      { label: "마지막 장면을 늘리는 방법", value: "배영 자세와 헤엄치는 방향은 그대로 두고 카메라만 천천히 멀어지도록 장면 연장을 요청했습니다. 올리가 자세를 바꾸지 않아도 주변 물결이 넓게 보이면서 이야기를 마칠 여유가 생깁니다." },
+      { label: "29초를 두 번 보는 법", value: "처음에는 올리의 얼굴을 보고, 두 번째는 물과 몸이 맞닿는 선을 따라가 보세요. 세로 화면에서 올리가 작아질수록 물결이 차지하는 면적과 움직임의 인상이 어떻게 바뀌는지 비교해 보세요." },
+    ],
     type: "episode",
     title: "OLI’s Peaceful Swim",
     description: "OLI the little otter enjoys a calm swim, gently floating through the water in this relaxing FourFeetz short.",

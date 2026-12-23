@@ -6,6 +6,7 @@ export const petMindSlugs = [
   "pet-mind-motion-review",
   "pet-mind-five-english-shorts",
   "pet-mind-sweater-retake",
+  "pet-mind-retake-budget",
 ] as const;
 type Article = ProductionInsight & { heroAlt: string };
 const date = "2026-12-16";
@@ -200,6 +201,236 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
 }
 
 export const petMindInsights = {
+  "pet-mind-retake-budget": {
+  "ko": {
+    "slug": "pet-mind-retake-budget",
+    "title": "50초 쇼츠에 180크레딧이면 충분할까? 다섯 번째 컷을 다시 만들 때의 계산법",
+    "shortTitle": "50초 쇼츠의 재생성 예산 계산법",
+    "description": "멍냥마음 6편의 초기 예산을 예로 들어 10초짜리 다섯 컷에 필요한 크레딧과 한 컷을 다시 만들 때의 추가분을 계산합니다.",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "eyebrow": "FourFeetz Studio",
+    "category": "제작 기록",
+    "readTime": "2분",
+    "hero": "/pet-mind/retake-budget.svg",
+    "heroAlt": "36크레딧씩 다섯 번은 180, 한 번을 더하면 216크레딧",
+    "tags": [
+      "Pet Mind",
+      "Shorts",
+      "Budget"
+    ],
+    "keywords": [
+      "50초 쇼츠의 재생성 예산 계산법",
+      "FourFeetz"
+    ],
+    "tools": [
+      "FourFeetz"
+    ],
+    "characters": [
+      "Lulu"
+    ],
+    "recordBasis": "FourFeetz Studio의 멍냥마음 6편 초기 기획과 수정 기록을 바탕으로 계산했습니다. 180크레딧은 당시 승인한 한도입니다. 실제 최종 차감액은 확인하지 못했습니다.",
+    "verdict": "다섯 컷을 모두 첫 시도에 쓸 수 있다면 180크레딧으로 딱 맞습니다. 그런데 마지막 컷에서 지안의 손이 세 개로 보였습니다. 이때 예산표에 빠져 있던 항목이 드러났습니다. 한 컷을 다시 만들 여유가 전혀 없었습니다.",
+    "sections": [
+      {
+        "id": "unit",
+        "title": "영상 길이보다 먼저 생성 횟수를 셉니다",
+        "paragraphs": [
+          "첫 견적은 768p에서 10초 생성 한 번에 36크레딧이었습니다. 다섯 장면을 한 번씩 만들면 5 × 36 = 180입니다. 편집에서 마지막 장면을 6초만 쓰더라도 10초 단위로 결제했다면 남은 4초를 다른 장면의 생성 비용에서 뺄 수는 없습니다."
+        ],
+        "table": {
+          "title": "같은 단가가 유지된다고 가정한 예산표",
+          "headers": [
+            "다시 만든 횟수",
+            "전체 생성 횟수",
+            "예상 크레딧"
+          ],
+          "rows": [
+            [
+              "0",
+              "5",
+              "180"
+            ],
+            [
+              "1",
+              "6",
+              "216"
+            ],
+            [
+              "2",
+              "7",
+              "252"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "average",
+        "title": "한 컷만 다시 만들었다면 평균은 1.2회",
+        "paragraphs": [
+          "앞 네 컷은 한 번씩, 마지막 컷만 두 번 만들었다고 가정해 보세요. 계산기에 장면 수 5, 평균 시도 횟수 1.2, 생성당 크레딧 36을 입력합니다. 평균을 2로 입력하면 다섯 장면 모두를 두 번씩 만든 360크레딧으로 계산됩니다.",
+          "모델을 바꾸면 계산도 달라집니다. 첫 다섯 번에 180을 썼고 새 모델의 화면에 48이 표시된다면 합계는 228입니다. 여기서 48은 계산 연습용 숫자입니다. 실제 작업에서는 새 모델의 생성 버튼 옆 단가를 기록하세요."
+        ],
+        "links": [
+          {
+            "text": "영상 제작 비용 계산기에 입력하기",
+            "href": "/ko/tools/ai-video-cost-calculator"
+          }
+        ]
+      },
+      {
+        "id": "reserve",
+        "title": "한도가 고정돼 있다면 어떤 컷부터 만들까?",
+        "paragraphs": [
+          "이번 장면을 다시 기획한다면 지안의 손과 루루의 털, 니트 소매가 겹치는 컷부터 시험하겠습니다. 첫 결과를 보고 손을 화면 밖으로 옮길지, 앉은 자세를 바꿀지 결정할 수 있기 때문입니다.",
+          "180 안에서 한 번의 재시도를 남기려면 새로 만드는 컷은 네 개까지입니다. 네 컷이 모두 10초라면 새 영상은 최대 40초입니다. 남은 10초를 채울 기존 영상이 없다면 길이나 예산을 먼저 조정해야 합니다."
+        ],
+        "links": [
+          {
+            "text": "손과 니트 때문에 다시 만든 마지막 컷",
+            "href": "/ko/insights/pet-mind-sweater-retake"
+          },
+          {
+            "text": "멍냥마음 6편 완성본 보기",
+            "href": "/ko/services/pet-mind/ep6"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "216크레딧이 실제 제작비인가요?",
+        "answer": "216은 같은 가격으로 한 번 더 생성한 경우의 예시입니다. 실제 차감액은 모델별 사용 내역에서 확인하고, 충전 결제액과 구분해서 기록하세요."
+      }
+    ],
+    "related": [
+      {
+        "label": "Pet Mind",
+        "title": "손과 니트 때문에 다시 만든 마지막 컷",
+        "href": "/ko/insights/pet-mind-sweater-retake"
+      },
+      {
+        "label": "Pet Mind",
+        "title": "멍냥마음 6편 완성본 보기",
+        "href": "/ko/services/pet-mind/ep6"
+      }
+    ]
+  },
+  "en": {
+    "slug": "pet-mind-retake-budget",
+    "title": "Will 180 credits cover a 50-second short? Budgeting for a retake",
+    "shortTitle": "A retake budget for a 50-second short",
+    "description": "Use the original Pet Mind 6 plan to calculate the cost of five ten-second shots, then test what happens if the last shot needs a retake.",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "eyebrow": "FourFeetz Studio",
+    "category": "Production Notes",
+    "readTime": "2 min read",
+    "hero": "/pet-mind/retake-budget.svg",
+    "heroAlt": "Five runs at 36 credits cost 180. A sixth brings the estimate to 216.",
+    "tags": [
+      "Pet Mind",
+      "Shorts",
+      "Budget"
+    ],
+    "keywords": [
+      "A retake budget for a 50-second short",
+      "FourFeetz"
+    ],
+    "tools": [
+      "FourFeetz"
+    ],
+    "characters": [
+      "Lulu"
+    ],
+    "recordBasis": "Based on the original plan and revisions for Pet Mind 6. We approved a cap of 180 credits at the outset. The final debit was not verified.",
+    "verdict": "The plan fit exactly until a third hand appeared in the last shot. We had budgeted for every second of the story and left no room to try again.",
+    "sections": [
+      {
+        "id": "unit",
+        "title": "Count runs before seconds",
+        "paragraphs": [
+          "Our initial quote was 36 credits for a ten-second generation at 768p. Five runs use 180 credits. If you pay for a full run and keep only six seconds, the unused four seconds cannot pay for the next shot."
+        ],
+        "table": {
+          "title": "Estimates at a constant rate",
+          "headers": [
+            "Retakes",
+            "Total runs",
+            "Credits"
+          ],
+          "rows": [
+            [
+              "0",
+              "5",
+              "180"
+            ],
+            [
+              "1",
+              "6",
+              "216"
+            ],
+            [
+              "2",
+              "7",
+              "252"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "average",
+        "title": "One extra run means 1.2 attempts per shot",
+        "paragraphs": [
+          "Suppose four shots take one run each and the fifth takes two. Enter five shots, 1.2 attempts per shot and 36 credits per run. Entering two attempts would budget for ten runs, or 360 credits.",
+          "If a different model quotes 48 credits after the first five runs, the total becomes 228. The 48 is illustrative. Record the quote on the generation screen whenever the model changes."
+        ],
+        "links": [
+          {
+            "text": "Try the cost calculator",
+            "href": "/tools/ai-video-cost-calculator"
+          }
+        ]
+      },
+      {
+        "id": "reserve",
+        "title": "Which shot goes first under a hard cap?",
+        "paragraphs": [
+          "We would test the overlapping hand, fur and sleeve first. That gives us a chance to change the seated pose or frame the hand out before committing to the other shots.",
+          "Reserving one of five runs leaves four new shots, at most 40 seconds before trimming. If you lack another ten seconds of usable footage, revise the duration or the cap before generating."
+        ],
+        "links": [
+          {
+            "text": "See why the final shot needed another take",
+            "href": "/insights/pet-mind-sweater-retake"
+          },
+          {
+            "text": "Watch episode 6",
+            "href": "/services/pet-mind/ep6"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Was the final charge 216 credits?",
+        "answer": "216 models one extra run at the original rate. Check the usage history for actual debits and keep pack purchases separate."
+      }
+    ],
+    "related": [
+      {
+        "label": "Pet Mind",
+        "title": "See why the final shot needed another take",
+        "href": "/insights/pet-mind-sweater-retake"
+      },
+      {
+        "label": "Pet Mind",
+        "title": "Watch episode 6",
+        "href": "/services/pet-mind/ep6"
+      }
+    ]
+  }
+},
   "pet-mind-sweater-retake": {
   "ko": {
     "slug": "pet-mind-sweater-retake",
@@ -275,7 +506,7 @@ export const petMindInsights = {
         "answer": "오류가 컷 끝에만 있다면 먼저 잘라 보고 마지막 자막을 읽을 시간이 남는지 확인합니다. 이 장면에서는 앉은 자세와 니트 크기도 함께 맞춰야 해서 다섯 번째 컷 전체를 교체했습니다."
       }
     ],
-    "related": [
+    "related": [{"label":"Pet Mind","title":"다섯 컷의 재생성 예산 계산법","href":"/ko/insights/pet-mind-retake-budget"},
       {
         "label": "Pet Mind",
         "title": "멍냥마음 6편 보기",
@@ -362,7 +593,7 @@ export const petMindInsights = {
         "answer": "Try trimming an error at the edge of a shot and check the caption reading time. We replaced shot five because the pose and sweater scale also needed attention."
       }
     ],
-    "related": [
+    "related": [{"label":"Pet Mind","title":"Budgeting for retakes","href":"/insights/pet-mind-retake-budget"},
       {
         "label": "Pet Mind",
         "title": "Watch Pet Mind 6",
