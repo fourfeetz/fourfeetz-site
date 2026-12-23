@@ -5,6 +5,7 @@ export const petMindSlugs = [
   "pet-mind-momo-english-edit",
   "pet-mind-motion-review",
   "pet-mind-five-english-shorts",
+  "pet-mind-sweater-retake",
 ] as const;
 type Article = ProductionInsight & { heroAlt: string };
 const date = "2026-12-16";
@@ -191,6 +192,7 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
       answer: ko ? "장면 표시는 공유해도 좋습니다. 발화 순서가 달라지면 언어별로 자막 파일을 분리하고 각 음성에 맞춰 다시 읽어 봅니다." : "Share picture markers. Once the spoken order changes, keep separate subtitle files and read each against its own recording.",
     }],
     related: [
+      { label: "EP.006", title: ko ? "루루와 니트 장면을 다시 만든 이유" : "Retaking the sweater scene", href: base + "/insights/pet-mind-sweater-retake" },
       { label: "Pet Mind", title: ko ? "멍냥마음 전편 보기" : "All Pet Mind episodes", href: base + "/services/pet-mind" },
       { label: ko ? "제작 기록" : "Production record", title: motion ? (ko ? "루루의 기다림에 7초를 더한 이유" : "Seven more seconds for Lulu") : (ko ? "모모의 꾹꾹이 영어 대본" : "Momo’s English script"), href: base + "/insights/" + petMindSlugs[motion ? 0 : 1] },
     ],
@@ -198,6 +200,182 @@ function seriesNote(index: 2 | 3, lang: "ko" | "en"): Article {
 }
 
 export const petMindInsights = {
+  "pet-mind-sweater-retake": {
+  "ko": {
+    "slug": "pet-mind-sweater-retake",
+    "title": "손이 세 개로 보인 마지막 컷, 루루와 니트를 남긴 이유",
+    "shortTitle": "멍냥마음 6편의 마지막 컷 다시 만들기",
+    "description": "멍냥마음 6편에서 앞 네 컷을 살리고 마지막 장면만 다시 만든 과정입니다. 손목과 소매를 따라가며 오류를 찾고, 니트 크기와 앉은 자세를 비교하는 방법을 소개합니다.",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "eyebrow": "FourFeetz 제작 기록",
+    "category": "제작 기록",
+    "readTime": "2분",
+    "hero": "/pet-mind/ko6.webp",
+    "heroAlt": "멍냥마음 6편, 지안의 옷 위에 누운 루루",
+    "tags": [
+      "Pet Mind",
+      "Shorts",
+      "HappyWan"
+    ],
+    "keywords": [
+      "멍냥마음 6편의 마지막 컷 다시 만들기",
+      "FourFeetz",
+      "HappyWan"
+    ],
+    "tools": [
+      "HappyWan",
+      "H3 Nova"
+    ],
+    "characters": [
+      "Lulu",
+      "Jian"
+    ],
+    "recordBasis": "FourFeetz Studio가 멍냥마음 6편의 작업본과 수정 요청, 약 50.6초의 최종본을 바탕으로 작성했습니다.",
+    "verdict": "루루가 지안의 옷 위에서 잠든 장면입니다. 그런데 지안의 손이 세 개로 보였습니다. 다섯 번째 컷을 고치면서 손이 제대로 나온 버전도 그대로 쓸 수 없었습니다. 지안이 불편하게 앉아 있거나 앞 장면보다 니트가 커 보이면, 잠든 루루보다 그 차이가 먼저 눈에 들어왔기 때문입니다.",
+    "sections": [
+      {
+        "id": "cut",
+        "title": "네 번째 컷의 끝을 기준으로 삼기",
+        "paragraphs": [
+          "앞의 네 장면은 유지했습니다. 다섯 번째 장면에서 필요한 건 루루가 계속 편안히 쉬는 모습과 그 곁에 앉은 지안이었습니다. 얼굴까지 화면에 넣을 필요는 없었습니다. 지안의 얼굴을 화면 밖에 두고 루루와 니트가 함께 보이는 구도로 범위를 좁혔습니다.",
+          "비슷한 장면을 만들 때는 앞 컷의 마지막 화면을 옆에 띄워 보세요. 루루의 앞발을 기준으로 니트가 어느 쪽으로 얼마나 더 나와 있는지 보면 카메라와 피사체의 거리가 달라져도 옷 크기를 비교하기 쉽습니다."
+        ]
+      },
+      {
+        "id": "review",
+        "title": "손가락을 세기 전에 소매를 따라가 보세요",
+        "paragraphs": [
+          "손이 털이나 옷에 가려질 때는 화면에 손 하나만 보이는 게 자연스러울 수도 있습니다. 손이 사라지기 직전, 가려진 순간, 다시 나온 직후의 세 화면을 차례로 비교해 보세요."
+        ],
+        "steps": [
+          "어깨에서 팔꿈치, 소매 끝까지 시선을 옮기며 양팔을 따로 봅니다.",
+          "소매가 끝나는 위치와 손목이 시작하는 위치를 맞춰 봅니다. 천 위에 주인 없는 손이 남는지 살핍니다.",
+          "정상 속도로 돌아와 몸의 무게가 어디에 실리는지 봅니다. 손을 짚지 않고도 같은 자세를 유지할 수 있을지 직접 앉아 보면 어색한 부분을 찾기 쉽습니다."
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "다시 만든 한 컷을 앞 장면과 이어 보기",
+        "paragraphs": [
+          "H3 Nova에서도 다시 생성해 본 뒤 최종본에는 HappyWan으로 새로 만든 장면을 넣었습니다. 한 장면에서 내린 선택이라 모델 전체의 성능 차이로 해석하기는 어렵습니다. 편집에서는 마지막 자막과 음악이 끝나는 시점을 새 장면에 맞췄습니다.",
+          "완성본의 마지막 두 장면을 처음에는 소리 없이 보세요. 장면이 바뀔 때 루루의 몸과 니트 가장자리 사이의 간격을 살핍니다. 두 번째는 소리를 켜고 마지막 문장을 읽은 뒤 루루에게 시선을 돌릴 시간이 있는지 확인해 보세요."
+        ],
+        "links": [
+          {
+            "text": "루루의 니트 편 완성 영상 보기",
+            "href": "/ko/services/pet-mind/ep6"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "손이 잘못 나온 부분만 잘라 내면 안 될까요?",
+        "answer": "오류가 컷 끝에만 있다면 먼저 잘라 보고 마지막 자막을 읽을 시간이 남는지 확인합니다. 이 장면에서는 앉은 자세와 니트 크기도 함께 맞춰야 해서 다섯 번째 컷 전체를 교체했습니다."
+      }
+    ],
+    "related": [
+      {
+        "label": "Pet Mind",
+        "title": "멍냥마음 6편 보기",
+        "href": "/ko/services/pet-mind/ep6"
+      },
+      {
+        "label": "FourFeetz",
+        "title": "반려동물 동작 검수법",
+        "href": "/ko/insights/pet-mind-motion-review"
+      }
+    ]
+  },
+  "en": {
+    "slug": "pet-mind-sweater-retake",
+    "title": "Three hands in the last shot: keeping Lulu and the sweater in frame",
+    "shortTitle": "Retaking the final shot of Pet Mind 6",
+    "description": "How we kept four shots and replaced the fifth in Pet Mind 6. Follow a sleeve to check a hand, compare sweater scale and review the seated pose.",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "eyebrow": "FourFeetz Production Record",
+    "category": "Production Notes",
+    "readTime": "2 min read",
+    "hero": "/pet-mind/en6.webp",
+    "heroAlt": "Lulu on Jian’s sweater in Pet Mind 6",
+    "tags": [
+      "Pet Mind",
+      "Shorts",
+      "HappyWan"
+    ],
+    "keywords": [
+      "Retaking the final shot of Pet Mind 6",
+      "FourFeetz",
+      "HappyWan"
+    ],
+    "tools": [
+      "HappyWan",
+      "H3 Nova"
+    ],
+    "characters": [
+      "Lulu",
+      "Jian"
+    ],
+    "recordBasis": "FourFeetz Studio drew on the revision notes, working cuts and 50.6-second release of episode 6.",
+    "verdict": "Lulu was asleep on Jian’s sweater, but Jian appeared to have three hands. Even with two hands, a stiff seated pose or a sweater that changed size pulled attention away from Lulu.",
+    "sections": [
+      {
+        "id": "cut",
+        "title": "Use the end of shot four as a reference",
+        "paragraphs": [
+          "We kept shots one through four. The closing image needed a resting dog and a seated owner. We framed Jian’s face out so the dog and the fabric could share the frame.",
+          "Place the previous frame beside the retake. Compare how far the sweater extends beyond the dog’s paw. The paw gives you a reference even if the camera distance changes."
+        ]
+      },
+      {
+        "id": "review",
+        "title": "Follow the sleeve before counting fingers",
+        "paragraphs": [
+          "One visible hand can be correct when the other is hidden by fur. Compare the frames just before, during and after the overlap."
+        ],
+        "steps": [
+          "Trace each arm from shoulder to elbow to cuff.",
+          "Match each wrist to a cuff. Look for a stray hand left on the fabric.",
+          "Play at normal speed and check what supports the seated figure. Try the pose yourself to see whether it needs a supporting hand."
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "Review the cut in sequence",
+        "paragraphs": [
+          "We also tried a retake in H3 Nova. The finished sequence uses the HappyWan retake. This choice was specific to one shot. We adjusted the closing captions and music to the replacement.",
+          "Watch the last two shots muted and follow the gap between Lulu and the sweater edge. Then listen and see whether you have time to look back at Lulu after reading the final line."
+        ],
+        "links": [
+          {
+            "text": "Watch the finished episode",
+            "href": "/services/pet-mind/ep6"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Could a trim remove the extra hand?",
+        "answer": "Try trimming an error at the edge of a shot and check the caption reading time. We replaced shot five because the pose and sweater scale also needed attention."
+      }
+    ],
+    "related": [
+      {
+        "label": "Pet Mind",
+        "title": "Watch Pet Mind 6",
+        "href": "/services/pet-mind/ep6"
+      },
+      {
+        "label": "FourFeetz",
+        "title": "Reviewing pet motion",
+        "href": "/insights/pet-mind-motion-review"
+      }
+    ]
+  }
+},
   [petMindSlugs[2]]: { ko: seriesNote(2, "ko"), en: seriesNote(2, "en") },
   [petMindSlugs[3]]: { ko: seriesNote(3, "ko"), en: seriesNote(3, "en") },
   [petMindSlugs[0]]: {
