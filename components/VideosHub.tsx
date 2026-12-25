@@ -1,3 +1,5 @@
+import { episodes } from "@/lib/petMind";
+import { notes } from "@/lib/petMindNotes";
 import { getKoreanInsightPath } from "@/lib/koreanInsightAvailability";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,6 +38,35 @@ export function normalizeVideoFilter(value: string | string[] | undefined): Vide
 
 function newestFirst(left: VideoCard, right: VideoCard) {
   return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
+}
+
+async function PetMindLinks({ ko }: { ko: boolean }) {
+  const base = ko ? "/ko/services/pet-mind" : "/services/pet-mind";
+  const items = await episodes().catch((error) => {
+    console.error("Pet Mind links unavailable", error instanceof Error ? error.name : "unknown");
+    return [];
+  });
+  const stories = items.filter(({ published, id }) => published && notes[id - 1]).slice(0, 6);
+  if (!stories.length) return null;
+
+  return (
+    <nav aria-labelledby="pet-mind-links" className="mt-14 border-t border-[#d9c7b4] pt-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="pet-mind-links" className="text-3xl font-black text-[#2b2119]">{ko ? "멍냥마음" : "Pet Mind"}</h2>
+        <Link href={base} className="font-bold text-[#6f4e37] underline underline-offset-4">{ko ? "전체 보기" : "All episodes"}</Link>
+      </div>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {stories.map(({ id }) => (
+          <li key={id}>
+            <Link href={base + "/ep" + id} prefetch={false} className="block h-full rounded-2xl bg-[#fbf7f0] p-5 font-bold text-[#332319] hover:bg-[#f2e8dc]">
+              <span className="mb-2 block text-xs tracking-widest text-[#795338]">EP.{String(id).padStart(3, "0")}</span>
+              {notes[id - 1][ko ? "ko" : "en"][0]}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
 
 export default function VideosHub({ language, activeFilter }: VideosHubProps) {
@@ -271,6 +302,7 @@ export default function VideosHub({ language, activeFilter }: VideosHubProps) {
               </section>
             </div>
           ) : renderVideoGrid(visibleVideos)}
+          {activeFilter !== "long-form" && <PetMindLinks ko={isKorean} />}
         </div>
       </section>
     </main>
