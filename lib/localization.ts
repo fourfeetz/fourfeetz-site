@@ -3,6 +3,7 @@ import { getKoreanInsightPath, isKoreanInsightRedirect } from "@/lib/koreanInsig
 export type SiteLanguage = "en" | "ko";
 
 const koreanPrefixes = new Set([
+  "directory",
   "about",
   "contact",
   "editorial-policy",
