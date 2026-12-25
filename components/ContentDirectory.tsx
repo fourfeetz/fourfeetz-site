@@ -33,7 +33,7 @@ export default async function ContentDirectory({ lang }: { lang: "ko" | "en" }) 
     ]],
     [ko ? "캐릭터" : "Characters", indexableCharacterDetails.map(c => ["/characters/" + c.slug, c.name])],
     [ko ? "단편과 휴식 영상" : "Films and relaxation", films.map(f => [(ko ? "/films/" : "/works/") + f.slug, ko ? f.koreanTitle ?? f.title : f.title])],
-    [ko ? "쇼츠" : "Shorts", shorts.filter(s => !s.koreanOnly).map(s => ["/shorts/" + s.slug, ko ? koreanShortTitles[s.slug] ?? s.title : s.title])],
+    [ko ? "쇼츠" : "Shorts", shorts.filter(s => !s.koreanOnly || (ko && s.slug === "cat-memorial-video")).map(s => ["/shorts/" + s.slug, ko ? s.koreanTitle ?? koreanShortTitles[s.slug] ?? s.title : s.title])],
     [ko ? "음악" : "Music", musicTracks.filter(t => t.publishStatus !== "draft" && (ko || !t.koreanOnly)).map(t => ["/music/" + t.slug, ko ? t.koreanTitle ?? t.title : t.title])],
     [ko ? "무료 도구" : "Tools", [
       ["/tools/aspect-ratio-calculator", ko ? "화면 비율 계산기" : "Aspect ratio calculator"],
