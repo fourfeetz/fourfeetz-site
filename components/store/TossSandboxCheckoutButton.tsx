@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/commerceEvents";
 import { useState } from "react";
 import Link from "next/link";
 import { ANONYMOUS, loadTossPayments } from "@tosspayments/tosspayments-sdk";
@@ -20,6 +21,7 @@ export default function TossCheckoutButton({ productSlug, clientKey, label, chec
   const policyHref = STORE_REFUND_POLICY_PATH[language];
 
   async function beginCheckout() {
+    if (label === "국내 결제하기") trackAction("begin_checkout", { items: [{ item_id: productSlug }], provider: "TOSS" });
     setPending(true);
     setError(null);
     try {

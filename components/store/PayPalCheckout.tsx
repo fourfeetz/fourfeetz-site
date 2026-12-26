@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/commerceEvents";
 import { useState } from "react";
 import Link from "next/link";
 import { STORE_REFUND_POLICY_VERSION } from "@/lib/store/refund-policy";
@@ -10,6 +11,7 @@ export default function PayPalCheckout({ productSlug, sandbox }: { productSlug: 
   const [error, setError] = useState(false);
 
   async function startCheckout() {
+    if (!sandbox) trackAction("begin_checkout", { items: [{ item_id: productSlug }], provider: "PAYPAL" });
     setPending(true);
     setError(false);
     try {

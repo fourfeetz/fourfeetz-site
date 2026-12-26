@@ -394,6 +394,16 @@ export default function ProductionInsightArticle({
             ))}
             {exerciseLink && <Link className="my-6 block rounded-xl bg-[#f2e8dc] p-5 font-bold underline" href={`${isKorean ? "/ko" : ""}/tools/${exerciseLink.tool}`}>{exerciseLink.label} →</Link>}
             {!isKorean && <PetVideoExercise slug={article.slug} />}
+            {["pet-mind-sweater-retake", "pet-mind-lulu-narration", "pet-mind-momo-english-edit", "ai-storyboarding-guide", "character-consistency-guide", "image-to-video-prompts", "common-ai-video-generation-failures"].includes(article.slug) && (
+              <aside className="my-8 rounded-3xl border border-[#eadfce] bg-[#fbf7f0] p-6">
+                <h2 className="text-xl font-black">{isKorean ? "직접 반려동물 AI 영상을 만들어 보세요" : "Try creating your own AI pet video"}</h2>
+                <p className="mt-3 leading-7 text-[#76685d]">{isKorean ? "무료 사진 기반 실습을 먼저 따라 해보고, 여러 컷의 스토리가 필요하다면 5컷 프로젝트 4개를 담은 크리에이터 팩을 비교해 보세요." : "Start with the free photo-to-video exercise, then compare the Creator Pack with four five-shot projects if you want to build longer stories."}</p>
+                <div className="mt-4 flex flex-wrap gap-4 font-bold underline underline-offset-4">
+                  <Link href={`${isKorean ? "/ko" : ""}/store/free-pet-video-prompt#practice`}>{isKorean ? "무료 실습 보기" : "Try the free exercise"}</Link>
+                  <Link href={`${isKorean ? "/ko" : ""}/store/pet-creator-pack`}>{isKorean ? "크리에이터 팩 보기" : "Explore the Creator Pack"}</Link>
+                </div>
+              </aside>
+            )}
             <section id="faq" className="scroll-mt-28 border-t border-[#eadfce] py-16"><p className="text-xs font-black uppercase tracking-[0.22em] text-[#a67c52]">FAQ</p><h2 className="mt-3 text-3xl font-black text-[#2b2119] md:text-5xl">{labels.faqTitle}</h2><div className="mt-8 space-y-3">{article.faqs.map((faq) => <details key={faq.question} className="rounded-2xl border border-[#eadfce] bg-white p-5"><summary className="cursor-pointer font-black text-[#2b2119]">{faq.question}</summary><p className="mt-4 leading-7 text-[#665a50]">{faq.answer}</p></details>)}</div></section>
           </div>
         </div>
