@@ -86,8 +86,8 @@ export const storeProducts: readonly StoreProduct[] = [
       en: "Plan four 18–30 second stories, rather than isolated clips. The 37-page PDF includes four illustrated five-shot storyboards, 20 shot prompts, eight repair prompts and production worksheets to help review continuity and fix errors.",
       ko: "한 장면이 아닌 18~30초 스토리 영상 4개를 설계해 보세요. 37쪽 PDF에 5컷 스토리보드 4개, 장면 프롬프트 20종, 오류 수정 프롬프트 8종과 제작·검수 작업표를 담았습니다.",
     },
-    priceKrw: 49000,
-    priceUsd: 34.99,
+    priceKrw: 29000,
+    priceUsd: 19.99,
     image: "/images/store/pet-creator-pack.png",
     includedFiles: [
       { en: "20 shot prompts and 8 repair prompts", ko: "장면 프롬프트 20종과 수정 프롬프트 8종" },
