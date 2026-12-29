@@ -13,6 +13,7 @@ import {
 import type { PetIndustryService } from "@/lib/petBusinessServices";
 import { petIndustryServices } from "@/lib/petBusinessServices";
 import { HeroVideoPanel } from "@/components/CinematicHero";
+import PetBusinessPortfolio from "@/components/PetBusinessPortfolio";
 import { VideoPricingSection } from "@/components/korean/VideoPricingSection";
 import { koreanHeroVideos } from "@/lib/heroVideos";
 import { koreanPageTypographyClass } from "@/lib/koreanServiceStyles";
@@ -165,6 +166,8 @@ export function PetVideoLandingPage() {
           </div>
         </div>
       </section>
+
+      <PetBusinessPortfolio language="ko" />
 
       <section id="industries" className="scroll-mt-24 px-6 py-20">
         <SectionHeading eyebrow="Industry Services" title="업종별 홍보영상 제작 안내" description="미용실·호텔의 제작 사례와 가격은 이 페이지에서 확인할 수 있습니다. 다른 업종은 각 상세 안내에서 활용 예시를 살펴보세요." />

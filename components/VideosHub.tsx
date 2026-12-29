@@ -4,6 +4,7 @@ import { getKoreanInsightPath } from "@/lib/koreanInsightAvailability";
 import Image from "next/image";
 import Link from "next/link";
 import HeroIllustrationCard from "@/components/HeroIllustrationCard";
+import PetBusinessPortfolio from "@/components/PetBusinessPortfolio";
 import { shorts } from "@/data/shorts";
 import { films } from "@/lib/films";
 import { koreanFilmDescriptions, koreanShortDescriptions, koreanShortTitles } from "@/lib/koreanContent";
@@ -236,6 +237,8 @@ export default function VideosHub({ language, activeFilter }: VideosHubProps) {
         </div>
         <HeroIllustrationCard src="/images/works-hero-v2.png" alt={labels.heroAlt} priority />
       </section>
+
+      {activeFilter !== "long-form" ? <PetBusinessPortfolio language={language} /> : null}
 
       {isKorean ? (
         <section className="border-y border-[#eadfce] bg-white px-6 py-12">

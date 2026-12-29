@@ -16,6 +16,7 @@ import { shorts } from "@/data/shorts";
 import { films } from "@/lib/films";
 import { englishLanguageAlternates } from "@/lib/localization";
 import EnglishQuoteForm from "@/components/EnglishQuoteForm";
+import PetBusinessPortfolio from "@/components/PetBusinessPortfolio";
 
 const title = "AI Video Production Services | FourFeetz";
 const description =
@@ -266,6 +267,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <PetBusinessPortfolio language="en" />
 
       <section id="selected-work" className="scroll-mt-24 border-y border-[#eadfce] bg-white px-6 py-20 md:py-24">
         <div className="mx-auto max-w-7xl">
