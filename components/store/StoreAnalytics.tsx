@@ -17,3 +17,7 @@ export function StoreView({ slug, language, price, currency }: { slug: string; l
 export function FreeGuideDownload({ href, language, className, children }: { href: string; language: string; className: string; children: ReactNode }) {
   return <a href={href} className={className} onClick={() => trackAction("free_guide_download_click", { item_id: "free-pet-video-prompt", language })}>{children}</a>;
 }
+
+export function StorePreviewDownload({href, slug, language, className, children}: {href: string; slug: string; language: string; className: string; children: ReactNode}) {
+  return <a href={href} className={className} onClick={() => trackAction("store_preview_download_click", {item_id: slug, language})}>{children}</a>;
+}

@@ -30,7 +30,9 @@ export function getPaymentReadiness(env: PaymentEnvironment = process.env): Paym
   const privatePaidAssets = Boolean(
     (env.STORE_PAID_PDF_KO_BLOB_PATH && env.STORE_PAID_PDF_EN_BLOB_PATH) ||
     (env.STORE_BUSINESS_ZIP_KO_ENABLED === "true" && env.STORE_BUSINESS_ZIP_KO_BLOB_PATH) ||
-    (env.STORE_CARE_ZIP_KO_ENABLED === "true" && env.STORE_CARE_ZIP_KO_BLOB_PATH)
+    (env.STORE_CARE_ZIP_KO_ENABLED === "true" && env.STORE_CARE_ZIP_KO_BLOB_PATH) ||
+    (env.STORE_BUSINESS_ZIP_EN_ENABLED === "true" && env.STORE_BUSINESS_ZIP_EN_BLOB_PATH) ||
+    (env.STORE_CARE_ZIP_EN_ENABLED === "true" && env.STORE_CARE_ZIP_EN_BLOB_PATH)
   );
   const database = Boolean(env.DATABASE_URL);
   const paidDownload = (previewEnvironment || productionEnvironment)

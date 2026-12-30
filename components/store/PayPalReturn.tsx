@@ -38,7 +38,7 @@ export default function PayPalReturn({ token, sandbox }: { token: string | null;
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#6f4e37] px-7 py-3.5 font-black text-white transition hover:bg-[#573b29] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a67c52] focus-visible:ring-offset-2"
       >
         <Download size={18} aria-hidden="true" />
-        Download your PDF
+        Download your files
       </a>
     )
       : token ? <button type="button" disabled={pending} onClick={confirm} className="rounded-full bg-[#6f4e37] px-7 py-3.5 font-black text-white disabled:opacity-50">{pending ? "Verifying…" : sandbox ? "Complete test payment" : "Complete payment"}</button>

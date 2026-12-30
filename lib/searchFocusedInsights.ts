@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ProductionInsight } from "@/lib/productionInsights";
+import { petCareBusinessInsights, petCareBusinessInsightSlugs } from "@/lib/petCareBusinessInsights";
 import { englishLanguageAlternates, languageAlternates } from "@/lib/localization";
 import { aiVideoFailureInsight } from "@/lib/aiVideoFailureInsight";
 
@@ -8,6 +9,7 @@ export const searchFocusedInsightSlugs = [
   "pet-grooming-salon-promo-video-guide",
   "ai-pet-video-production-cost-guide",
   "why-ai-video-production-fails",
+  ...petCareBusinessInsightSlugs,
 ] as const;
 
 export type SearchFocusedInsightSlug = (typeof searchFocusedInsightSlugs)[number];
@@ -18,6 +20,7 @@ type LocalizedInsight = ProductionInsight & { heroAlt: string };
 const dates = { published: "2026-09-14", updated: "2026-09-14" } as const;
 
 export const searchFocusedInsights: Record<SearchFocusedInsightSlug, Record<Language, LocalizedInsight>> = {
+  ...petCareBusinessInsights,
   "why-ai-video-production-fails": aiVideoFailureInsight,
   "ai-pet-video-from-one-photo": {
     en: {
@@ -98,15 +101,16 @@ export const searchFocusedInsights: Record<SearchFocusedInsightSlug, Record<Lang
   },
   "ai-pet-video-production-cost-guide": {
     en: {
-      ...dates, slug: "ai-pet-video-production-cost-guide", eyebrow: "FourFeetz Pricing Guide", title: "How Much Does an AI Pet Video Cost?", shortTitle: "AI Pet Video Production Cost", description: "A practical guide to what affects AI pet video production cost: length, scene count, character consistency, retries, captions, audio and delivery format.", hero: "/images/studio-hero-v2.png", heroAlt: "FourFeetz production studio visual for AI pet video pricing", readTime: "7 min read", verdict: "AI does not make production cost equal to generation cost. The real budget depends on how many shots must survive review, how much continuity is required and what the final delivery includes.", category: "Pricing Guide", tags: ["AI Video Cost", "Pet Video", "Production", "Pricing"], keywords: ["AI pet video cost", "AI video production price", "pet video price", "AI short video cost"], tools: ["AI Video", "Editing"], characters: ["Pet"],
+      ...dates, updated: "2026-12-30", slug: "ai-pet-video-production-cost-guide", eyebrow: "FourFeetz Pricing Guide", title: "How Much Does an AI Pet Video Cost? Custom Memorial Video Pricing", shortTitle: "AI Pet Video Production Cost", description: "Compare FourFeetz custom pet memorial video packages and learn how scene count, consistency, revisions, captions and delivery format affect production cost.", hero: "/images/studio-hero-v2.png", heroAlt: "FourFeetz production studio visual for AI pet video pricing", readTime: "7 min read", verdict: "AI does not make production cost equal to generation cost. The real budget depends on how many shots must survive review, how much continuity is required and what the final delivery includes.", category: "Pricing Guide", tags: ["AI Video Cost", "Pet Video", "Production", "Pricing"], keywords: ["AI pet video cost", "AI video production price", "pet video price", "AI short video cost"], tools: ["AI Video", "Editing"], characters: ["Pet"],
       sections: [
         { id: "cost", title: "Generation Cost Is Only One Part of the Budget", paragraphs: ["A usable AI video is normally selected from several generations. The production cost therefore includes planning, reference preparation, retries, selection, editing, captions, audio and final export—not only the price of pressing generate once.", "A five-second clip with one pet and a locked camera can be inexpensive to test. A 30-second branded short with several locations, multiple animals and strict identity continuity requires more attempts and review." ] },
         { id: "drivers", title: "The Main Cost Drivers", paragraphs: ["The biggest variables are usually scene count, number of characters, movement complexity and how strict the continuity requirement is. Dialogue, lip movement, product interaction, custom sound and multiple aspect ratios can add more production work."], bullets: ["Number and length of scenes", "One pet versus multiple characters", "Simple motion versus complex interaction", "Strict character and background continuity", "Voice, music, captions and sound design", "9:16, 16:9 or multiple delivery formats", "Number of revisions and alternate cuts"] },
         { id: "estimate", title: "Ask for a Scope Before Asking for a Price", paragraphs: ["A useful quote should define the final duration, number of scenes, reference material, delivery format and revision range. Without those details, a low headline price may exclude the work needed to reach a publishable result.", "For business use, also confirm whether the quote includes commercial delivery, clean exports, source files and changes after the first draft."], table: { title: "Questions to define the quote", headers: ["Question", "Why it matters"], rows: [["How long is the final video?", "Sets the amount of usable footage needed"], ["How many scenes?", "More scenes usually mean more generation and continuity checks"], ["How many characters?", "Two-character interaction is harder than one-character motion"], ["What deliverables?", "Aspect ratios, captions and source files affect editing"], ["How many revisions?", "Defines the expected rework range"]] } },
+        { id: "package-example", title: "A concrete example: custom pet memorial video packages", paragraphs: ["FourFeetz’s published English memorial-video packages list $75 for up to 15 seconds and one scene, $150 for up to 30 seconds and two scenes, and $225 for up to 45 seconds and up to five scenes. They include a single delivery aspect ratio and different revision allowances. These are our listed example package prices, not a general market average. Confirm current production scope and any extras before ordering.", "Visit the pet memorial video production page for the actual portfolio examples and current pricing. If you prefer original photos and written memories instead of new generated motion, compare a digital photo album and memorial video before deciding."] , links: [{ text: "pet memorial video production page", href: "/services/pet-memorial-video" }, { text: "digital photo album and memorial video", href: "/insights/pet-memorial-photo-album-or-video" }] },
         { id: "takeaway", title: "Practical Takeaway", paragraphs: ["Compare quotes by scope, not only by seconds. A realistic quote explains what must be produced and reviewed to deliver the final result. This is especially important for pet and character videos where identity drift can make apparently successful generations unusable."] },
       ],
       faqs: [{ question: "Is AI video always cheaper than traditional video?", answer: "Not always. It can reduce some production requirements, but complex continuity, repeated generations and editing can still require substantial work." }, { question: "Why can two 30-second AI videos have very different prices?", answer: "One may use a single simple scene while the other requires many locations, characters, revisions, dialogue and strict identity consistency." }],
-      related: [{ label: "Service", title: "FourFeetz Video Services", href: "/services" }, { label: "Related Guide", title: "Common AI Video Generation Failures", href: "/insights/common-ai-video-generation-failures" }],
+      related: [{ label: "Service", title: "Pet Memorial Video Pricing", href: "/services/pet-memorial-video" }, { label: "Related Guide", title: "Pet Memorial Album or Video", href: "/insights/pet-memorial-photo-album-or-video" }, { label: "Business Services", title: "FourFeetz Video Services", href: "/services" }, { label: "Related Guide", title: "Common AI Video Generation Failures", href: "/insights/common-ai-video-generation-failures" }],
     },
     ko: {
       ...dates, updated: "2026-12-30", slug: "ai-pet-video-production-cost-guide", eyebrow: "FourFeetz 비용 가이드", title: "AI 반려동물 영상 제작 비용은 어떻게 결정될까?", shortTitle: "AI 반려동물 영상 제작 비용", description: "영상 길이, 장면 수, 캐릭터 일관성, 재생성, 자막, 오디오와 납품 형식에 따라 AI 반려동물 영상 제작 비용이 달라지는 이유를 설명합니다.", hero: "/images/studio-hero-v2.png", heroAlt: "AI 반려동물 영상 제작 비용을 설명하는 FourFeetz 스튜디오 이미지", readTime: "약 7분", verdict: "AI 영상 제작 비용은 생성 버튼 한 번의 비용과 같지 않습니다. 실제 예산은 최종 검수를 통과해야 하는 장면 수, 연속성 난이도와 납품 범위에 따라 달라집니다.", category: "비용 가이드", tags: ["AI 영상 제작비", "반려동물 영상", "영상 제작", "가격"], keywords: ["AI 반려동물 영상 제작 비용", "AI 영상 제작 가격", "반려동물 영상 비용", "쇼츠 제작 비용"], tools: ["AI 영상", "편집"], characters: ["반려동물"],
@@ -141,7 +145,7 @@ export function createSearchFocusedInsightMetadata(slug: SearchFocusedInsightSlu
     description: article.description,
     keywords: article.keywords,
     alternates: language === "ko" ? languageAlternates(englishPath, koreanPath) : englishLanguageAlternates(englishPath, koreanPath),
-    openGraph: { type: "article", siteName: "FourFeetz Studios", title, description: article.description, url: path, locale: language === "ko" ? "ko_KR" : "en_US", alternateLocale: [language === "ko" ? "en_US" : "ko_KR"], images: [{ url: article.hero, alt: article.heroAlt }] },
+    openGraph: { type: "article", siteName: "FourFeetz Studios", title, description: article.description, url: path, locale: language === "ko" ? "ko_KR" : "en_US", alternateLocale: [language === "ko" ? "en_US" : "ko_KR"], publishedTime: article.published, modifiedTime: article.updated, images: [{ url: article.hero, alt: article.heroAlt }] },
     twitter: { card: "summary_large_image", title, description: article.description, images: [article.hero] },
   };
 }

@@ -69,3 +69,10 @@ test("Korean-only ZIP checkout can become ready independently of older PDF pair"
  assert.equal(getPaymentReadiness(env).tossLive,true);
  assert.equal(getPaymentReadiness({...env,STORE_BUSINESS_ZIP_KO_ENABLED:"false"}).tossLive,false);
 });
+
+test("English ZIP checkout can become ready independently of older PDF pair",()=>{
+ const env={VERCEL_ENV:"production",DATABASE_URL:"postgres://example",STORE_PAID_DOWNLOADS_ENABLED:"true",BLOB_STORE_ID:"store-id",STORE_BUSINESS_ZIP_EN_BLOB_PATH:"paid/kit.zip",STORE_BUSINESS_ZIP_EN_ENABLED:"true",STORE_PAYPAL_LIVE_ENABLED:"true",PAYPAL_LIVE_CLIENT_ID:"client",PAYPAL_LIVE_CLIENT_SECRET:"secret"};
+ assert.equal(getPaymentReadiness(env).paypalMode,"live");
+ assert.equal(getPaymentReadiness({...env,STORE_BUSINESS_ZIP_EN_ENABLED:"false"}).paypalMode,null);
+ assert.equal(getPaymentReadiness({...env,STORE_PAYPAL_LIVE_ENABLED:"false"}).paypalMode,null);
+});

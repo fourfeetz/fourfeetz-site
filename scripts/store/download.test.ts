@@ -74,3 +74,17 @@ test("Korean ZIP assets require product-specific activation, correct type and lo
  assert.equal(canSellPaidAsset(id,"ko",{...env,STORE_BUSINESS_ZIP_KO_ENABLED:"true",STORE_BUSINESS_ZIP_KO_BLOB_PATH:"paid/fake.pdf"}),false);
  assert.equal(getPaidAsset("3f1ff879-9a8b-4d61-a78a-e47f2c330006","ko",env),null);
 });
+
+test("English ZIP asset mappings stay distinct and fail closed per locale and product",()=>{
+ const business="3f1ff879-9a8b-4d61-a78a-e47f2c330004", care="3f1ff879-9a8b-4d61-a78a-e47f2c330005";
+ const env={STORE_BUSINESS_ZIP_KO_BLOB_PATH:"paid/business-ko.zip",STORE_BUSINESS_ZIP_KO_ENABLED:"true",STORE_BUSINESS_ZIP_EN_BLOB_PATH:"paid/business-en.zip",STORE_CARE_ZIP_EN_BLOB_PATH:"paid/care-en.zip",STORE_CARE_ZIP_EN_ENABLED:"true"};
+ assert.equal(getPaidAsset(business,"ko",env)?.pathname,"paid/business-ko.zip");
+ assert.equal(getPaidAsset(business,"en",env)?.pathname,"paid/business-en.zip");
+ assert.equal(canSellPaidAsset(business,"en",env),false);
+ assert.equal(canSellPaidAsset(business,"ko",env),true);
+ assert.equal(canSellPaidAsset(business,"en",{...env,STORE_BUSINESS_ZIP_EN_ENABLED:"true"}),true);
+ assert.equal(canSellPaidAsset(care,"en",env),true);
+ assert.equal(canSellPaidAsset(care,"ko",env),false);
+ assert.equal(getPaidAsset(care,"en",{...env,STORE_CARE_ZIP_EN_BLOB_PATH:"https://public.example/a.zip"}),null);
+ assert.equal(getPaidAsset("3f1ff879-9a8b-4d61-a78a-e47f2c330006","en",env),null);
+});

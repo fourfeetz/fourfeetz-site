@@ -3,8 +3,8 @@ export type PaidAsset = Readonly<{ pathname: string; filename: string; locale: S
 const mappings: Record<string, Partial<Record<StoreLanguage, { env: string; filename: string; mimeType: PaidAsset["mimeType"]; enable?: string }>>> = {
   "pet-video-starter-pack": { ko: {env:"STORE_PAID_PDF_KO_BLOB_PATH",filename:"fourfeetz-ai-pet-video-starter-guide-ko.pdf",mimeType:"application/pdf"}, en:{env:"STORE_PAID_PDF_EN_BLOB_PATH",filename:"fourfeetz-ai-pet-video-starter-guide-en.pdf",mimeType:"application/pdf"} },
   "pet-creator-pack": { ko:{env:"STORE_CREATOR_PDF_KO_BLOB_PATH",filename:"fourfeetz-pet-creator-pack-ko.pdf",mimeType:"application/pdf"},en:{env:"STORE_CREATOR_PDF_EN_BLOB_PATH",filename:"fourfeetz-pet-creator-pack-en.pdf",mimeType:"application/pdf"} },
-  "pet-business-content-kit": {ko:{env:"STORE_BUSINESS_ZIP_KO_BLOB_PATH",filename:"fourfeetz-pet-business-content-kit-ko.zip",mimeType:"application/zip",enable:"STORE_BUSINESS_ZIP_KO_ENABLED"}},
-  "pet-care-record-kit": {ko:{env:"STORE_CARE_ZIP_KO_BLOB_PATH",filename:"fourfeetz-pet-care-record-kit-ko.zip",mimeType:"application/zip",enable:"STORE_CARE_ZIP_KO_ENABLED"}},
+  "pet-business-content-kit": {ko:{env:"STORE_BUSINESS_ZIP_KO_BLOB_PATH",filename:"fourfeetz-pet-business-content-kit-ko.zip",mimeType:"application/zip",enable:"STORE_BUSINESS_ZIP_KO_ENABLED"},en:{env:"STORE_BUSINESS_ZIP_EN_BLOB_PATH",filename:"fourfeetz-pet-business-content-kit-en.zip",mimeType:"application/zip",enable:"STORE_BUSINESS_ZIP_EN_ENABLED"}},
+  "pet-care-record-kit": {ko:{env:"STORE_CARE_ZIP_KO_BLOB_PATH",filename:"fourfeetz-pet-care-record-kit-ko.zip",mimeType:"application/zip",enable:"STORE_CARE_ZIP_KO_ENABLED"},en:{env:"STORE_CARE_ZIP_EN_BLOB_PATH",filename:"fourfeetz-pet-care-record-kit-en.zip",mimeType:"application/zip",enable:"STORE_CARE_ZIP_EN_ENABLED"}},
 };
 export function getPaidAsset(productId:string,locale:StoreLanguage,env:Readonly<Record<string,string|undefined>>=process.env):PaidAsset|null {
   const product=getStoreProductById(productId);
