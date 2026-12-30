@@ -1,7 +1,7 @@
 {
   "zone": "fourfeetz.com",
-  "apply": false,
-  "request": "Resend sender verification for notify.fourfeetz.com — read-only token and conflict preflight, Dec 30 2026.",
+  "apply": true,
+  "request": "Apply the three Resend sending records after successful token and conflict preflight; approved Dec 30 2026.",
   "records": [
     {
       "type": "TXT",
