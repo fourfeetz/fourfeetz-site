@@ -87,7 +87,7 @@ export function PetVideoLandingPage() {
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-[0.92fr_0.88fr] md:items-center md:py-20">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.28em] text-[#a67c52]">Pet Business Video</p>
-          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight text-[#2b2119] sm:text-5xl md:text-7xl">반려동물 업체를 위한 AI 홍보영상</h1>
+          <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight text-[#2b2119] sm:text-5xl md:text-7xl">펫호텔·애견미용실 등 반려동물 업체 홍보영상 제작</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[#76685d] md:text-xl">애견미용실의 케어와 펫호텔의 돌봄부터 용품 브랜드, 동물병원, 장례식장 안내까지. 릴스·쇼츠·네이버 클립에 맞춰 고객이 알아야 할 정보를 전하고 예약·문의·구매로 이어지는 영상을 만듭니다.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#industries" className={primaryButton}>업종별 서비스 보기</a>
@@ -168,6 +168,11 @@ export function PetVideoLandingPage() {
       </section>
 
       <PetBusinessPortfolio language="ko" />
+      <section className="mx-auto max-w-7xl px-6 py-10"><div className="rounded-[28px] border border-[#eadfce] bg-white p-6 md:p-8">
+        <h2 className="text-3xl font-black">업체 운영과 보호자 안내에도 활용할 수 있는 자료</h2>
+        <p className="mt-4 leading-8 text-[#76685d]">홍보영상은 업체의 실제 서비스를 소개하고, 예약 후에는 정확한 고객 안내와 돌봄 인계 기록이 필요합니다. 편집 가능한 서식과 무료 PDF 예시를 먼저 확인해 보세요.</p>
+        <div className="mt-5 flex flex-wrap gap-4"><Link href="/ko/store/pet-business-content-kit" className={secondaryButton}>업체용 고객관리·운영 서식 보기</Link><Link href="/ko/store/pet-care-record-kit" className={secondaryButton}>보호자용 돌봄 기록지 보기</Link><Link href="/ko/insights/pet-grooming-salon-promo-video-guide" className={secondaryButton}>미용실 홍보영상 제작 가이드</Link></div>
+      </div></section>
 
       <section id="industries" className="scroll-mt-24 px-6 py-20">
         <SectionHeading eyebrow="Industry Services" title="업종별 홍보영상 제작 안내" description="미용실·호텔의 제작 사례와 가격은 이 페이지에서 확인할 수 있습니다. 다른 업종은 각 상세 안내에서 활용 예시를 살펴보세요." />
@@ -176,7 +181,7 @@ export function PetVideoLandingPage() {
 
       {grooming && groomingExample ? (
         <section id="grooming-hotel" className="scroll-mt-24 border-y border-[#eadfce] bg-white px-6 py-20">
-          <SectionHeading eyebrow="Pet Grooming & Hotel" title="애견미용실·펫호텔 예약 홍보" description="미용실은 스타일과 세심한 케어를, 호텔은 청결한 공간과 돌봄 방식을 보여 주세요. 사용 권한이 있는 실제 매장 자료를 우선 사용하고, AI 연출이 실제 시설로 오해되지 않도록 구성합니다." />
+          <SectionHeading eyebrow="Pet Grooming & Hotel" title="펫호텔·애견미용실 홍보영상 제작 예시" description="미용실은 스타일과 세심한 케어를, 호텔은 청결한 공간과 돌봄 방식을 보여 주세요. 사용 권한이 있는 실제 매장 자료를 우선 사용하고, AI 연출이 실제 시설로 오해되지 않도록 구성합니다." />
           <div className="mx-auto mt-10 grid max-w-7xl gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <figure className={`${cardClass} p-5`}>
               <video controls playsInline preload="metadata" poster={groomingExample.poster} src={groomingExample.src} aria-label={groomingExample.label} className="mx-auto aspect-[9/16] w-full max-w-[240px] rounded-2xl bg-black object-contain">
@@ -200,6 +205,7 @@ export function PetVideoLandingPage() {
       ) : null}
 
       <VideoPricingSection
+        heading="펫호텔·애견미용실 홍보영상 제작 비용"
         description="애견미용실·호텔의 기존 영상 패키지 가격입니다. 각 패키지는 세로형 또는 가로형 중 한 가지를 제공하며, 추가 규격과 맞춤 제작은 별도로 협의합니다."
       />
 

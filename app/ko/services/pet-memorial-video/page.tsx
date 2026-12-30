@@ -20,9 +20,9 @@ import SyncedVideoPlayer from "@/components/SyncedVideoPlayer";
 import { languageAlternates } from "@/lib/localization";
 
 const pageUrl = "https://fourfeetz.com/ko/services/pet-memorial-video";
-const pageTitle = "반려동물 추모영상 제작 | 강아지·고양이 영상 예시와 가격 | FourFeetz";
+const pageTitle = "반려동물 추모영상 제작 비용·예시 | 강아지·고양이 | FourFeetz";
 const pageDescription =
-  "강아지와 고양이 사진 1~3장으로 추모영상 제작 상담을 시작하세요. 99,000원부터 제공하는 세 가지 구성과 영상 예시, 준비할 사진, 제작 기간을 확인하세요.";
+  "강아지·고양이 반려동물 추모영상 제작 비용 99,000원·199,000원·299,000원. 15·30·45초 구성과 영상 예시, 사진 준비 방법 및 제작 기간을 비교하세요.";
 const socialImageUrl = "https://fourfeetz.com/images/services/pet-memorial-0914-cover.jpg";
 
 export const metadata: Metadata = {
@@ -105,6 +105,7 @@ const structuredData = {
 };
 
 const faqs = [
+  { question: "반려동물 추모영상 제작 비용은 얼마인가요?", answer: "최대 15초 STANDARD 99,000원, 최대 30초 DELUXE 199,000원, 최대 45초 PREMIUM 299,000원입니다. 장면 수, 추가 요청과 자료 상태에 따라 상담 후 상세 제작 범위를 확정합니다." },
   {
     question: "사진은 몇 장이 필요한가요?",
     answer:
@@ -240,7 +241,7 @@ export default function Page() {
               </p>
               <p className="mt-3 flex flex-wrap gap-5 font-bold text-[#765139] underline underline-offset-4">
                 <a href="#memorial-sample">영상 예시 보기</a>
-                <a href="#memorial-prices">가격과 제작 기간 비교</a>
+                <a href="#memorial-prices">제작 비용과 기간 비교</a>
               </p>
             </div>
 
@@ -431,7 +432,8 @@ export default function Page() {
 
       <div id="memorial-prices" className="scroll-mt-24" />
       <VideoPricingSection
-        description="간단한 15초 추억 영상부터 여러 장면으로 구성된 스토리형 추모영상까지, 소중하게 남기고 싶은 기억에 맞춰 선택할 수 있습니다."
+        heading="반려동물 추모영상 제작 비용"
+        description="15초·30초·45초 세 가지 영상 구성의 기본 제작 비용과 수정 횟수, 작업 기간을 비교하세요. 추가 제작이 필요한 경우 상담에서 범위와 비용을 안내합니다."
         ctaHref="#memorial-inquiry"
         ctaLabel="추모영상 제작 상담하기"
         notice={
@@ -448,6 +450,11 @@ export default function Page() {
       />
 
       <MemorialProductionGuide />
+
+      <section className="mx-auto max-w-[1260px] px-6 py-12 md:px-10" aria-labelledby="memorial-related-heading">
+        <h2 id="memorial-related-heading" className="font-serif text-3xl font-semibold">추모영상을 준비하는 보호자님께</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-3"> {[{title:"무지개다리 강아지 추모영상 이야기",href:"/ko/insights/dog-memorial-video-rainbow-bridge",description:"추억을 영상으로 표현하는 방법과 제작 비용을 확인하세요."},{title:"추모영상 사진 준비 가이드",href:"/ko/insights/pet-memorial-video-photo-guide",description:"정면·전신 사진과 꼭 담고 싶은 기억을 정리해 보세요."},{title:"반려동물 맞춤 사진 앨범",href:"/ko/store/custom-pet-photo-album",description:"영상 대신 A4 6~8쪽 디지털 사진 앨범으로 남기는 방법도 있습니다. 49,000원 상담형 상품입니다."}].map(item=><article key={item.href} className="rounded-2xl border border-[#e7ddd3] bg-white p-6"><Link href={item.href} className="text-xl font-bold text-[#765139] underline underline-offset-4">{item.title}</Link><p className="mt-3 leading-7 text-[#706963]">{item.description}</p></article>)}</div>
+      </section>
 
       <section className="border-t border-[#eee5dd] bg-white px-6 py-16 md:px-10 lg:px-14 lg:py-24" aria-labelledby="memorial-faq-heading">
         <div className="mx-auto max-w-[1100px]">

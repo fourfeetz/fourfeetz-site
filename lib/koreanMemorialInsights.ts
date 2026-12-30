@@ -20,11 +20,12 @@ const serviceCta = {
 export const koreanMemorialInsights: Record<KoreanMemorialInsightSlug, ProductionInsight> = {
   "dog-memorial-video-rainbow-bridge": {
     ...dates,
+    updated: "2026-12-30",
     slug: "dog-memorial-video-rainbow-bridge",
     eyebrow: "FourFeetz 추모영상 가이드",
-    title: "강아지 추모영상이란? 무지개다리를 건넌 반려동물을 기억하는 방법",
+    title: "강아지 추모영상이란? 무지개다리 이야기와 제작 비용 안내",
     shortTitle: "강아지 추모영상과 무지개다리 이야기",
-    description: "강아지 추모영상의 의미와 제작 방법을 알아봅니다. 무지개다리를 건넌 반려동물과의 소중한 추억을 사진과 영상으로 간직하는 방법을 소개합니다.",
+    description: "강아지 추모영상의 의미와 무지개다리 이야기를 알아보고, 사진 준비와 FourFeetz 맞춤 반려동물 추모영상 제작 비용 및 영상 예시를 확인하세요.",
     hero: "/images/services/pet-memorial-0914-cover.jpg",
     heroAlt: "따뜻한 빛과 꽃길로 표현한 강아지 반려동물 추모영상 장면",
     heroCaption: "실제 고객 정보를 사용하지 않은 FourFeetz 공식 반려동물 추모영상 예시 이미지입니다.",
@@ -78,6 +79,12 @@ export const koreanMemorialInsights: Record<KoreanMemorialInsightSlug, Productio
         ],
       },
       {
+        id: "production-cost",
+        title: "반려동물 추모영상 제작 비용은 어떻게 달라질까요?",
+        paragraphs: ["FourFeetz의 기본 제작 비용은 최대 15초 99,000원, 최대 30초 199,000원, 최대 45초 299,000원입니다. 장면 수와 수정 범위에 따라 구성이 달라지고 추가 작업은 상담 후 안내합니다.", "사진과 짧은 메모를 묶어서 간직하고 싶다면 영상과 별도로 맞춤 디지털 사진 앨범을 상담할 수도 있습니다."],
+        links: [{ text: "추모영상 제작 비용과 예시 확인", href: serviceHref + "#memorial-prices" }, { text: "맞춤 반려동물 사진 앨범 예시·상담", href: "/ko/store/custom-pet-photo-album" }],
+      },
+      {
         id: "personal-story",
         title: "가장 중요한 것은 닮은 모습보다 우리 아이의 이야기",
         paragraphs: [
@@ -87,6 +94,7 @@ export const koreanMemorialInsights: Record<KoreanMemorialInsightSlug, Productio
         ],
         links: [
           { text: "반려동물 추모영상 제작 서비스", href: serviceHref },
+          { text: "맞춤 사진 앨범 PDF 예시·상담", href: "/ko/store/custom-pet-photo-album" },
           { text: "반려동물 추모영상 제작 방법｜어떤 사진을 준비해야 할까요?", href: "/ko/insights/pet-memorial-video-photo-guide" },
         ],
       },
@@ -103,6 +111,7 @@ export const koreanMemorialInsights: Record<KoreanMemorialInsightSlug, Productio
   },
   "pet-memorial-video-photo-guide": {
     ...dates,
+    updated: "2026-12-30",
     slug: "pet-memorial-video-photo-guide",
     eyebrow: "FourFeetz 실전 준비 가이드",
     title: "반려동물 추모영상 제작 방법｜어떤 사진을 준비해야 할까요?",

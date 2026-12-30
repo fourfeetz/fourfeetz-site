@@ -277,8 +277,8 @@ export function getPetIndustryService(slug: string) {
 }
 
 export const petVideoLandingMetadata = {
-  title: "반려동물 업체 홍보영상 제작 · 미용실·펫호텔 | FourFeetz",
-  description: "애견미용실·펫호텔의 예약 홍보부터 반려동물 브랜드·병원·장례식장 안내까지. 영상 사례, 미용실·호텔 제작 가격과 업체별 견적을 확인하세요.",
+  title: "펫호텔·애견미용실 홍보영상 제작 | 반려동물 업체 | FourFeetz",
+  description: "펫호텔·애견미용실 홍보영상의 제작 비용 99,000원부터, 실제 AI 포트폴리오 예시와 예약 홍보 구성 확인. 업체별 맞춤 견적을 상담합니다.",
   path: "/ko/services/pet-video",
   image: "/images/services/pet-hotel-promo-0907-poster.webp",
 };
