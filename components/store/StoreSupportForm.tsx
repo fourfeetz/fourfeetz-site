@@ -6,8 +6,8 @@ import type { StoreLanguage } from "@/lib/store";
 export default function StoreSupportForm({ language }: { language: StoreLanguage }) {
   const ko = language === "ko";
   const [error, setError] = useState("");
-  const labels = ko ? { type: "문의 유형", order: "구매번호 (있는 경우)", email: "답변받을 이메일", message: "문의 내용", submit: "이메일 작성하기", required: "이메일과 문의 내용을 입력해 주세요.", note: "제출하면 이메일 앱이 열립니다. 개인정보나 결제수단 전체 번호는 입력하지 마세요." } : { type: "Inquiry type", order: "Order number (if available)", email: "Reply email", message: "Message", submit: "Compose email", required: "Please enter your email and message.", note: "Submitting opens your email app. Do not include sensitive personal data or full payment-card numbers." };
-  const types = ko ? ["결제 문제", "파일 다운로드 문제", "사용 방법 문의", "환불 요청", "기타 문의"] : ["Payment issue", "File download issue", "How-to question", "Refund request", "Other"];
+  const labels = ko ? { type: "문의 유형", order: "구매번호 (있는 경우)", email: "답변받을 이메일", message: "문의 내용", submit: "이메일 작성하기", required: "이메일과 문의 내용을 입력해 주세요.", note: "제출하면 이메일 앱이 열립니다. 개인정보, 사진, 다운로드 토큰 또는 결제수단 전체 번호는 입력하지 마세요. 맞춤 제작 자료 전달 방법은 상담 후 안내합니다." } : { type: "Inquiry type", order: "Order number (if available)", email: "Reply email", message: "Message", submit: "Compose email", required: "Please enter your email and message.", note: "Submitting opens your email app. Do not include sensitive personal data, photos, download tokens or full payment-card numbers. We will explain secure file delivery after consultation." };
+  const types = ko ? ["결제 문제", "파일 다운로드·열기 문제", "사용 방법 문의", "맞춤 제작 상담", "환불 요청", "기타 문의"] : ["Payment issue", "File download or opening issue", "How-to question", "Custom service inquiry", "Refund request", "Other"];
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

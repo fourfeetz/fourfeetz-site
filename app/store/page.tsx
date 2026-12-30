@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import StoreLandingPage from "@/components/store/StoreLandingPage";
 import { englishLanguageAlternates } from "@/lib/localization";
 
-const title = "AI Pet Video Prompts & Free PDF Guide | FourFeetz";
-const description = "Turn a dog or cat photo into an AI video. Start with a free PDF guide, then compare three starter prompts with the Creator Pack’s four five-shot projects.";
+const title = "Pet Care, Business & Creator Digital Store | FourFeetz";
+const description = "Browse pet care records, pet-business operations resources, AI video prompt packs, free guides and custom photo album consultations. Korean-only products are clearly labeled.";
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,
