@@ -1,0 +1,31 @@
+name: Cloudflare DNS management
+on:
+  push:
+    branches: [ops/cloudflare-dns]
+    paths:
+      - 'scripts/cloudflare/**'
+      - '.github/workflows/cloudflare-dns.yml'
+permissions:
+  contents: read
+concurrency:
+  group: fourfeetz-dns-operations
+  cancel-in-progress: false
+jobs:
+  dns:
+    if: github.repository == 'fourfeetz/fourfeetz-site' && github.ref == 'refs/heads/ops/cloudflare-dns'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          sparse-checkout: scripts/cloudflare
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Validate scoped DNS operation
+        run: |
+          python3 -m unittest discover -s scripts/cloudflare -p 'test_*.py'
+          python3 scripts/cloudflare/dns.py scripts/cloudflare/request.json --validate-only
+      - name: Authenticate and run validated operation
+        env:
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+        run: python3 scripts/cloudflare/dns.py scripts/cloudflare/request.json

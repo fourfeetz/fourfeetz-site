@@ -1,0 +1,10 @@
+{
+  "zone": "fourfeetz.com",
+  "apply": false,
+  "request": "Resend sender verification for notify.fourfeetz.com, requested Dec 30 2026. Add only missing records.",
+  "records": [
+    {"type": "TXT", "name": "resend._domainkey.notify.fourfeetz.com", "content": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDkzj5IfjKNozJkn7K1C2NWI9k0lXQhOp/PeiHfyA2iFx/Drd+CbLhLhrABD8HUJeqZIefw87DbLT/8QrVj+Sw4YIvxYO5pqELaRtvIFwNIfodiQBtIPCthjGWRCuCmzo6zdJZAX8S73RxVZBkAeEK8S6+5q4K6Vg1SLwbSVnGKmQIDAQAB"},
+    {"type": "CNAME", "name": "rsend.notify.fourfeetz.com", "content": "rsend.forge.rmta.net"},
+    {"type": "CNAME", "name": "send.notify.fourfeetz.com", "content": "send.forge.rmta.net"}
+  ]
+}
