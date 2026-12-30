@@ -11,6 +11,7 @@ import { getEnglishInsightPath, isKoreanInsightRedirect } from "@/lib/koreanInsi
 import { listPublicPosts } from "@/lib/blog/repository";
 import { publicBlogPostToInsightArticle } from "@/lib/blog/insightAdapter";
 import { sortByPublishedAt } from "@/lib/publishing";
+import { featuredStoreProducts } from "@/lib/storeDiscovery";
 
 const siteUrl = "https://fourfeetz.com";
 
@@ -28,8 +29,8 @@ export default async function InsightsHub({ language = "en" }: { language?: Insi
     : [];
   const hubPath = isKorean ? "/ko/insights" : "/insights";
   const intro = isKorean
-    ? "공개된 FourFeetz 작품의 실제 제작 기록을 먼저 살펴보고, 그 경험에서 일반화한 제작 가이드와 도구 분석을 함께 확인할 수 있습니다."
-    : "Start with records from published FourFeetz projects, then explore production guides and clearly separated studio analysis of AI video tools.";
+    ? "반려동물 돌봄·업체 운영·추모 기록의 실용 가이드와 FourFeetz 공개 작품의 실제 제작 기록, AI 영상 제작 방법 및 도구 분석을 확인하세요."
+    : "Explore practical guides for pet care, pet business operations and memorial keepsakes alongside real FourFeetz production notes, AI video guides and clearly separated tool analysis.";
   const categoryOrder: InsightGroup[] = ["guides", "news"];
   const visibleCategories = categoryOrder
     .map((group) => ({
@@ -39,6 +40,7 @@ export default async function InsightsHub({ language = "en" }: { language?: Insi
       ).length,
     }))
     .filter(({ count }) => count > 0);
+  const practicalFeatured = featuredStoreProducts.map(({guide})=>articles.find(article=>article.slug===guide)).filter((article): article is NonNullable<typeof article>=>Boolean(article));
   const protofaceFeaturedSlugs = [
     "protoface-multiple-ai-video-models-workflow",
     "protoface-capcut-youtube-production-workflow",
@@ -106,6 +108,8 @@ export default async function InsightsHub({ language = "en" }: { language?: Insi
           priority
         />
       </section>
+
+      {practicalFeatured.length ? <section aria-labelledby="practical-insights-heading" className="border-y border-[#eadfce] bg-white px-6 py-12"><div className="mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.22em] text-[#a67c52]">Practical Guides</p><h2 id="practical-insights-heading" className="mt-2 text-3xl font-black text-[#2b2119] md:text-4xl">{isKorean ? "보호자·업체를 위한 실용 가이드" : "Practical guides for pet owners and businesses"}</h2><p className="mt-3 leading-7 text-[#76685d]">{isKorean ? "돌봄 인계, 업체 운영 서식, 사진과 영상으로 간직하는 추억을 직접 정리하는 방법입니다." : "Start with care handoffs, customer records or choosing how to preserve your pet’s memories."}</p><div className="mt-6 grid gap-5 md:grid-cols-3">{practicalFeatured.map(article=><InsightCard key={article.slug} article={article} language={language}/>)}</div></div></section> : null}
 
       <section className="border-y border-[#eadfce] bg-white px-6 py-16 md:py-20">
         <div className="mx-auto max-w-7xl">

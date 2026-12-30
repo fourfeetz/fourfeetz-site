@@ -5,9 +5,9 @@ import { NEWS_PUBLIC } from "@/lib/news-visibility";
 import { getNewsArticles } from "@/lib/news";
 import { languageAlternates } from "@/lib/localization";
 
-const title = "FourFeetz | 반려동물 맞춤 영상·콘텐츠 제작 스튜디오";
-const description = "반려동물 추모영상과 AI 맞춤 영상을 제작하는 FourFeetz입니다.";
-const socialDescription = "소중한 반려동물의 사진과 이야기를 AI 맞춤 영상으로 제작합니다.";
+const title = "반려동물 맞춤 영상·업체 홍보영상·디지털 스토어 | FourFeetz";
+const description = "반려동물 맞춤 추모·기념 영상, 펫호텔·미용실 업체 홍보영상 제작과 돌봄 기록지·고객관리 서식·맞춤 사진 앨범을 만나보세요.";
+const socialDescription = description;
 
 export const metadata: Metadata = {
   title: { absolute: title },

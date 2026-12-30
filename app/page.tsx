@@ -4,6 +4,8 @@ import ToolCards from "@/components/creator-tools/ToolCards";
 import Image from "next/image";
 import Link from "next/link";
 import CinematicHero from "@/components/CinematicHero";
+import HomeCustomerPaths from "@/components/HomeCustomerPaths";
+import HomeStoreHighlights from "@/components/HomeStoreHighlights";
 import MemorialServiceSpotlight from "@/components/MemorialServiceSpotlight";
 import { socialPlatforms } from "@/lib/i18n";
 import {
@@ -42,6 +44,7 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
 
   return (
     <main>
+      <HomeCustomerPaths language="en" />
       <CinematicHero />
       <section className="bg-[#f5ebdf] px-6 py-9 text-[#352319]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5">
@@ -52,6 +55,8 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
           <Link className="font-bold underline underline-offset-4" href="/services/pet-mind">Explore all dog and cat stories →</Link>
         </div>
       </section>
+
+      <HomeStoreHighlights language="en" />
 
       <section className="px-6 py-20 md:py-24">
         <SectionHeader

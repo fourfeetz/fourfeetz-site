@@ -4,16 +4,16 @@ export type InsightLanguage = "en" | "ko";
 export const insightGroups = {
   guides: {
     en: {
-      label: "Production Guides",
-      badge: "Production Guide",
-      title: "AI Animation Production Guides | FourFeetz",
-      description: "Transferable planning, motion, continuity, editing, and publishing guidance generalized from FourFeetz production work.",
+      label: "Practical & Production Guides",
+      badge: "Guide",
+      title: "Pet Care, Business & AI Video Guides | FourFeetz",
+      description: "Practical pet care and business resources, memorial planning, plus AI animation planning, continuity, editing and publishing guides.",
     },
     ko: {
-      label: "제작 가이드",
-      badge: "제작 가이드",
-      title: "AI 애니메이션 제작 가이드 | FourFeetz",
-      description: "FourFeetz 제작 경험에서 일반화한 기획, 움직임, 연속성, 편집과 공개 방법을 정리합니다.",
+      label: "실용·제작 가이드",
+      badge: "가이드",
+      title: "반려동물 돌봄·업체 운영·AI 영상 제작 가이드 | FourFeetz",
+      description: "돌봄 인계, 업체 운영과 추모 기록을 위한 실용 자료 및 FourFeetz의 AI 영상 기획·편집·제작 방법을 확인하세요.",
     },
   },
   news: {

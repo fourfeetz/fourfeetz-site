@@ -6,9 +6,15 @@ import { getNewsArticles } from "@/lib/news";
 import { loadEnglishNewsTranslations } from "@/lib/news-english";
 import { englishLanguageAlternates } from "@/lib/localization";
 
+const title = "Custom Pet Videos, Pet Business Content & Digital Store | FourFeetz";
+const description = "Custom pet memorial and celebration videos, pet business promotional content, printable care records, editable business forms and digital photo album consultations from FourFeetz Studios.";
+
 export const metadata: Metadata = {
-  title: { absolute: "FourFeetz Studios | Original Animal Character Studio" },
+  title: { absolute: title },
+  description,
   alternates: englishLanguageAlternates("/en", "/ko"),
+  openGraph: { type: "website", siteName: "FourFeetz Studios", title, description, url: "/en", locale: "en_US", alternateLocale: ["ko_KR"], images: [{ url: "/images/studio-hero-v2.png", alt: "FourFeetz animal character studio" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/studio-hero-v2.png"] },
 };
 
 export default function Page() {
