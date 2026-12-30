@@ -755,7 +755,7 @@ export const petCareBusinessInsights: Record<PetCareBusinessInsightSlug, Record<
           "id": "prices",
           "title": "Ask what is included before commissioning a keepsake",
           "paragraphs": [
-            "The FourFeetz memorial video page lists English package prices of $75, $150 and $225 for up to 15, 30 and 45 seconds respectively, with different scene and revision limits. Confirm the latest quoted scope, timing and price before deciding. An album is a separate custom consultation, not the same product as a video or an instant-download template.",
+            "The FourFeetz memorial video page lists English package prices of $75, $150 and $225 for up to 15, 30 and 45 seconds respectively, with different scene and revision limits. Confirm the latest quoted scope, timing and price before deciding. The separate custom digital album consultation is listed at $34.99; it is not the same product as a video or an instant-download template. Confirm scope and delivery before committing.",
             "Use the custom pet photo album page to review the fictional sample and consultation process. Compare with the pet memorial video production page for the moving film examples and current service terms. Do not send photographs or sensitive personal information before the studio explains the agreed intake method."
           ],
           "links": [
