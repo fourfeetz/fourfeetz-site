@@ -6,6 +6,7 @@ import Link from "next/link";
 import CinematicHero from "@/components/CinematicHero";
 import HomeCustomerPaths from "@/components/HomeCustomerPaths";
 import HomeStoreHighlights from "@/components/HomeStoreHighlights";
+import HomeServiceAnswers from "@/components/HomeServiceAnswers";
 import MemorialServiceSpotlight from "@/components/MemorialServiceSpotlight";
 import { socialPlatforms } from "@/lib/i18n";
 import {
@@ -57,6 +58,7 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
       </section>
 
       <HomeStoreHighlights language="en" />
+      <HomeServiceAnswers language="en" />
 
       <section className="px-6 py-20 md:py-24">
         <SectionHeader
@@ -91,7 +93,7 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
         title="Keep Your Pet’s Most Precious Memories Close"
         description="We turn the warm moments you shared and the memories you never want to lose into one heartfelt memorial film."
         buttonLabel="Explore Memorial Videos"
-        href="/services"
+        href="/services/pet-memorial-video"
         imageAlt="A warm pet memorial video scene created by FourFeetz"
       />
 
