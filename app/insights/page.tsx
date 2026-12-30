@@ -3,11 +3,11 @@ import InsightsHub from "@/components/InsightsHub";
 import { englishLanguageAlternates } from "@/lib/localization";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Video Production Insights | FourFeetz Studios" },
-  description: "Production records from published FourFeetz animal-character projects, plus practical guides and clearly separated AI tool analysis.",
+  title: { absolute: "Pet Care, Business & AI Video Insights | FourFeetz" },
+  description: "Practical pet care and business templates, pet memorial guides, published FourFeetz production notes, AI video guides and tool analysis.",
   alternates: englishLanguageAlternates("/insights", "/ko/insights"),
-  openGraph: { title: "AI Video Production Insights | FourFeetz Studios", description: "Production records from published FourFeetz animal-character projects, plus practical guides and clearly separated AI tool analysis.", url: "https://fourfeetz.com/insights", images: ["/images/insights-hero-v2.png"] },
-  twitter: { card: "summary_large_image", title: "AI Video Production Insights | FourFeetz Studios", description: "Real FourFeetz production records, practical guides, and clearly separated AI video tool analysis.", images: ["/images/insights-hero-v2.png"] },
+  openGraph: { title: "Pet Care, Business & AI Video Insights | FourFeetz", description: "Practical pet care and business templates, pet memorial guides, published FourFeetz production notes, AI video guides and tool analysis.", url: "https://fourfeetz.com/insights", images: ["/images/insights-hero-v2.png"] },
+  twitter: { card: "summary_large_image", title: "Pet Care, Business & AI Video Insights | FourFeetz", description: "Practical pet care and business templates, pet memorial guides, published FourFeetz production notes and AI video guides.", images: ["/images/insights-hero-v2.png"] },
 };
 
 export default function Page() {

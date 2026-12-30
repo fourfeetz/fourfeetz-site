@@ -2,8 +2,8 @@ import type { HeroVideoConfig } from "@/components/CinematicHero";
 
 export const koreanHeroVideos = {
   home: {
-    src: "/images/works/haru-first-journey/haru.mp4",
-    poster: "/images/works/haru-first-journey/hero.png",
+    src: "/images/works/haru-first-journey/haru-home-optimized.mp4",
+    poster: "/images/works/haru-first-journey/haru-home-poster.webp",
     accessibleLabel: "HARU의 첫 여정을 담은 FourFeetz 공개 필름",
     posterAlt: "FourFeetz 오리지널 캐릭터 HARU의 첫 여정",
     badge: "FourFeetz 공개 제작 사례",
@@ -11,7 +11,8 @@ export const koreanHeroVideos = {
     description: "FourFeetz Studios가 공개한 오리지널 캐릭터 필름입니다.",
     ratio: "landscape",
     objectFit: "contain",
-    preload: "auto",
+    preload: "metadata",
+    deferOnMobile: true,
   },
   myPetStory: {
     src: "/videos/films/calming-fireplace-rain-puppy-kitten/calming-fireplace-rain-puppy-kitten.mp4",

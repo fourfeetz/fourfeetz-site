@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +6,8 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 
-const haruVideoSrc = "/images/works/haru-first-journey/haru.mp4";
-const haruPosterSrc = "/images/works/haru-first-journey/hero.png";
+const haruVideoSrc = "/images/works/haru-first-journey/haru-home-optimized.mp4";
+const haruPosterSrc = "/images/works/haru-first-journey/haru-home-poster.webp";
 const mutePreferenceKey = "fourfeetz-hero-muted";
 
 type HeroVideoLocale = "en" | "ko";
@@ -24,6 +24,7 @@ export type HeroVideoConfig = {
   nativePortraitFrame?: boolean;
   objectFit?: "contain" | "cover";
   preload?: "auto" | "metadata";
+  deferOnMobile?: boolean;
 };
 
 const defaultHeroVideo: HeroVideoConfig = {
@@ -36,13 +37,16 @@ const defaultHeroVideo: HeroVideoConfig = {
   description: "Published original character film by FourFeetz Studios.",
   ratio: "landscape",
   objectFit: "contain",
-  preload: "auto",
+  preload: "metadata",
+  deferOnMobile: true,
 };
 
 function HeroVideoCard({ locale, video }: { locale: HeroVideoLocale; video: HeroVideoConfig }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mounted, setMounted] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(Boolean(video.deferOnMobile));
+  const [mediaEnabled,setMediaEnabled]=useState(!video.deferOnMobile);
+  const manualPlay=useRef(false);
   const [isMuted, setIsMuted] = useState(true);
   const [videoFailed, setVideoFailed] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -73,10 +77,16 @@ function HeroVideoCard({ locale, video }: { locale: HeroVideoLocale; video: Hero
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const saved = window.localStorage.getItem(mutePreferenceKey);
+      let saved: string | null = null;
+      try {saved=window.localStorage.getItem(mutePreferenceKey)} catch { /* browser storage optional */ }
       const nextMuted = saved === "false" ? false : true;
       setIsMuted(nextMuted);
       setMounted(true);
+      if (video.deferOnMobile) {
+        const defer=window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches;
+        if(!defer)setMediaEnabled(true);
+        return;
+      }
       if (videoRef.current) {
         const videoElement = videoRef.current;
         videoElement.muted = nextMuted;
@@ -90,7 +100,14 @@ function HeroVideoCard({ locale, video }: { locale: HeroVideoLocale; video: Hero
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [video.deferOnMobile]);
+
+  useEffect(()=>{
+    if(!video.deferOnMobile||!mediaEnabled)return;
+    const el=videoRef.current;if(!el)return;
+    if(!manualPlay.current&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    void el.play().then(()=>setIsPaused(false)).catch(()=>setIsPaused(true));
+  },[mediaEnabled,video.deferOnMobile]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -107,6 +124,7 @@ function HeroVideoCard({ locale, video }: { locale: HeroVideoLocale; video: Hero
   }, []);
 
   function togglePlayback() {
+    if(!mediaEnabled){manualPlay.current=true;setMediaEnabled(true);return;}
     const video = videoRef.current;
     if (!video) return;
 
@@ -123,7 +141,7 @@ function HeroVideoCard({ locale, video }: { locale: HeroVideoLocale; video: Hero
   function toggleMute() {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-    if (mounted) window.localStorage.setItem(mutePreferenceKey, String(nextMuted));
+    if (mounted) {try {window.localStorage.setItem(mutePreferenceKey, String(nextMuted))} catch { /* optional preference */ }}
     if (videoRef.current) videoRef.current.muted = nextMuted;
   }
 
@@ -148,13 +166,13 @@ function HeroVideoCard({ locale, video }: { locale: HeroVideoLocale; video: Hero
         <video
           ref={videoRef}
           className={`relative h-full w-full ${video.ratio === "portrait" ? "bg-transparent" : "bg-black"} ${video.objectFit === "cover" ? "object-cover" : "object-contain"}`}
-          src={video.src}
+          src={mediaEnabled?video.src:undefined}
           poster={video.poster}
-          autoPlay
+          autoPlay={mediaEnabled&&!reduceMotion}
           muted={displayMuted}
           loop
           playsInline
-          preload={video.preload ?? "metadata"}
+          preload={mediaEnabled?(video.preload ?? "metadata"):"none"}
           aria-label={video.accessibleLabel || labels.video}
           onError={() => setVideoFailed(true)}
           onPlay={() => setIsPaused(false)}

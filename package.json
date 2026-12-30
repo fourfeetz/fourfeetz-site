@@ -17,7 +17,7 @@
     "db:migrate:blog": "node --experimental-strip-types scripts/blog/migrate.ts",
     "news:dry-run": "node scripts/news/run.mjs",
     "news:verify": "node scripts/news/verify-content.mjs",
-    "prebuild": "node --experimental-strip-types scripts/store/migrate-catalog-v2.ts"
+    "prebuild": "node --experimental-strip-types scripts/store/migrate-catalog-v2.ts && node --experimental-strip-types scripts/blog/migrate-inquiries.ts"
   },
   "dependencies": {
     "@neon/config": "^1.9.4",

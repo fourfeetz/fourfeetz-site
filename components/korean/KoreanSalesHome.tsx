@@ -1,4 +1,6 @@
 import ToolCards from "@/components/creator-tools/ToolCards";
+import HomeCustomerPaths from "@/components/HomeCustomerPaths";
+import HomeStoreHighlights from "@/components/HomeStoreHighlights";
 import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, Building2, Heart, PawPrint } from "lucide-react";
@@ -33,8 +35,9 @@ export default function KoreanSalesHome({ newsSection }: { newsSection?: React.R
   ].filter(Boolean) as { title: string; image?: string; href: string; label: string }[];
 
   return <main className={koreanPageTypographyClass}>
+    <HomeCustomerPaths language="ko" />
     <section className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1fr_.88fr] md:items-center md:py-20">
-      <div><p className="text-sm font-black uppercase tracking-[.25em] text-[#a67c52]">FourFeetz Creative Studio</p><h1 className="mt-4 text-5xl font-black leading-[1.12] tracking-tight text-[#2b2119] md:text-7xl">사진 속 우리 아이를<br />특별한 이야기로 만들어드립니다</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[#76685d] md:text-xl">반려동물 맞춤 영상과 디지털 작품부터 반려동물 업체를 위한 감성 홍보 콘텐츠까지, FourFeetz가 사진과 이야기를 기억에 남는 장면으로 완성합니다.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/ko/services/personal-pet-video" aria-label="무료 상담받기" className={primary}>My Pet Story</Link><Link href="/ko/services/pet-video" className={secondary}>업체 홍보 콘텐츠 알아보기</Link><Link href="/ko/videos" className={secondary}>제작 사례 보기</Link></div></div>
+      <div><p className="text-sm font-black uppercase tracking-[.25em] text-[#a67c52]">FourFeetz Creative Studio</p><h1 className="mt-4 text-5xl font-black leading-[1.12] tracking-tight text-[#2b2119] md:text-7xl">사진 속 우리 아이를<br />특별한 이야기로 만들어드립니다</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[#76685d] md:text-xl">반려동물 맞춤 영상과 디지털 작품부터 반려동물 업체를 위한 감성 홍보 콘텐츠까지, FourFeetz가 사진과 이야기를 기억에 남는 장면으로 완성합니다.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/ko/services/personal-pet-video" aria-label="개인 맞춤 반려동물 영상 알아보기" className={primary}>My Pet Story</Link><Link href="/ko/services/pet-video" className={secondary}>업체 홍보 콘텐츠 알아보기</Link><Link href="/ko/videos" className={secondary}>제작 사례 보기</Link></div></div>
       <HeroVideoPanel locale="ko" video={koreanHeroVideos.home} />
     </section>
       <section className="bg-[#f5ebdf] px-6 py-9 text-[#352319]">
@@ -47,6 +50,7 @@ export default function KoreanSalesHome({ newsSection }: { newsSection?: React.R
         </div>
       </section>
 
+    <HomeStoreHighlights language="ko" />
     <section className="border-y border-[#eadfce] bg-white px-6 py-16"><div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
       <Link href="/ko/services/personal-pet-video" aria-label="My Pet Story 자세히 보기" className={`${card} group`}><Heart className="text-[#a67c52]" /><p className="mt-6 text-sm font-black text-[#a67c52]">개인 고객</p><h2 className="mt-2 text-3xl font-black text-[#2b2119]">My Pet Story</h2><p className="mt-4 leading-8 text-[#76685d]">생일·입양 기념, 일상의 추억과 추모를 위한 맞춤 영상·디지털 작품을 상담합니다.</p><span className="mt-6 inline-flex font-black text-[#6f4e37]">My Pet Story →</span></Link>
       <Link href="/ko/services/pet-video" className={`${card} group`}><Building2 className="text-[#a67c52]" /><p className="mt-6 text-sm font-black text-[#a67c52]">업체 고객</p><h2 className="mt-2 text-3xl font-black text-[#2b2119]">매장과 서비스의 강점을 짧은 콘텐츠로</h2><p className="mt-4 leading-8 text-[#76685d]">미용실·호텔, 용품, 동물병원, 장례식장에 맞춘 쇼츠·릴스 콘텐츠를 제작합니다.</p><span className="mt-6 inline-flex font-black text-[#6f4e37]">업체 서비스 보기 →</span></Link>
@@ -94,6 +98,6 @@ export default function KoreanSalesHome({ newsSection }: { newsSection?: React.R
 
     <section className="px-6 py-20"><div className="mx-auto max-w-4xl"><h2 className="text-4xl font-black text-[#2b2119]">자주 묻는 질문</h2><div className="mt-8 divide-y divide-[#eadfce] rounded-[30px] border border-[#eadfce] bg-white">{[["가격은 얼마인가요?","개인 작품은 사진과 원하는 구성을 확인한 뒤 안내합니다. 업체 영상의 확정 패키지 가격은 업체용 서비스 페이지에서 확인할 수 있습니다."],["사진은 어디에 사용되나요?","상담과 제작을 위해 제공된 자료는 해당 목적에 맞게 다룹니다. 포트폴리오 공개는 별도 동의를 전제로 합니다."],["AI로 만든 결과물인가요?","AI를 활용한 제작물이며 사진과 생성 과정에 따라 표현이 달라질 수 있습니다."]].map(([q,a])=><details key={q} className="px-6 py-2"><summary className="cursor-pointer py-5 text-lg font-black">{q}</summary><p className="pb-6 leading-8 text-[#76685d]">{a}</p></details>)}</div></div></section>
 
-    <section className="px-6 pb-20"><div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[40px] bg-[#6f4e37] p-8 text-white md:flex-row md:items-center md:justify-between md:p-12"><div><h2 className="text-4xl font-black md:text-5xl">사진과 이야기를 들려주세요.</h2><p className="mt-4 text-lg text-[#f4e8da]">실제 수신 이메일로 연결되는 제작 상담 안내를 확인할 수 있습니다.</p></div><Link href="/ko/services#contact" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-white px-7 py-4 font-black text-[#6f4e37]">무료 상담받기</Link></div></section>
+    <section className="px-6 pb-20"><div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[40px] bg-[#6f4e37] p-8 text-white md:flex-row md:items-center md:justify-between md:p-12"><div><h2 className="text-4xl font-black md:text-5xl">사진과 이야기를 들려주세요.</h2><p className="mt-4 text-lg text-[#f4e8da]">사이트에서 바로 비공개 제작 상담을 접수하고 답변을 받아보세요.</p></div><Link href="/ko/services#contact" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-white px-7 py-4 font-black text-[#6f4e37]">무료 상담받기</Link></div></section>
   </main>;
 }

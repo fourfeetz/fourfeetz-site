@@ -58,7 +58,7 @@ const sectionMetadata: Record<string, { title: string; description: string; engl
   shorts: { title: "AI 캐릭터 쇼츠 | FourFeetz", description: "HARU, LUNA, HUGO, RURU 등 FourFeetz 캐릭터들의 짧고 따뜻한 AI 쇼츠입니다.", englishPath: "/shorts", image: "/images/shorts-hero-v2.png" },
   characters: { title: "FourFeetz 캐릭터 | 오리지널 동물 캐릭터", description: "HARU, PORI, LUNA, HUGO, RURU, OLI, MILO, FENI와 HORI의 서로 다른 개성과 이야기를 만나보세요.", englishPath: "/characters", image: "/images/characters-hero-v2.png" },
   music: { title: "오리지널 음악 | FourFeetz", description: "FourFeetz 필름, 쇼츠와 캐릭터 장면을 위해 만들고 실제 편집에 맞춰 선별한 공식 테마와 오리지널 사운드트랙입니다.", englishPath: "/music", image: "/images/music-hero-v2.png" },
-  insights: { title: "실제 AI 영상 제작 기록과 가이드 | FourFeetz", description: "공개된 FourFeetz 동물 캐릭터 프로젝트의 실제 제작 기록과 제작 가이드, 구분된 AI 영상 도구 분석을 제공합니다.", englishPath: "/insights", image: "/images/insights-hero-v2.png" },
+  insights: { title: "반려동물 돌봄·업체 운영·AI 영상 인사이트 | FourFeetz", description: "펫시터 체크리스트, 업체 고객관리 서식과 추모 가이드, 공개된 FourFeetz 프로젝트의 실제 제작 기록 및 AI 영상 도구 분석을 확인하세요.", englishPath: "/insights", image: "/images/insights-hero-v2.png" },
   resources: { title: "AI 영상 제작 리소스 | FourFeetz", description: "FourFeetz 실제 제작 경험에서 정리한 공개 가이드, 템플릿과 체크리스트입니다. 내부 캐릭터 자산과 핵심 설정은 포함하지 않습니다.", englishPath: "/resources", image: "/images/resources-hero-v2.png" },
   services: { title: "AI 영상 제작 서비스 | FourFeetz", description: "FourFeetz는 AI 쇼츠, 브랜드 광고, 캐릭터 애니메이션, 반려동물 콘텐츠와 감성 영상을 제작합니다.", englishPath: "/services", image: "/images/studio-hero-v2.png" },
   tools: { title: "무료 영상 계산기·AI 제작 도구 | FourFeetz", description: "화면비·해상도, 영상 용량, AI 영상 제작 비용을 무료로 계산하세요. 로그인 없이 사용하는 영상 제작 도구와 실제 제작 가이드를 제공합니다.", englishPath: "/tools", image: "/images/tools-hero-v2.png" },
