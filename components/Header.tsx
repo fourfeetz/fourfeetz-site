@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { koreanNavItems, navItems } from "@/lib/i18n";
 import { NEWS_PUBLIC } from "@/lib/news-visibility";
+import { storeCategories } from "@/lib/store";
 import { toEnglishPath, toKoreanPath } from "@/lib/localization";
 import { useLanguage } from "@/components/LanguageProvider";
 import SearchModal from "@/components/SearchModal";
@@ -17,8 +18,11 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobilePersonalOpen, setMobilePersonalOpen] = useState(false);
   const [mobileVideoOpen, setMobileVideoOpen] = useState(false);
+  const [mobileStoreOpen, setMobileStoreOpen] = useState(false);
   const [desktopVideoMode, setDesktopVideoMode] = useState<"hover" | "click" | null>(null);
   const desktopVideoButton = useRef<HTMLButtonElement>(null);
+  const [desktopStoreMode, setDesktopStoreMode] = useState<"hover" | "click" | null>(null);
+  const desktopStoreButton = useRef<HTMLButtonElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -27,6 +31,8 @@ export default function Header() {
       setMobilePersonalOpen(false);
       setMobileVideoOpen(false);
       setDesktopVideoMode(null);
+      setDesktopStoreMode(null);
+      setMobileStoreOpen(false);
       setSearchOpen(false);
     }, 0);
     return () => window.clearTimeout(closeMenus);
@@ -66,11 +72,18 @@ export default function Header() {
   const videoToggleLabel = lang === "ko" ? "영상 콘텐츠 하위 메뉴" : "Video Content submenu";
   const videoIsActive = !personalIsActive && videoItems.some(({ href }) => isActive(href));
   const desktopVideoOpen = desktopVideoMode !== null;
+  const storeHref = lang === "ko" ? "/ko/store" : "/store";
+  const storeLabel = lang === "ko" ? "스토어" : "Store";
+  const storeToggleLabel = lang === "ko" ? "스토어 하위 메뉴" : "Store submenu";
+  const storeItems = storeCategories.map(({ id, label }) => ({ href: `${storeHref}#category-${id}`, label: label[lang] }));
+  const storeIsActive = isActive(storeHref);
+  const desktopStoreOpen = desktopStoreMode !== null;
 
   function closeMobileMenu() {
     setMobileOpen(false);
     setMobilePersonalOpen(false);
     setMobileVideoOpen(false);
+    setMobileStoreOpen(false);
   }
 
   return (
@@ -163,6 +176,54 @@ export default function Header() {
                 </div>
               </div>
             </div>
+          ) : item.key === "store" ? (
+            <div
+              key={item.href}
+              className="relative py-2"
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setDesktopStoreMode((mode) => mode ?? "hover");
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+                  setDesktopStoreMode(null);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setDesktopStoreMode(null);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape" || !desktopStoreOpen) return;
+                event.preventDefault();
+                setDesktopStoreMode(null);
+                desktopStoreButton.current?.focus();
+              }}
+            >
+              <div className={`group relative inline-flex items-center whitespace-nowrap text-sm font-semibold transition after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-2.5 after:h-0.5 after:bg-[#6f4e37] ${storeIsActive ? "text-[#2b2119] after:scale-x-100" : "text-[#6f4e37] after:scale-x-0 hover:after:scale-x-100"}`}>
+                <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setDesktopStoreMode(null)} className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a67c52]">
+                  {storeLabel}
+                </Link>
+              <button
+                ref={desktopStoreButton}
+                type="button"
+                aria-label={storeToggleLabel}
+                aria-expanded={desktopStoreOpen}
+                aria-controls="desktop-store-submenu"
+                onClick={() => setDesktopStoreMode((mode) => mode === "click" ? null : "click")}
+                className="grid min-h-6 min-w-7 place-items-center rounded focus-visible:outline-2 focus-visible:outline-[#a67c52]"
+              >
+                <ChevronDown className={`size-3.5 transition ${desktopStoreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              </div>
+              <div id="desktop-store-submenu" hidden={!desktopStoreOpen} className="absolute left-1/2 top-full z-20 w-56 -translate-x-1/2 pt-3">
+                <div className="rounded-2xl border border-[#e6d8c8] bg-[#fbf7f0] p-2 shadow-xl shadow-[#6f4e37]/10">
+                  {storeItems.map(({ href, label }) => (
+                    <Link key={href} href={href} onClick={() => setDesktopStoreMode(null)} aria-current={pathname === href ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-bold hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-[#a67c52] ${storeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#6f4e37]"}`}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
           ) : (
             <Link
               key={item.href}
@@ -237,6 +298,24 @@ export default function Header() {
               <div id="mobile-video-submenu" hidden={!mobileVideoOpen}>
                 {videoItems.map(({ href, label }) => (
                   <Link key={href} href={href} onClick={closeMobileMenu} aria-current={pathname === href ? "page" : undefined} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52] ${videoIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70"}`}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : item.key === "store" ? (
+            <div key={item.href}>
+              <div className={`flex items-stretch rounded-xl transition ${storeIsActive ? "bg-white text-[#2b2119] shadow-sm" : "text-[#6f4e37] hover:bg-white/70"}`}>
+                <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={closeMobileMenu} className="flex flex-1 items-center rounded-l-xl px-4 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52]">
+                  {storeLabel}
+                </Link>
+                <button type="button" aria-label={storeToggleLabel} aria-expanded={mobileStoreOpen} aria-controls="mobile-store-submenu" onClick={() => setMobileStoreOpen((open) => !open)} className="grid w-12 shrink-0 place-items-center rounded-r-xl border-l border-[#e6d8c8] focus-visible:outline-2 focus-visible:outline-[#a67c52]">
+                  <ChevronDown className={`size-4 transition ${mobileStoreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                </button>
+              </div>
+              <div id="mobile-store-submenu" hidden={!mobileStoreOpen}>
+                {storeItems.map(({ href, label }) => (
+                  <Link key={href} href={href} onClick={closeMobileMenu} aria-current={pathname === href ? "page" : undefined} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52] ${storeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70"}`}>
                     {label}
                   </Link>
                 ))}
