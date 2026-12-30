@@ -27,7 +27,7 @@ class Tests(unittest.TestCase):
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))
     def test_read_only(self):
         c = Fake()
-        sync(c, MANIFEST)
+        sync(c, dict(MANIFEST, apply=False))
         self.assertFalse(c.writes)
     def test_idempotent_batch(self):
         m = dict(MANIFEST, apply=True)
