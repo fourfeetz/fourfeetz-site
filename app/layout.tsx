@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   other: {
     "google-adsense-account": "ca-pub-8793962309929245",
     "naver-site-verification": "114f76443087cc8fa294d3c654d19d4b271a7666",
+    "msvalidate.01": "0D699B6EFF3F7DF5892ECF9FAA6ACDB8",
   },
   alternates: englishLanguageAlternates("/", "/ko"),
   openGraph: {
