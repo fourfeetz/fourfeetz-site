@@ -217,9 +217,9 @@ export default function Header() {
               <div id="desktop-store-submenu" hidden={!desktopStoreOpen} className="absolute left-1/2 top-full z-20 w-56 -translate-x-1/2 pt-3">
                 <div className="rounded-2xl border border-[#e6d8c8] bg-[#fbf7f0] p-2 shadow-xl shadow-[#6f4e37]/10">
                   {storeItems.map(({ href, label }) => (
-                    <Link key={href} href={href} onClick={() => setDesktopStoreMode(null)} aria-current={pathname === href ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-bold hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-[#a67c52] ${storeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#6f4e37]"}`}>
+                    <a key={href} href={href} onClick={() => setDesktopStoreMode(null)} aria-current={pathname === href ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-bold hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-[#a67c52] ${storeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#6f4e37]"}`}>
                       {label}
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -315,9 +315,9 @@ export default function Header() {
               </div>
               <div id="mobile-store-submenu" hidden={!mobileStoreOpen}>
                 {storeItems.map(({ href, label }) => (
-                  <Link key={href} href={href} onClick={closeMobileMenu} aria-current={pathname === href ? "page" : undefined} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52] ${storeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70"}`}>
+                  <a key={href} href={href} onClick={closeMobileMenu} aria-current={pathname === href ? "page" : undefined} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52] ${storeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70"}`}>
                     {label}
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
