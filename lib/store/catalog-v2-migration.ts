@@ -9,7 +9,9 @@ type Row = Record<string, unknown>;
 type Query = (sql: string, params?: unknown[]) => Promise<readonly Row[]>;
 export function migrationTarget(env: Readonly<Record<string,string|undefined>>): "production"|"preview"|null {
   if(env.STORE_CATALOG_V2_MIGRATION_ENABLED!=="true")return null;
-  if(env.VERCEL!=="1" || (env.VERCEL_ENV!=="production"&&env.VERCEL_ENV!=="preview") || env.STORE_CATALOG_V2_MIGRATION_TARGET!==env.VERCEL_ENV) throw new Error("CATALOG_V2_MIGRATION_TARGET_MISMATCH");
+  if(env.VERCEL!=="1")throw new Error("CATALOG_V2_VERCEL_ENV_MISSING");
+  if(env.VERCEL_ENV!=="production"&&env.VERCEL_ENV!=="preview")throw new Error("CATALOG_V2_VERCEL_TARGET_INVALID");
+  if(env.STORE_CATALOG_V2_MIGRATION_TARGET!==env.VERCEL_ENV)throw new Error("CATALOG_V2_MIGRATION_TARGET_MISMATCH");
   return env.VERCEL_ENV;
 }
 
@@ -42,4 +44,29 @@ export async function migrateCatalogV2(query:Query) {
     await query("ROLLBACK").catch(()=>undefined);
     throw error;
   }
+}
+
+// Only explicitly allowlisted tokens are printable. Never emit provider messages,
+// detail, stack, URL, hostname, query text, env values or arbitrary error codes.
+const safeInternalErrors = new Set([
+  "CATALOG_V2_VERCEL_ENV_MISSING", "CATALOG_V2_VERCEL_TARGET_INVALID",
+  "CATALOG_V2_MIGRATION_TARGET_MISMATCH", "CATALOG_V2_DATABASE_UNAVAILABLE",
+  "CATALOG_V2_PRODUCT_MISMATCH", "CATALOG_V2_PRIOR_MIGRATION_MISSING", "CATALOG_V2_MARKER_MISSING",
+]);
+const safeDriverCodes = new Set([
+  "08000","08001","08003","08004","08006","08007","08P01","28P01","28000",
+  "42501","42P01","42703","3D000","3F000","23514","23505","23503","40001","40P01",
+  "57014","53300","57P01","57P03","ECONNREFUSED","ECONNRESET","ETIMEDOUT",
+  "ENOTFOUND","EAI_AGAIN","UND_ERR_CONNECT_TIMEOUT","UND_ERR_SOCKET",
+]);
+export function catalogMigrationDiagnostic(error:unknown):string {
+  let current:unknown=error;
+  for(let depth=0;depth<3;depth++){
+    if(!current||typeof current!=="object")break;
+    const info=current as {message?:unknown;code?:unknown;cause?:unknown};
+    if(typeof info.message==="string"&&safeInternalErrors.has(info.message))return info.message;
+    if(typeof info.code==="string"&&safeDriverCodes.has(info.code))return info.code;
+    current=info.cause;
+  }
+  return "CATALOG_V2_UNKNOWN";
 }

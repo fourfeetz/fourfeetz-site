@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { catalogV2Rows, migrateCatalogV2, migrationTarget, CATALOG_V2_MARKER } from "../../lib/store/catalog-v2-migration.ts";
+import { catalogMigrationDiagnostic, catalogV2Rows, migrateCatalogV2, migrationTarget, CATALOG_V2_MARKER } from "../../lib/store/catalog-v2-migration.ts";
 
 test("catalog migration is opt-in and explicitly bound to a Vercel target",()=>{
   assert.equal(migrationTarget({}),null);
@@ -35,4 +35,11 @@ test("unknown prior schema or preexisting mismatch fail before insert and roll b
   for(const f of [fake([],false),fake([{...catalogV2Rows[0],price:1}])]){
     await assert.rejects(()=>migrateCatalogV2(f.query));assert.equal(f.statements.at(-1),"ROLLBACK");assert.ok(!f.statements.some(s=>s.startsWith("INSERT")));assert.ok(!f.markers.has(CATALOG_V2_MARKER));
   }
+});
+
+test("migration diagnostics reveal only allowlisted fixed codes",()=>{
+  assert.equal(catalogMigrationDiagnostic(new Error("CATALOG_V2_PRIOR_MIGRATION_MISSING")),"CATALOG_V2_PRIOR_MIGRATION_MISSING");
+  assert.equal(catalogMigrationDiagnostic({message:"secret URL",code:"42501"}),"42501");
+  assert.equal(catalogMigrationDiagnostic({message:"secret URL",code:"private token"}),"CATALOG_V2_UNKNOWN");
+  assert.equal(catalogMigrationDiagnostic({cause:{code:"ENOTFOUND"}}),"ENOTFOUND");
 });
