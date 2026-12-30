@@ -196,6 +196,7 @@ export const koreanMemorialInsights: Record<KoreanMemorialInsightSlug, Productio
         ],
         links: [
           { text: "반려동물 추모영상 제작 서비스", href: serviceHref },
+          { text: "맞춤 사진 앨범 PDF 예시·상담", href: "/ko/store/custom-pet-photo-album" },
           { text: "강아지 추모영상이란? 무지개다리를 건넌 반려동물을 기억하는 방법", href: "/ko/insights/dog-memorial-video-rainbow-bridge" },
         ],
       },
