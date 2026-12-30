@@ -1,4 +1,4 @@
-import { getPaidAsset } from "@/lib/store/paid-assets";
+import { validatePaidAsset } from "@/lib/store/validate-paid-asset";
 import { getStoreProduct } from "@/lib/store";
 import { assertSameOriginMutation, readBoundedJsonObject, storeApiResponse, storeRequestErrorResponse } from "@/lib/store/api-security";
 import { getPaymentReadiness } from "@/lib/store/readiness";
@@ -25,8 +25,9 @@ export async function POST(request: Request) {
   const productSlug = typeof body.productSlug === "string" && /^[a-z0-9-]{1,100}$/.test(body.productSlug) ? body.productSlug : null;
   const locale = body.locale === "ko" ? "ko" : "en";
   const product = productSlug ? getStoreProduct(productSlug) : null;
-  if (!product || body.provider !== "TOSS" || product.priceKrw <= 0) return storeApiResponse("PRODUCT_UNAVAILABLE", 409);
-  if (product.slug === "pet-creator-pack" && (!readiness.paidDownload || !getPaidAsset(product.id, locale))) {
+  if (!product || product.kind !== "digital-download" || body.provider !== "TOSS" || product.priceKrw <= 0 || (product.koreanOnly && locale !== "ko")) return storeApiResponse("PRODUCT_UNAVAILABLE", 409);
+  const previewStarter = product.slug === "pet-video-starter-pack" && process.env.VERCEL_ENV !== "production" && readiness.tossSandbox && !readiness.paidDownload;
+  if (!previewStarter && (!readiness.paidDownload || !(await validatePaidAsset(product.id, locale)))) {
     return storeApiResponse("PRODUCT_UNAVAILABLE", 409);
   }
   if (body.refundPolicyAccepted !== true || body.refundPolicyVersion !== STORE_REFUND_POLICY_VERSION) return storeApiResponse("REFUND_POLICY_CONSENT_REQUIRED", 400);

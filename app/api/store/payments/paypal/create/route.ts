@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   }
 
   const product = typeof body.productSlug === "string" ? getStoreProduct(body.productSlug) : null;
-  if (!product || !getPaidAsset(product.id, "en")) return storeApiResponse("PRODUCT_UNAVAILABLE", 409);
+  if (!product || product.kind !== "digital-download" || product.koreanOnly || product.priceUsd <= 0 || !getPaidAsset(product.id, "en")) return storeApiResponse("PRODUCT_UNAVAILABLE", 409);
   if (body.refundPolicyAccepted !== true || body.refundPolicyVersion !== STORE_REFUND_POLICY_VERSION) {
     return storeApiResponse("REFUND_POLICY_CONSENT_REQUIRED", 400);
   }

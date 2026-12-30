@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NonCreatorProductPage from "@/components/store/NonCreatorProductPage";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, Check, CircleDollarSign, FileText, ShieldCheck, Wrench } from "lucide-react";
 import { formatStorePrice, type StoreLanguage, type StoreProduct } from "@/lib/store";
@@ -10,6 +11,7 @@ import StorePractice from "@/components/store/StorePractice";
 import TossCheckoutButton from "@/components/store/TossSandboxCheckoutButton";
 
 export default function StoreProductPage({ product, language }: { product: StoreProduct; language: StoreLanguage }) {
+  if (product.category !== "creator") return <NonCreatorProductPage product={product} language={language} />;
   const ko = language === "ko";
   const prefix = ko ? "/ko" : "";
   const readiness = getPaymentReadiness();
@@ -17,7 +19,7 @@ export default function StoreProductPage({ product, language }: { product: Store
   const freeDownloadEnabled = product.priceKrw === 0 && Boolean(product.freeAsset) && product.saleStatus === "available";
   const paypalMode = !ko && getPaidAsset(product.id, "en") ? readiness.paypalMode : null;
   const tossCheckoutEnabled = product.priceKrw > 0 && readiness.tossCheckout && ko
-    && (product.slug !== "pet-creator-pack" || (readiness.paidDownload && Boolean(getPaidAsset(product.id, "ko"))));
+    && ((readiness.paidDownload && Boolean(getPaidAsset(product.id, "ko"))) || (product.slug === "pet-video-starter-pack" && !productionEnvironment && readiness.tossSandbox && !readiness.paidDownload));
   const tossSandboxEnabled = tossCheckoutEnabled && readiness.tossSandbox;
   const tossProductionReviewSandbox = tossSandboxEnabled && readiness.tossProductionReviewSandbox;
   const tossLiveEnabled = tossCheckoutEnabled && readiness.tossLive;

@@ -1,9 +1,21 @@
 export type StoreLanguage = "en" | "ko";
+export type StoreCategory = "care" | "business" | "creator" | "custom";
+export type StoreKind = "free-download" | "digital-download" | "custom-service";
+export const storeCategories: readonly { id: StoreCategory; label: LocalizedText }[] = [
+  { id: "care", label: { ko: "보호자용", en: "For pet owners" } },
+  { id: "business", label: { ko: "업체용", en: "For pet businesses" } },
+  { id: "creator", label: { ko: "크리에이터용", en: "For creators" } },
+  { id: "custom", label: { ko: "맞춤제작", en: "Custom services" } },
+];
 export type StoreSaleStatus = "preparing" | "coming-soon" | "available";
 
 type LocalizedText = Readonly<Record<StoreLanguage, string>>;
 
 export type StoreProduct = Readonly<{
+  category: StoreCategory;
+  kind: StoreKind;
+  koreanOnly?: boolean;
+  preview?: Readonly<{ image: string; label: LocalizedText }>;
   id: string;
   slug: string;
   name: LocalizedText;
@@ -25,6 +37,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     id: "3f1ff879-9a8b-4d61-a78a-e47f2c330001",
     slug: "free-pet-video-prompt",
+    category: "creator", kind: "free-download",
     name: { en: "AI Pet Video Starter Guide", ko: "무료 반려동물 AI 영상 입문 가이드" },
     shortDescription: {
       en: "A free beginner guide with a ready-to-use prompt, production steps and a final checklist.",
@@ -47,6 +60,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     id: "3f1ff879-9a8b-4d61-a78a-e47f2c330002",
     slug: "pet-video-starter-pack",
+    category: "creator", kind: "digital-download",
     name: { en: "Pet Video Starter Pack", ko: "반려동물 영상 스타터 팩" },
     shortDescription: {
       en: "Practice three reusable pet-video scenes with a setup guide and troubleshooting checklist.",
@@ -77,6 +91,7 @@ export const storeProducts: readonly StoreProduct[] = [
   {
     id: "3f1ff879-9a8b-4d61-a78a-e47f2c330003",
     slug: "pet-creator-pack",
+    category: "creator", kind: "digital-download",
     name: { en: "Pet Creator Pack", ko: "펫 크리에이터 팩" },
     shortDescription: {
       en: "Four five-shot projects with 20 shot prompts, eight repair prompts, and continuity worksheets.",
@@ -99,6 +114,9 @@ export const storeProducts: readonly StoreProduct[] = [
     saleStatus: "coming-soon",
     level: { en: "Intermediate", ko: "중급" },
   },
+  {"slug":"pet-business-content-kit","id":"3f1ff879-9a8b-4d61-a78a-e47f2c330004","category":"business","kind":"digital-download","koreanOnly":true,"name":{"ko":"반려동물 업체 홍보 콘텐츠 키트","en":"Pet Business Content Kit (Korean edition)"},"shortDescription":{"ko":"반려동물 업체가 홍보 콘텐츠를 기획하고 게시할 때 활용하는 한국어 자료입니다.","en":"Korean-language planning resources for pet-business promotions."},"description":{"ko":"업체의 실제 서비스와 고객이 궁금해하는 정보를 정리하고, 홍보 콘텐츠 기획에 활용할 수 있는 디지털 자료입니다. 판매 시작 전 파일 구성과 사용 안내를 확인합니다.","en":"A Korean-language digital planning kit for pet businesses. The contents and instructions will be confirmed before sale; an English edition is not available."},"priceKrw":39000,"priceUsd":0,"image":"/images/services/pet-grooming-hotel-cover.webp","includedFiles":[],"supportedModels":[],"verifiedAt":null,"saleStatus":"coming-soon","level":{"ko":"한국어 ZIP","en":"Korean ZIP"}},
+  {"slug":"pet-care-record-kit","id":"3f1ff879-9a8b-4d61-a78a-e47f2c330005","category":"care","kind":"digital-download","koreanOnly":true,"name":{"ko":"반려동물 돌봄 기록 키트","en":"Pet Care Record Kit (Korean edition)"},"shortDescription":{"ko":"반려동물의 일상 돌봄을 기록하고 정리할 수 있는 한국어 자료입니다.","en":"Korean-language resources for organizing everyday pet-care records."},"description":{"ko":"반려동물의 생활 기록을 한곳에 정리하기 위한 자료입니다. 의료적 판단이나 진단을 대신하지 않습니다. 판매 시작 전 파일 구성과 사용 안내를 확인합니다.","en":"Resources for organizing everyday care records, not a substitute for veterinary care. Contents will be confirmed before sale; no English edition is available."},"priceKrw":9900,"priceUsd":0,"image":"/images/services/puppy-birthday-surprise-poster.jpg","includedFiles":[],"supportedModels":[],"verifiedAt":null,"saleStatus":"coming-soon","level":{"ko":"한국어 ZIP","en":"Korean ZIP"}},
+  {"slug":"custom-pet-photo-album","id":"3f1ff879-9a8b-4d61-a78a-e47f2c330006","category":"custom","kind":"custom-service","koreanOnly":true,"name":{"ko":"반려동물 맞춤 사진 앨범","en":"Custom Pet Photo Album (Korean service)"},"shortDescription":{"ko":"소중한 반려동물 사진을 담은 맞춤 디지털 앨범 제작 상담입니다.","en":"Consultation for a made-to-order digital pet photo album."},"description":{"ko":"사진과 원하는 분위기, 제작 범위, 납품 일정과 파일 형식을 상담에서 먼저 확정합니다. 49,000원 기준 상품이며 직접 결제하거나 이 페이지에서 사진을 제출하지 않습니다.","en":"A consultation-based Korean service priced at KRW 49,000. Scope, format and delivery are agreed before payment. Do not submit photos on this page."},"priceKrw":49000,"priceUsd":0,"image":"/images/services/pet-memorial-0914-cover.jpg","includedFiles":[{"ko":"협의 후 맞춤 디지털 앨범 제작","en":"Custom digital album, subject to agreed scope"}],"supportedModels":[],"verifiedAt":null,"saleStatus":"available","level":{"ko":"상담 후 제작","en":"Made to order"}},
 ] as const;
 
 export const storeProductSlugs = storeProducts.map((product) => product.slug);
@@ -117,3 +135,7 @@ export function formatStorePrice(priceKrw: number, language: StoreLanguage, pric
   return new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW", maximumFractionDigits: 0 }).format(priceKrw);
 }
 
+
+export function formatProductPrice(product: StoreProduct, language: StoreLanguage) {
+  return formatStorePrice(product.priceKrw, language, product.koreanOnly ? undefined : product.priceUsd);
+}

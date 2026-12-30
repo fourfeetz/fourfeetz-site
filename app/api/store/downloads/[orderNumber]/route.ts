@@ -35,7 +35,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ orde
       return storeApiResponse("DOWNLOAD_NOT_FOUND", 404);
     }
     const blob = await get(asset.pathname, { access: "private" });
-    if (!blob || blob.statusCode !== 200 || blob.blob.contentType !== "application/pdf") {
+    if (!blob || blob.statusCode !== 200 || blob.blob.contentType !== asset.mimeType) {
       await repository.updateDownloadAttempt(auditId, "ASSET_UNAVAILABLE");
       return storeApiResponse("DOWNLOAD_NOT_FOUND", 404);
     }
@@ -43,7 +43,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ orde
     await repository.updateDownloadAttempt(auditId, "STREAM_STARTED", transferStartedAt);
     return new Response(blob.stream, {
       headers: {
-        "Content-Type": "application/pdf",
+        "Content-Type": asset.mimeType,
         "Content-Disposition": `attachment; filename="${asset.filename}"`,
         "Content-Length": String(blob.blob.size),
         "Cache-Control": "private, no-store, max-age=0",

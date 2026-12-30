@@ -98,6 +98,11 @@ insert into products (id, slug, price, currency, status) values
   ('3f1ff879-9a8b-4d61-a78a-e47f2c330002', 'pet-video-starter-pack', 9900, 'KRW', 'preparing'),
   ('3f1ff879-9a8b-4d61-a78a-e47f2c330003', 'pet-creator-pack', 19900, 'KRW', 'coming-soon')
 on conflict (id) do nothing;
+insert into products (id, slug, price, currency, status) values
+ ('3f1ff879-9a8b-4d61-a78a-e47f2c330004','pet-business-content-kit',39000,'KRW','coming-soon'),
+ ('3f1ff879-9a8b-4d61-a78a-e47f2c330005','pet-care-record-kit',9900,'KRW','coming-soon')
+on conflict (id) do nothing;
+insert into store_schema_migrations (version) values ('20261229_004') on conflict (version) do nothing;
 
 insert into store_schema_migrations (version) values ('20261026_001')
 on conflict (version) do nothing;

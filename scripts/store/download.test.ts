@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createDownloadAccess, verifyDownloadAccess, type DownloadAccessRepository, type DownloadAccessToken } from "../../lib/store/download-access.ts";
-import { getPaidAsset } from "../../lib/store/paid-assets.ts";
+import { getPaidAsset, canSellPaidAsset } from "../../lib/store/paid-assets.ts";
 import { StorePaymentError } from "../../lib/store/payment.ts";
 
 class TokenRepository implements DownloadAccessRepository {
@@ -62,4 +62,15 @@ test("starter guide maps to distinct Korean and English private paths", () => {
 test("public URLs are never accepted as private asset mappings", () => {
   const productId = "3f1ff879-9a8b-4d61-a78a-e47f2c330002";
   assert.equal(getPaidAsset(productId, "ko", { STORE_PAID_PDF_KO_BLOB_PATH: "https://public.example/file.pdf" }), null);
+});
+
+test("Korean ZIP assets require product-specific activation, correct type and locale",()=>{
+ const id="3f1ff879-9a8b-4d61-a78a-e47f2c330004";
+ const env={STORE_BUSINESS_ZIP_KO_BLOB_PATH:"paid/pet-business-content-kit-ko.zip"};
+ assert.equal(getPaidAsset(id,"ko",env)?.mimeType,"application/zip");
+ assert.equal(getPaidAsset(id,"en",env),null);
+ assert.equal(canSellPaidAsset(id,"ko",env),false);
+ assert.equal(canSellPaidAsset(id,"ko",{...env,STORE_BUSINESS_ZIP_KO_ENABLED:"true"}),true);
+ assert.equal(canSellPaidAsset(id,"ko",{...env,STORE_BUSINESS_ZIP_KO_ENABLED:"true",STORE_BUSINESS_ZIP_KO_BLOB_PATH:"paid/fake.pdf"}),false);
+ assert.equal(getPaidAsset("3f1ff879-9a8b-4d61-a78a-e47f2c330006","ko",env),null);
 });

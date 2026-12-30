@@ -27,7 +27,11 @@ export function getPaymentReadiness(env: PaymentEnvironment = process.env): Paym
   const previewEnvironment = env.VERCEL_ENV === "preview" || (env.NODE_ENV === "development" && !env.VERCEL_ENV);
   const productionEnvironment = env.VERCEL_ENV === "production";
   const blobCredentials = Boolean(env.BLOB_STORE_ID || env.BLOB_READ_WRITE_TOKEN);
-  const privatePaidAssets = Boolean(env.STORE_PAID_PDF_KO_BLOB_PATH && env.STORE_PAID_PDF_EN_BLOB_PATH);
+  const privatePaidAssets = Boolean(
+    (env.STORE_PAID_PDF_KO_BLOB_PATH && env.STORE_PAID_PDF_EN_BLOB_PATH) ||
+    (env.STORE_BUSINESS_ZIP_KO_ENABLED === "true" && env.STORE_BUSINESS_ZIP_KO_BLOB_PATH) ||
+    (env.STORE_CARE_ZIP_KO_ENABLED === "true" && env.STORE_CARE_ZIP_KO_BLOB_PATH)
+  );
   const database = Boolean(env.DATABASE_URL);
   const paidDownload = (previewEnvironment || productionEnvironment)
     && env.STORE_PAID_DOWNLOADS_ENABLED === "true"

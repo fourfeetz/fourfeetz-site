@@ -1,0 +1,28 @@
+import Image from "next/image";
+import Link from "next/link";
+import { formatProductPrice, type StoreLanguage, type StoreProduct } from "@/lib/store";
+import { validatePaidAsset } from "@/lib/store/validate-paid-asset";
+import { getPaymentReadiness } from "@/lib/store/readiness";
+import TossCheckoutButton from "@/components/store/TossSandboxCheckoutButton";
+import { StoreView } from "@/components/store/StoreAnalytics";
+
+export default async function NonCreatorProductPage({product,language}:{product:StoreProduct;language:StoreLanguage}) {
+  const ko=language==="ko"; const prefix=ko?"/ko":"";
+  const custom=product.kind==="custom-service";const readiness=getPaymentReadiness();
+  const checkout=ko&&!custom&&readiness.paidDownload&&readiness.tossCheckout&&await validatePaidAsset(product.id,language);
+  const status=custom?(ko?"상담 후 제작":"Consultation only"):!ko?"Korean edition only — not sold in English":checkout?(readiness.tossLive?"판매 중":"테스트 결제"):"출시 준비 중";
+  return <main className="bg-[#fbf7f0] px-6 py-14 text-[#2b2119]"><div className="mx-auto max-w-6xl">
+    <Link href={prefix+"/store"} className="font-bold text-[#6f4e37]">{ko?"← 스토어":"← Store"}</Link>
+    {ko&&checkout?<StoreView slug={product.slug} language={language} price={product.priceKrw} currency="KRW"/>:null}
+    <section className="mt-8 grid gap-10 lg:grid-cols-2"><div className="relative aspect-[4/3] overflow-hidden rounded-[36px] bg-white shadow"><Image src={product.image} alt={ko?"상품 소개 이미지":"Product illustration"} fill sizes="(min-width:1024px) 48vw,100vw" className="object-cover"/></div>
+      <div><span className="rounded-full bg-[#e9dbc8] px-4 py-2 text-sm font-bold">{status}</span><h1 className="mt-6 text-5xl font-black">{product.name[language]}</h1><p className="mt-5 text-3xl font-black text-[#6f4e37]">{formatProductPrice(product,language)}</p><p className="mt-6 leading-8">{product.description[language]}</p>
+      {custom?<><p className="mt-5 rounded-xl bg-white p-5">{ko?"상담 → 제작 범위·일정·금액 합의 → 개인정보와 사진 전달 방법 안내 → 별도 계약 및 결제 → 시안 검토 → 납품. 이 페이지에서는 사진이나 개인정보를 받지 않습니다.":"Consultation → agree scope and schedule → secure photo-transfer guidance → separate contract and payment → review and delivery. No photos or personal information are collected on this page."}</p><Link href={prefix+"/services#contact"} className="mt-6 inline-flex rounded-full bg-[#6f4e37] px-7 py-4 font-bold text-white">{ko?"맞춤 사진 앨범 문의":"Request consultation"}</Link></>:checkout?<TossCheckoutButton productSlug={product.slug} clientKey={process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY!} label={readiness.tossLive?"국내 결제하기":"국내 테스트 결제"} checkoutBasePath="/ko/store/checkout" language={language}/>:<p className="mt-5 rounded-xl bg-white p-5">{ko?"파일 검수와 비공개 전달 준비가 완료되면 판매를 시작합니다. 현재 결제할 수 없습니다.":"The downloadable ZIP is Korean-only. No English checkout is available."}</p>}
+      </div></section>
+    <section className="mt-12 rounded-[28px] border border-[#eadfce] bg-white p-8"><h2 className="text-3xl font-black">{ko?(custom?"제작 안내":"포함 자료 및 미리보기"):(custom?"Service details":"Included files and preview")}</h2>
+      {product.includedFiles.length?<ul className="mt-5 list-disc space-y-3 pl-6">{product.includedFiles.map(file=><li key={file[language]}>{file[language]}</li>)}</ul>:<p className="mt-5">{ko?"실제 구성과 미리보기는 공개 준비 중입니다.":"Actual contents and previews are in preparation."}</p>}
+      {product.preview?<><p className="mt-5">{product.preview.label[language]}</p><div className="relative mt-4 aspect-[4/3] max-w-2xl"><Image src={product.preview.image} alt={product.preview.label[language]} fill sizes="(min-width:1024px) 640px,100vw" className="object-contain"/></div></>:null}
+      {!custom?<><p className="mt-6">{ko?"한국어 ZIP 디지털 콘텐츠이며 결제 후 구매 권한이 확인되면 비공개 다운로드로 제공합니다. 다운로드 전 상품 구성과 이용 범위, 환불정책을 확인하세요.":"Korean-language digital ZIP, delivered privately only after purchase verification. Review contents, permitted use and refund policy before purchasing."}</p><Link href={prefix+"/refund-policy"} className="mt-4 inline-block underline">{ko?"환불정책":"Refund policy"}</Link></>:null}
+    </section>
+    <Link href={prefix+"/store/support"} className="mt-8 inline-block font-bold underline">{ko?"스토어 고객 지원":"Store support"}</Link>
+  </div></main>;
+}
