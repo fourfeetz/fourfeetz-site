@@ -87,8 +87,8 @@ export default function Header() {
   const desktopStoreOpen = desktopStoreMode !== null;
   const lifePrefix = lang === "ko" ? "/ko" : "";
   const lifeHref = lifePrefix + "/pet-life";
-  const lifeLabel = lang === "ko" ? "반려생활" : "Pet Life";
-  const lifeToggleLabel = lang === "ko" ? "반려생활 하위 메뉴" : "Pet Life submenu";
+  const lifeLabel = lang === "ko" ? "반려생활 정보" : "Pet Life Info";
+  const lifeToggleLabel = lang === "ko" ? "반려생활 정보 하위 메뉴" : "Pet Life Info submenu";
   const lifeItems = [
     ...petLifeSections.map(section => ({href: lifeHref + "/" + section.slug, label: lang === "ko" ? section.ko : section.en})),
     {href: lifePrefix + "/tools", label: lang === "ko" ? "무료 도구" : "Free Tools"},
