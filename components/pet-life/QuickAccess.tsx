@@ -8,9 +8,9 @@ import styles from "./QuickAccess.module.css";
 
 const shortcuts = [
   { slug: "emergency-vets", icon: "emergency", ko: "응급 동물병원", en: "Emergency vets", emergency: true },
-  { slug: "funerals", icon: "memorial", ko: "장례식장", en: "Pet funeral", emergency: false },
-  { slug: "facilities", icon: "facility", ko: "호텔·카페·시설", en: "Pet facilities", emergency: false },
   { slug: "benefits", icon: "benefits", ko: "지원사업", en: "Pet benefits", emergency: false },
+  { slug: "facilities", icon: "facility", ko: "호텔·카페·시설", en: "Pet facilities", emergency: false },
+  { slug: "funerals", icon: "memorial", ko: "장례식장", en: "Pet funeral", emergency: false },
   { slug: "", icon: "home", ko: "반려생활 전체", en: "Pet Life Center", emergency: false },
 ] as const;
 type IconName = (typeof shortcuts)[number]["icon"] | "launcher" | "close";

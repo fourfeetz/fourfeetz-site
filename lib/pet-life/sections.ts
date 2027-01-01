@@ -12,16 +12,16 @@ export const petLifeSections = [
     "detailEn": "Find published hours, call clinics directly and locate nearby veterinary services on a map."
   },
   {
-    "slug": "funerals",
-    "ko": "반려동물 장례식장 찾기",
-    "en": "Pet Funeral & Cremation",
-    "koDesc": "반려동물 장례식장 지역별 연락처·장례비·개별화장·운구·추모서비스와 공식 인허가 확인을 비교하세요.",
-    "enDesc": "Find pet funeral and cremation services, compare published rates, transport and memorial options, and check licensing.",
-    "tagKo": "장례 · 운구 · 추모",
-    "tagEn": "Funeral · transport · memorial",
-    "icon": "memorial",
-    "detailKo": "장례식장 공개 요금과 포함 항목을 비교하고 전화·지도·공식 인허가 조회로 확인합니다.",
-    "detailEn": "Compare posted rates and inclusions, check official registration and contact providers directly."
+    "slug": "benefits",
+    "ko": "반려동물 혜택·지원사업 찾기",
+    "en": "Pet Benefits Finder",
+    "koDesc": "한국·미국·영국·캐나다·호주·일본의 선별된 반려동물 지원사업, 대상·기간·준비서류와 공식 공고를 확인하세요.",
+    "enDesc": "Explore selected government and local pet benefits across South Korea, the US, UK, Canada, Australia and Japan. Compare eligibility, dates and official notices.",
+    "tagKo": "지원사업 · 공식 공고",
+    "tagEn": "Benefits · official notices",
+    "icon": "calendar",
+    "detailKo": "6개국의 국가·지역별 지원금, 신청 자격과 필요한 일정·서류를 확인합니다.",
+    "detailEn": "Find selected benefits across six countries and check eligibility, documents and dates."
   },
   {
     "slug": "facilities",
@@ -36,16 +36,16 @@ export const petLifeSections = [
     "detailEn": "Compare locations, pet admission conditions, facility details and published prices."
   },
   {
-    "slug": "benefits",
-    "ko": "반려동물 혜택·지원사업 찾기",
-    "en": "Pet Benefits Finder",
-    "koDesc": "한국·미국·영국·캐나다·호주·일본의 선별된 반려동물 지원사업, 대상·기간·준비서류와 공식 공고를 확인하세요.",
-    "enDesc": "Explore selected government and local pet benefits across South Korea, the US, UK, Canada, Australia and Japan. Compare eligibility, dates and official notices.",
-    "tagKo": "지원사업 · 공식 공고",
-    "tagEn": "Benefits · official notices",
-    "icon": "calendar",
-    "detailKo": "6개국의 국가·지역별 지원금, 신청 자격과 필요한 일정·서류를 확인합니다.",
-    "detailEn": "Find selected benefits across six countries and check eligibility, documents and dates."
+    "slug": "funerals",
+    "ko": "반려동물 장례식장 찾기",
+    "en": "Pet Funeral & Cremation",
+    "koDesc": "반려동물 장례식장 지역별 연락처·장례비·개별화장·운구·추모서비스와 공식 인허가 확인을 비교하세요.",
+    "enDesc": "Find pet funeral and cremation services, compare published rates, transport and memorial options, and check licensing.",
+    "tagKo": "장례 · 운구 · 추모",
+    "tagEn": "Funeral · transport · memorial",
+    "icon": "memorial",
+    "detailKo": "장례식장 공개 요금과 포함 항목을 비교하고 전화·지도·공식 인허가 조회로 확인합니다.",
+    "detailEn": "Compare posted rates and inclusions, check official registration and contact providers directly."
   },
   {
     "slug": "local-prices",
