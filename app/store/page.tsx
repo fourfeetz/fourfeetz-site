@@ -3,7 +3,7 @@ import StoreLandingPage from "@/components/store/StoreLandingPage";
 import { englishLanguageAlternates } from "@/lib/localization";
 
 const title = "Pet Care, Business & Creator Digital Store | FourFeetz";
-const description = "Browse pet care records, pet-business operations resources, AI video prompt packs, free guides and custom photo album consultations. English previews and editable digital templates available.";
+const description = "Browse pet care records, pet-business operations resources, AI video prompt packs, free guides, custom photo albums, Korean video localization, English catalog design and fillable PDF or Excel consultations.";
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,
