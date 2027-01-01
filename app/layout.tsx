@@ -9,6 +9,7 @@ import RelatedPosts from "@/components/RelatedPosts";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import InfolinksConsent from "@/components/InfolinksConsent";
 import CommentsGate from "@/components/comments/CommentsGate";
+import QuickAccessShell from "@/components/pet-life/QuickAccess";
 import Script from "next/script";
 import { englishLanguageAlternates } from "@/lib/localization";
 
@@ -51,14 +52,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang={language}>
-      <head><link rel="alternate" type="application/rss+xml" title="FourFeetz 인사이트" href="https://fourfeetz.com/rss.xml" /></head>
+      <head><link rel="manifest" href={language === "ko" ? "/manifest-ko.webmanifest" : "/manifest-en.webmanifest"} /><link rel="alternate" type="application/rss+xml" title="FourFeetz 인사이트" href="https://fourfeetz.com/rss.xml" /></head>
       <body className="font-sans">
         <LanguageProvider>
           <Header />
-          {children}
-          <CommentsGate path={path} />
-          <RelatedPosts />
-          <Footer />
+          <QuickAccessShell>
+            {children}
+            <CommentsGate path={path} />
+            <RelatedPosts />
+            <Footer />
+          </QuickAccessShell>
         </LanguageProvider>
         <GoogleAnalytics gaId="G-T4L4K2EHN2" />
         <Analytics />

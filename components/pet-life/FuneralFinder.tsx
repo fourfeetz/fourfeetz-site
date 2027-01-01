@@ -9,7 +9,7 @@ type LocalText = [string, string];
 type Facility = {
   id: string; n: string; en: string; region: string; addr: string; phone: string;
   hot: boolean; late: boolean; consult?: LocalText; hour: string; permit: string;
-  source: string; priceSource: string; price: number; scope: LocalText;
+  source: string; priceSource: string; price: number | null; hourText?: LocalText; scope: LocalText;
   tax: "included" | "excluded" | "unknown"; inclusion: LocalText; extra: LocalText;
   pickup: LocalText | null; memorial: LocalText; mem: boolean; individual: boolean;
 };
@@ -396,6 +396,539 @@ const facilities: Facility[] = [
     ],
     "mem": true,
     "individual": true
+  },
+  {
+    "id": "fourpaws-sejong",
+    "n": "포포즈 세종점",
+    "en": "Four Paws Sejong",
+    "region": "세종",
+    "addr": "세종특별자치시 부강면 시목부강로 620",
+    "phone": "1588-2888",
+    "hot": true,
+    "late": false,
+    "hour": "08:00–24:00 (last booking 22:00)",
+    "permit": "",
+    "source": "https://www.fourpaws.co.kr/service/store/sejong",
+    "priceSource": "https://magazine.fourpaws.co.kr/blog/pet-funeral-home-cost/",
+    "price": 300000,
+    "scope": [
+      "일반 반려동물 10kg 이하",
+      "Regular pets ≤10 kg"
+    ],
+    "tax": "included",
+    "inclusion": [
+      "개별 화장, 단독 추모, 염습, 기본 유골함",
+      "Individual cremation, private farewell, preparation, standard urn"
+    ],
+    "extra": [
+      "10kg 초과 시 kg당 1만원, 해당 지점 최대 30kg",
+      "Over 10 kg: ₩10,000/kg; branch limit 30 kg"
+    ],
+    "pickup": [
+      "예약 시 지원 지역 편도 운구 무료, 조건 문의",
+      "Free one-way transport in eligible areas by reservation; check terms"
+    ],
+    "memorial": [
+      "봉안당·산골장·추모스톤",
+      "Columbarium, ash scattering, memorial stones"
+    ],
+    "mem": true,
+    "individual": true,
+    "hourText": [
+      "08:00–24:00 (예약 마감 22:00)",
+      "08:00–24:00 (last booking 22:00)"
+    ]
+  },
+  {
+    "id": "fourpaws-ilsan",
+    "n": "포포즈 일산점",
+    "en": "Four Paws Ilsan",
+    "region": "경기",
+    "addr": "경기도 고양시 일산동구 은마길63번길 25-2",
+    "phone": "1588-2888",
+    "hot": true,
+    "late": true,
+    "hour": "24 hours by appointment",
+    "permit": "",
+    "source": "https://magazine.fourpaws.co.kr/stores/ilsan/",
+    "priceSource": "https://magazine.fourpaws.co.kr/blog/pet-funeral-home-cost/",
+    "price": 300000,
+    "scope": [
+      "일반 반려동물 10kg 이하",
+      "Regular pets ≤10 kg"
+    ],
+    "tax": "included",
+    "inclusion": [
+      "개별 화장, 단독 추모, 염습, 기본 유골함",
+      "Individual cremation, private farewell, preparation, standard urn"
+    ],
+    "extra": [
+      "10kg 초과 시 kg당 1만원, 해당 지점 최대 20kg",
+      "Over 10 kg: ₩10,000/kg; branch limit 20 kg"
+    ],
+    "pickup": [
+      "예약 시 지원 지역 편도 운구 무료, 조건 문의",
+      "Free one-way transport in eligible areas by reservation; check terms"
+    ],
+    "memorial": [
+      "봉안당·산골장·추모스톤",
+      "Columbarium, ash scattering, memorial stones"
+    ],
+    "mem": true,
+    "individual": true,
+    "hourText": [
+      "24시간 예약제",
+      "24 hours by appointment"
+    ]
+  },
+  {
+    "hot": false,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "당일 및 야간 예약 안내, 방문 전 확인",
+      "Same-day and night appointments advertised; confirm first"
+    ],
+    "permit": "",
+    "tax": "included",
+    "pickup": null,
+    "mem": true,
+    "individual": true,
+    "id": "arium",
+    "n": "아리움 전주",
+    "en": "Arium Jeonju",
+    "region": "전북",
+    "addr": "전북 전주시 완산구 콩쥐팥쥐로 1705-44",
+    "phone": "063-223-7942",
+    "source": "https://www.arium.kr/",
+    "priceSource": "https://www.arium.kr/",
+    "price": 250000,
+    "scope": [
+      "15kg 미만 기본 장례",
+      "Basic funeral <15 kg"
+    ],
+    "inclusion": [
+      "염습·개별 추모·단독 화장·백자 유골함·증명서",
+      "Preparation, private farewell, individual cremation, porcelain urn, certificate"
+    ],
+    "extra": [
+      "15~30kg 미만 40만원, 30~50kg 미만 50만원, 50kg 이상 100만원",
+      "15–<30 kg ₩400,000; 30–<50 kg ₩500,000; ≥50 kg ₩1,000,000"
+    ],
+    "memorial": [
+      "루세떼·봉안당·무지개정원",
+      "Lucete memorial gems, columbarium, memorial garden"
+    ]
+  },
+  {
+    "hot": false,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "09:00–23:00 예약제, 시간 외 문의",
+      "09:00–23:00 by reservation; inquire after hours"
+    ],
+    "permit": "4190000-038-2022-0001",
+    "tax": "unknown",
+    "pickup": [
+      "원주·춘천·횡성 등 유료 운구 문의",
+      "Paid transport in Wonju, Chuncheon, Hoengseong and other areas"
+    ],
+    "mem": true,
+    "individual": true,
+    "id": "pettoheaven",
+    "n": "패투헤븐 원주",
+    "en": "Pet to Heaven Wonju",
+    "region": "강원",
+    "addr": "강원도 원주시 소초면 현촌길 90-3",
+    "phone": "033-745-4211",
+    "source": "https://www.pettoheaven.co.kr/",
+    "priceSource": "https://www.pettoheaven.co.kr/cost",
+    "price": null,
+    "scope": [
+      "패키지 비용 전화 문의",
+      "Package prices by inquiry"
+    ],
+    "inclusion": [
+      "개별 화장·추모실·유골 확인, 구성 확인",
+      "Individual cremation, farewell room, remains inspection; confirm package"
+    ],
+    "extra": [
+      "관·유골함·스톤 선택에 따른 차이",
+      "Coffin, urn and stone choices vary"
+    ],
+    "memorial": [
+      "봉안당·메모리얼스톤",
+      "Columbarium and memorial stones"
+    ]
+  },
+  {
+    "hot": true,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "예약 시 확인",
+      "Confirm appointment"
+    ],
+    "permit": "제5710000-038-2026-0001호",
+    "tax": "unknown",
+    "pickup": [
+      "운구·비동행 장례, 거리별 조건 문의",
+      "Transport and unattended service; ask about distance fees"
+    ],
+    "mem": true,
+    "individual": true,
+    "id": "byeolg",
+    "n": "별지 청주",
+    "en": "Byeolji Cheongju",
+    "region": "충북",
+    "addr": "충북 청주시 서원구 남이면 부용외천2길 42-170",
+    "phone": "043-260-2486",
+    "source": "https://byeolg.com/",
+    "priceSource": "https://byeolg.com/pricing",
+    "price": 270000,
+    "scope": [
+      "1kg 이상~5kg 이하 스탠다드",
+      "Standard funeral 1–5 kg"
+    ],
+    "inclusion": [
+      "개별 화장·전용 추모 공간·염습·유골함·헌화",
+      "Individual cremation, farewell room, preparation, urn and flowers"
+    ],
+    "extra": [
+      "5kg 초과~10kg 이하 30만원, 10kg 초과 체중별 차등",
+      "Over 5–10 kg ₩300,000; weight tiers above 10 kg"
+    ],
+    "memorial": [
+      "봉안당·수목장·루세떼",
+      "Columbarium, tree burial and Lucete"
+    ]
+  },
+  {
+    "hot": true,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "화장로 운영 07:00–22:00 (연중무휴), 예약제",
+      "Cremation 07:00–22:00 daily, by reservation"
+    ],
+    "permit": "4400000-038-2012-0001",
+    "tax": "included",
+    "pickup": [
+      "운구 지역·비용 확인",
+      "Confirm transport area and fee"
+    ],
+    "mem": false,
+    "individual": true,
+    "id": "goodbyepet",
+    "n": "굿바이펫 제천",
+    "en": "Goodbye Pet Jecheon",
+    "region": "충북",
+    "addr": "충북 제천시 봉양읍 장평로 95",
+    "phone": "010-3409-2002",
+    "source": "https://www.goodbyepet.co.kr/locations",
+    "priceSource": "https://www.goodbyepet.co.kr/guide/cost",
+    "price": 350000,
+    "scope": [
+      "너비 40cm 소형관 입관 기준 (체중 기준 아님)",
+      "40 cm small coffin, not a weight-based fee"
+    ],
+    "inclusion": [
+      "염습·오동나무관·개별 화장·백자 유골단지·나무 유골함",
+      "Preparation, paulownia coffin, individual cremation, porcelain and wooden containers"
+    ],
+    "extra": [
+      "체형·품종·성별에 따라 차등, 17:30 이후 5만원 추가",
+      "Frame, breed and sex affect pricing; after 17:30 add ₩50,000"
+    ],
+    "memorial": [
+      "백자 단지·수목장용 나무함 포함, 별도 안치시설 문의",
+      "Porcelain and timber containers included; ask about memorial facilities"
+    ]
+  },
+  {
+    "hot": true,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "화장로 운영 07:00–22:00 (연중무휴), 예약제",
+      "Cremation 07:00–22:00 daily, by reservation"
+    ],
+    "permit": "4440000-038-2020-0001",
+    "tax": "included",
+    "pickup": [
+      "운구 지역·비용 확인",
+      "Confirm transport area and fee"
+    ],
+    "mem": false,
+    "individual": true,
+    "id": "smileagain",
+    "n": "스마일어게인 영동",
+    "en": "Smile Again Yeongdong",
+    "region": "충북",
+    "addr": "충북 영동군 추풍령면 작동1길 81",
+    "phone": "010-3409-2002",
+    "source": "https://www.goodbyepet.co.kr/locations",
+    "priceSource": "https://www.goodbyepet.co.kr/guide/cost",
+    "price": 350000,
+    "scope": [
+      "너비 40cm 소형관 입관 기준 (체중 기준 아님)",
+      "40 cm small coffin, not a weight-based fee"
+    ],
+    "inclusion": [
+      "염습·오동나무관·개별 화장·백자 유골단지·나무 유골함",
+      "Preparation, paulownia coffin, individual cremation, porcelain and wooden containers"
+    ],
+    "extra": [
+      "체형·품종·성별에 따라 차등, 17:30 이후 5만원 추가",
+      "Frame, breed and sex affect pricing; after 17:30 add ₩50,000"
+    ],
+    "memorial": [
+      "백자 단지·수목장용 나무함 포함, 별도 안치시설 문의",
+      "Porcelain and timber containers included; ask about memorial facilities"
+    ]
+  },
+  {
+    "hot": false,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "09:00–18:00 (시간 외 장례 문의)",
+      "09:00–18:00 (ask about after-hours ceremonies)"
+    ],
+    "permit": "제5220000-038-2020-0001호",
+    "tax": "included",
+    "pickup": [
+      "편도 최소 3만원, 지역별 문의",
+      "One way from ₩30,000; confirm by area"
+    ],
+    "mem": true,
+    "individual": true,
+    "id": "sweetdream",
+    "n": "스윗드림펫 칠곡",
+    "en": "Sweet Dream Pet Chilgok",
+    "region": "경북",
+    "addr": "경북 칠곡군 가산면 다부거문1길 51-68",
+    "phone": "054-974-2220",
+    "consult": [
+      "온라인상담 06:00–24:00 안내, 긴급콜 별도",
+      "Online consultation 06:00–24:00 advertised; emergency call"
+    ],
+    "source": "https://sweetdreampet.com/",
+    "priceSource": "https://sweetdreampet.com/guide/prices/",
+    "price": 240000,
+    "scope": [
+      "5kg 미만 단독 추모 및 개별 화장",
+      "Private farewell and individual cremation <5 kg"
+    ],
+    "inclusion": [
+      "단독 추모·개별 화장·종이관",
+      "Private farewell, individual cremation, paper coffin"
+    ],
+    "extra": [
+      "염습 5만원(소·중형), 유골함 4만원부터, 야간·휴일 할증",
+      "Preparation ₩50,000 (small/medium), urns from ₩40,000, after-hours surcharges"
+    ],
+    "memorial": [
+      "메모리얼 홀·수목장·로니테 스톤",
+      "Memorial hall, tree burial, Ronite stones"
+    ]
+  },
+  {
+    "hot": true,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "24시간 운영 안내, 100% 예약제 (당일 예약 가능)",
+      "24-hour operation advertised, appointment only (same-day reservations possible)"
+    ],
+    "permit": "제4760000-038-2021-0001호",
+    "tax": "unknown",
+    "pickup": [
+      "운구 가능, 비용·지역 확인",
+      "Transport offered; confirm fees and area"
+    ],
+    "mem": true,
+    "individual": true,
+    "id": "osupet",
+    "n": "오수 펫 추모공원 임실",
+    "en": "Osu Pet Memorial Park Imsil",
+    "region": "전북",
+    "addr": "전북특별자치도 임실군 오수면 춘향로 1554-95",
+    "phone": "063-643-0486",
+    "source": "https://www.osupet.com/about/location/",
+    "priceSource": "https://www.osupet.com/service/basic/",
+    "price": null,
+    "scope": [
+      "5kg 이하 기본 장례 안내, 금액 전화 확인",
+      "Basic funeral ≤5 kg; confirm amount"
+    ],
+    "inclusion": [
+      "개별 화장·유골 확인 안내, 상품별 구성 확인",
+      "Individual cremation and remains inspection advertised; confirm package"
+    ],
+    "extra": [
+      "5kg 초과 체중별 비용 및 선택 상품 확인",
+      "Ask about weight surcharge over 5 kg and options"
+    ],
+    "memorial": [
+      "봉안당·수목장·로시오스톤",
+      "Columbarium, tree burial, Rocio stones"
+    ]
+  },
+  {
+    "hot": true,
+    "late": false,
+    "hour": "Confirm appointment",
+    "hourText": [
+      "주간 장례 안내 09:00–18:00, 야간 예약은 전화 확인",
+      "Daytime funeral 09:00–18:00; confirm night appointments"
+    ],
+    "permit": "4960000-038-2021-0001",
+    "tax": "unknown",
+    "pickup": [
+      "비대면 장례 관내 픽업·유골 전달 무료 안내, 조건 문의",
+      "Local pickup and return advertised free for unattended funeral; confirm terms"
+    ],
+    "mem": true,
+    "individual": false,
+    "id": "timeto",
+    "n": "타임투 함평",
+    "en": "Time To Hampyeong",
+    "region": "전남",
+    "addr": "전남 함평군 학교면 학교월봉길 217",
+    "phone": "061-322-0122",
+    "source": "https://timeto.lightweb.kr/about",
+    "priceSource": "https://timeto.lightweb.kr/funeral-service/",
+    "price": null,
+    "scope": [
+      "주·야간 및 체중별 요금 확인",
+      "Confirm weight and daytime/night fees"
+    ],
+    "inclusion": [
+      "염습·추모 공간·유골함 인도·장례확인서 안내, 상품 확인",
+      "Preparation, farewell room, urn return and certificate advertised; confirm package"
+    ],
+    "extra": [
+      "관·수의·스톤 등 선택 상품 문의",
+      "Ask about coffin, shroud and stone options"
+    ],
+    "memorial": [
+      "타임스톤·추모 앨범",
+      "TimeStone and memorial album"
+    ]
+  }
+];
+const international: {country: LocalText; city: LocalText; name: string; price: string; scope: LocalText; detail: LocalText; url: string; phone: string|null}[] = [
+  {
+    "country": [
+      "미국",
+      "United States"
+    ],
+    "city": [
+      "일리노이주 페킨",
+      "Pekin, Illinois"
+    ],
+    "name": "Preston-Hanley Pet Crematory",
+    "price": "USD $125",
+    "scope": [
+      "30lb 이하 개별 화장",
+      "Private cremation up to 30 lb"
+    ],
+    "detail": [
+      "화장·유골 처리 및 안치 준비 포함, 자택 운구 US$100 별도. 유골함 포함 여부 확인.",
+      "Cremation and remains preparation included; home pickup US$100 extra. Confirm urn inclusion."
+    ],
+    "url": "https://www.prestonhanleypets.com/what-we-do/pricing",
+    "phone": "+1-309-346-2176"
+  },
+  {
+    "country": [
+      "영국",
+      "United Kingdom"
+    ],
+    "city": [
+      "노팅엄",
+      "Nottingham"
+    ],
+    "name": "Nottingham Pet Crematorium",
+    "price": "GBP £175",
+    "scope": [
+      "5kg 이하 개 개별 화장 안내, VAT 포함",
+      "Dog up to 5 kg; VAT included"
+    ],
+    "detail": [
+      "5kg 이하 고양이 £135; 당일 추가 £95, 참관 추가 £155. 운구 견적 별도.",
+      "Cat up to 5 kg £135; same-day £95 extra, witnessed £155 extra. Ask for transport quote."
+    ],
+    "url": "https://nottingham-pet-crematorium.com/price-list/",
+    "phone": "+44-115-981-6850"
+  },
+  {
+    "country": [
+      "캐나다",
+      "Canada"
+    ],
+    "city": [
+      "온타리오주 나이아가라",
+      "Niagara Region, Ontario"
+    ],
+    "name": "Canalside Pet Cremation",
+    "price": "CAD $270",
+    "scope": [
+      "0~5lb 개별 화장",
+      "Private cremation 0–5 lb"
+    ],
+    "detail": [
+      "기본 유골함 포함; 합동 화장은 유골 반환 없음. 세금·운구 조건 확인.",
+      "Standard urn included; communal cremation does not return ashes. Confirm taxes and transport."
+    ],
+    "url": "https://www.canalsidepets.com/pet-cremation",
+    "phone": "+1-289-480-1007"
+  },
+  {
+    "country": [
+      "호주",
+      "Australia"
+    ],
+    "city": [
+      "시드니·블루마운틴",
+      "Sydney and Blue Mountains"
+    ],
+    "name": "Pet Memorial Australia",
+    "price": "AUD $540",
+    "scope": [
+      "Private Farewell 기본 패키지, GST 포함",
+      "Private Farewell base package, GST included"
+    ],
+    "detail": [
+      "개별 화장·운구·유골 반환·증명서 및 산골용 튜브 포함, 유골함 별도. 50kg 초과·시간 외 추가 요금.",
+      "Private cremation, collection, return, certificate and scatter tube; urn extra. Surcharges for over 50 kg and after hours."
+    ],
+    "url": "https://petmemorialaustralia.com.au/pet-cremation-bookings/",
+    "phone": "+61-489-271-267"
+  },
+  {
+    "country": [
+      "일본",
+      "Japan"
+    ],
+    "city": [
+      "도쿄 시나가와",
+      "Shinagawa, Tokyo"
+    ],
+    "name": "Jounan Pet Cemetery (城南ペット霊園)",
+    "price": "JPY ¥29,700",
+    "scope": [
+      "고양이·소형견 개별 화장 예시",
+      "Example for cat/small dog individual cremation"
+    ],
+    "detail": [
+      "입회 화장 ¥62,700, 유골 배송 ¥13,200 별도. 09:00–17:00, 업체에 예약 확인.",
+      "Witnessed cremation ¥62,700; delivery ¥13,200 extra. 09:00–17:00; confirm appointment."
+    ],
+    "url": "https://petsousai.com/en/",
+    "phone": null
   }
 ];
 const registry = "https://www.animal.go.kr/front/awtis/shop/salesList.do?menuNo=5000000023";
@@ -410,6 +943,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
   const ko = language === "ko";
   const t = (k: string, e: string) => ko ? k : e;
   const loc = (x: LocalText) => x[ko ? 0 : 1];
+  const [overseasCountry,setOverseasCountry]=useState("all");
   const [region,setRegion]=useState("all");
   const [keyword,setKeyword]=useState("");
   const [filter,setFilter]=useState("all");
@@ -417,12 +951,21 @@ export default function FuneralFinder({language}: {language: Lang}) {
   const [quotes,setQuotes]=useState<Record<string, string[]>>({});
  const [weight,setWeight]=useState("5");
  const weightValue=weight.trim()===""?NaN:Number(weight);
- const estimate=(f:Facility)=>funeralWeightFee(f.id,weightValue);
+ const estimate=(f:Facility)=>{
+   const w=weightValue;
+   if(!Number.isFinite(w)||w<=0||w>100)return null;
+   if(f.id==="fourpaws-sejong"||f.id==="fourpaws-ilsan"){const max=f.id==="fourpaws-sejong"?30:20;return w>max?null:w<=10?300000:Number.isInteger(w)?300000+(w-10)*10000:null;}
+   if(f.id==="arium")return w<1?null:w<15?250000:w<30?400000:w<50?500000:1000000;
+   if(f.id==="byeolg")return w<1||w>10?null:w<=5?270000:300000;
+   if(f.id==="sweetdream")return w<5?240000:w<10?300000:w<15?380000:w<20?440000:null;
+   return funeralWeightFee(f.id,w);
+ };
  const weightLabel=(f:Facility)=>{const e=estimate(f);return e===null?t("체중에 맞는 공개 금액 미확인 · 문의","No verified rate for this weight; inquire"):money(e)+" · "+(f.tax==="included"?t("부가세 포함","VAT included"):f.tax==="excluded"?t("부가세 별도","VAT excluded"):t("세금 확인 필요","Tax not stated"));};
   const name=(f: Facility)=>ko ? f.n : f.en;
   const tax=(f: Facility)=>f.tax==="included" ? t("부가세 포함","VAT included") : f.tax==="excluded" ? t("부가세 별도","VAT excluded") : t("부가세 확인 필요","VAT not stated");
   const consult=(f: Facility)=>f.consult?loc(f.consult):f.hot?t("24시간 상담 안내","24-hour consultation advertised"):t("시간 확인 필요","Confirm consultation hours");
   const hours=(f: Facility)=> {
+    if(f.hourText)return loc(f.hourText);
     if(f.id==="fp-gimpo") return t("24시간 (예약 확인)","24 hours; confirm appointment");
     if(f.id==="fp-gimhae" || f.id==="fp-busan") return t("08:00–24:00 (예약 마감 22:00)","08:00–24:00 (last booking 22:00)");
     if(f.id==="petloss") return t("장례 시간은 예약 확인","Confirm ceremony time");
@@ -450,9 +993,9 @@ export default function FuneralFinder({language}: {language: Lang}) {
         <p className="mb-2 text-sm font-semibold text-teal-200">FOURFEETZ · PET LIFE CENTER</p>
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{t("반려동물 장례식장 찾기","Pet funeral and cremation finder")}</h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200">{t("갑작스러운 이별에도 서두르지 않고 가까운 시설의 상담 시간, 장례 구성, 공개 비용을 확인해 보세요. 지역별 안내와 실제 견적 비교를 한 곳에서 제공합니다.","In a difficult moment, check local facilities, consultation hours, funeral inclusions and published costs. Find providers by region and compare confirmed quotes.")}</p>
-        <p className="mt-3 text-xs text-slate-300">{t("업체 홈페이지 정보 확인일: 2027.01.01 · 실시간 예약 가능 여부는 제공하지 않습니다.","Provider pages checked 2027-01-01 · Live booking availability is not provided.")}</p>
+        <p className="mt-3 text-xs text-slate-300">{t("국내 20개 시설 및 해외 5개 참고 업체 · 홈페이지 정보 확인일: 2027.01.01 · 실시간 예약 가능 여부는 제공하지 않습니다.","20 Korean facilities and 5 overseas examples · Provider pages checked 2027-01-01 · Live booking availability is not provided.")}</p>
       </header>
-      <section aria-label={t("긴급 안내","Urgent guidance")} className="mb-6 grid gap-4 sm:grid-cols-2">
+      <a className="mb-4 inline-block font-bold text-teal-800 underline" href="#international-funeral-directory">{t("해외 장례식장 정보 바로 보기","View international funeral services")} ↓</a><section aria-label={t("긴급 안내","Urgent guidance")} className="mb-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
           <h2 className="font-bold">{t("갑작스러운 이별이라면","In case of a sudden loss")}</h2>
           <p className="mt-2 text-sm leading-relaxed">{t("생명이 위급하거나 사망 여부가 확실하지 않으면 먼저 동물병원에 연락하세요. 사망이 확인되었다면 장례시설에 전화하여 안치, 운구 가능 여부와 당일 장례시간을 확인하세요.","If your pet may still be alive or death is unconfirmed, contact a veterinarian first. After death is confirmed, call a funeral facility to ask about temporary care, transport and ceremony timing.")}</p>
@@ -486,7 +1029,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
         {visible.map(f=><article className={card} key={f.id}>
           <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold text-teal-700">{ko?f.region:regions.find(r=>r[0]===f.region)?.[1]}</p><h3 className="mt-1 text-xl font-bold">{name(f)}</h3><p className="mt-1 text-sm text-slate-600">{f.addr}</p></div><label className="flex shrink-0 items-center gap-1 text-sm font-semibold"><input type="checkbox" checked={selected.includes(f.id)} disabled={selected.length===3&&!selected.includes(f.id)} onChange={()=>toggle(f.id)}/>{t("비교","Compare")}</label></div>
           <div className="my-4 rounded-xl bg-slate-50 p-3">
-            <p className="text-sm text-slate-600">{loc(f.scope)}</p><p className="mt-1 text-2xl font-bold">{money(f.price)} <span className="text-xs font-normal text-slate-600">{tax(f)}</span></p>
+            <p className="text-sm text-slate-600">{loc(f.scope)}</p><p className="mt-1 text-2xl font-bold">{f.price===null?t("금액 확인 필요","Price by inquiry"):money(f.price)} <span className="text-xs font-normal text-slate-600">{f.price===null?"":tax(f)}</span></p>
             <p className="mt-2 rounded-lg bg-teal-50 p-2 text-sm font-bold" aria-live="polite">{t("입력 체중 기준","For entered weight")}: {weightLabel(f)}</p><p className="mt-2 text-xs text-slate-600">{loc(f.inclusion)}</p><p className="mt-1 text-xs text-slate-600">{t("추가: ","Extras: ")}{loc(f.extra)}</p>
           </div>
           <dl className="grid gap-2 text-sm">
@@ -511,7 +1054,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           {compare.map(f=><div key={f.id} className="min-w-0 rounded-xl border border-slate-200 p-4">
             <div className="flex justify-between gap-2"><h3 className="font-bold">{name(f)}</h3><button className="text-sm text-slate-600 underline" type="button" onClick={()=>toggle(f.id)}>{t("제거","Remove")}</button></div>
-            <p className="mt-2 font-bold text-teal-700">{money(f.price)} · {tax(f)}</p><p className="mt-1 text-xs">{loc(f.scope)}</p><p className="mt-2 rounded-lg bg-teal-50 p-2 text-sm font-bold">{t("입력 체중 기준","For entered weight")}: {weightLabel(f)}</p>
+            <p className="mt-2 font-bold text-teal-700">{f.price===null?t("금액 확인 필요","Price by inquiry"):money(f.price)} · {f.price===null?"":tax(f)}</p><p className="mt-1 text-xs">{loc(f.scope)}</p><p className="mt-2 rounded-lg bg-teal-50 p-2 text-sm font-bold">{t("입력 체중 기준","For entered weight")}: {weightLabel(f)}</p>
             <p className="mt-3 text-sm"><strong>{t("포함: ","Included: ")}</strong>{loc(f.inclusion)}</p><p className="mt-2 text-sm"><strong>{t("추가: ","Extras: ")}</strong>{loc(f.extra)}</p>
             <p className="mt-2 text-sm"><strong>{t("장례 시간: ","Hours: ")}</strong>{hours(f)}</p>
             <p className="mt-2 text-sm"><strong>{t("운구: ","Transport: ")}</strong>{f.pickup?loc(f.pickup):t("문의","Ask provider")}</p>
@@ -525,7 +1068,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
           </div>)}
         </div>
       </section>
-      <DecisionWorksheet language={language} category="funeral"/><section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+      <DecisionWorksheet language={language} category="funeral"/><section id="international-funeral-directory" className={card+" mt-8 scroll-mt-20"}><p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · INTERNATIONAL</p><h2 className="mt-2 text-2xl font-bold">{t("해외 지역별 장례 서비스 참고","Selected international funeral services")}</h2><p className="mt-2 text-sm leading-relaxed">{t("미국·영국·캐나다·호주·일본의 공식 업체 홈페이지에서 공개된 비용과 서비스 예시입니다. 국내 인허가·가격 및 견적 비교에 포함되지 않으며, 현지 통화 기준입니다. 현지 법규·세금·운구 가능 범위와 실제 예약을 업체 및 해당 지역 기관에서 확인하세요.","Published examples from provider websites in the United States, United Kingdom, Canada, Australia and Japan. These are separate from Korean permits, fees and quote comparison, and use local currencies. Confirm local regulations, tax, service areas and availability independently.")}</p><label className="mt-4 block max-w-sm text-sm font-bold">{t("해외 국가","International country")}<select className={input+" mt-1"} value={overseasCountry} onChange={e=>setOverseasCountry(e.target.value)}><option value="all">{t("모든 포함 국가","All included countries")}</option>{international.map(f=><option value={f.country[1]} key={f.country[1]}>{loc(f.country)}</option>)}</select></label><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{international.filter(f=>overseasCountry==="all"||f.country[1]===overseasCountry).map(f=><article key={f.url} className="rounded-xl border border-slate-200 p-4"><p className="text-xs font-semibold text-teal-700">{loc(f.country)} · {loc(f.city)}</p><h3 className="mt-2 font-bold">{f.name}</h3><p className="mt-2 text-xl font-bold">{f.price}</p><p className="mt-1 text-sm">{loc(f.scope)}</p><p className="mt-2 text-xs leading-relaxed text-slate-600">{loc(f.detail)}</p><div className="mt-3 flex flex-wrap gap-2"><a className={links} href={f.url} target="_blank" rel="noreferrer">{t("공식 요금표 ↗","Provider prices ↗")}</a>{f.phone&&<a className={links} href={"tel:"+f.phone}>{t("전화","Call")} {f.phone}</a>}<a className={links} href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.name+" "+f.city[1])} rel="noreferrer" target="_blank">{t("현지 지도 ↗","Local map ↗")}</a></div></article>)}</div></section><section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
         <h2 className="text-xl font-bold">{t("전화하기 전 확인할 6가지","Six questions before booking")}</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
           <li>{t("현재 영업 중인 허가 시설이며 실제 화장 장소는 어디인가요?","Is the facility currently permitted, and where does cremation occur?")}</li>

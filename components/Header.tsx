@@ -11,6 +11,7 @@ import { storeCategories } from "@/lib/store";
 import { toEnglishPath, toKoreanPath } from "@/lib/localization";
 import { useLanguage } from "@/components/LanguageProvider";
 import SearchModal from "@/components/SearchModal";
+import AddShortcut from "@/components/AddShortcut";
 import { petLifeSections } from "@/lib/pet-life/sections";
 
 export default function Header() {
@@ -105,7 +106,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#e6d8c8] bg-[#fbf7f0]/90 backdrop-blur-xl print:hidden">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-[clamp(0.75rem,1.5vw,1.5rem)] px-[clamp(1rem,2vw,2rem)] py-4">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-[clamp(1rem,2vw,2rem)] sm:gap-[clamp(0.75rem,1.5vw,1.5rem)] py-4">
         <Link href={homeHref} className="relative shrink-0">
           <Image
             src="/images/ui/logos/fourfeetz-logo.png"
@@ -113,7 +114,7 @@ export default function Header() {
             width={240}
             height={80}
             priority
-            className="h-auto w-[170px] 2xl:w-[185px]"
+            className="h-auto w-[112px] sm:w-[170px] 2xl:w-[185px]"
           />
         </Link>
 
@@ -307,6 +308,7 @@ export default function Header() {
             <span className="text-[#d8c3ad]" aria-hidden="true">|</span>
             <Link href={koreanHref} hrefLang="ko" lang="ko" aria-current={lang === "ko" ? "page" : undefined} className={`rounded-full px-2.5 py-2 transition ${lang === "ko" ? "bg-[#6f4e37] text-white" : "text-[#9a8775] hover:text-[#2b2119]"}`}>KO</Link>
           </div>
+          <AddShortcut language={lang} />
           <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search FourFeetz" aria-haspopup="dialog" aria-expanded={searchOpen} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#d9c7b4] bg-white text-[#6f4e37] transition duration-200 hover:border-[#6f4e37] hover:bg-[#f6eee4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a67c52]">
             <SearchIcon size={20} strokeWidth={2.2} aria-hidden="true" />
           </button>

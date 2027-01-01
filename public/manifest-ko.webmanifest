@@ -1,0 +1,26 @@
+{
+  "id": "/ko",
+  "name": "포피츠 FourFeetz Studios",
+  "short_name": "포피츠",
+  "description": "반려생활 정보, 무료 도구, 영상 콘텐츠와 스토어",
+  "start_url": "/ko",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#6f4e37",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/icons/fourfeetz-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/fourfeetz-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

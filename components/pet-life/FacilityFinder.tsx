@@ -6,7 +6,7 @@ import {visitCost} from "@/lib/pet-life/decisionCosts";
 
 type Localized = readonly [string, string];
 type Category = "stay" | "play" | "learn";
-type Region = "seoul" | "gyeonggi" | "busan" | "daegu" | "chungnam" | "gyeongnam" | "jeonnam";
+type Region = "seoul" | "gyeonggi" | "busan" | "daegu" | "chungnam" | "gyeongnam" | "jeonnam" | "incheon" | "daejeon" | "gyeongbuk" | "chungbuk" | "jeju" | "gangwon" | "jeonbuk";
 type Facility = {
   id: string;
   name: Localized;
@@ -28,6 +28,9 @@ const REGIONS: Record<Region, Localized> = {
   busan: ["부산", "Busan"], daegu: ["대구", "Daegu"],
   chungnam: ["충남", "South Chungcheong"], gyeongnam: ["경남", "South Gyeongsang"],
   jeonnam: ["전남", "South Jeolla"],
+  incheon: ["인천", "Incheon"], daejeon: ["대전", "Daejeon"],
+  gyeongbuk: ["경북", "North Gyeongsang"], chungbuk: ["충북", "North Chungcheong"],
+  jeju: ["제주", "Jeju"], gangwon: ["강원", "Gangwon"], jeonbuk: ["전북", "North Jeolla"],
 };
 
 const CATEGORIES: Record<Category, Localized> = {
@@ -423,12 +426,662 @@ const FACILITIES: Facility[] = [
       "구역 기준과 시설별 예약·이용안내 확인",
       "Check size categories, facility rules and reservations"
     ]
+  },
+  {
+    "id": "incheon-grand",
+    "name": [
+      "인천대공원 반려동물 놀이터",
+      "Incheon Grand Park Dog Playground"
+    ],
+    "region": "incheon",
+    "address": [
+      "인천 남동구 무네미로 236 인천대공원 제1주차장 축구장 뒤편",
+      "Incheon Grand Park, 236 Munemi-ro, Namdong-gu"
+    ],
+    "phone": "070-8877-2500",
+    "source": "https://www.incheon.go.kr/park/park010218",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "대형견·중소형견 분리",
+      "Separate large and small/medium zones"
+    ],
+    "facility": [
+      "야외 놀이기구, 쉼터",
+      "Outdoor play equipment and rest spaces"
+    ],
+    "hours": [
+      "동절기 10:00–17:30, 하절기 10:00–20:00; 월요일·명절 당일·우천 휴장",
+      "Winter 10:00–17:30, summer 10:00–20:00; Mondays, major holidays and rain closures"
+    ],
+    "conditions": [
+      "보호자 동반; 동물등록 및 발정기 등 입장 규정 확인",
+      "Owner accompaniment; check registration and heat-cycle restrictions"
+    ],
+    "fee": [
+      "입장 무료",
+      "Free admission"
+    ]
+  },
+  {
+    "id": "songdo",
+    "name": [
+      "송도 도그파크",
+      "Songdo Dog Park"
+    ],
+    "region": "incheon",
+    "address": [
+      "인천 연수구 센트럴로 350 달빛축제공원",
+      "Moonlight Festival Park, 350 Central-ro, Yeonsu-gu"
+    ],
+    "source": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21112710001541157",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "대형견·중소형견·혼합 구역",
+      "Large, small/medium and mixed zones"
+    ],
+    "facility": [
+      "야외 놀이터, 벤치·그늘막",
+      "Outdoor play area, benches and shade"
+    ],
+    "hours": [
+      "화~금 11:00–20:00, 토·일·공휴일 10:00–20:00(시 관광 안내)",
+      "Tue–Fri 11:00–20:00, weekends/holidays 10:00–20:00 (city tourism guide)"
+    ],
+    "conditions": [
+      "동물등록 및 입장 절차 확인",
+      "Registration and admission checks"
+    ],
+    "fee": [
+      "입장 무료",
+      "Free admission"
+    ]
+  },
+  {
+    "id": "daejeon-park",
+    "name": [
+      "대전반려동물공원",
+      "Daejeon Pet Park"
+    ],
+    "region": "daejeon",
+    "address": [
+      "대전 유성구 금고길 7",
+      "7 Geumgo-gil, Yuseong-gu, Daejeon"
+    ],
+    "phone": "042-933-8111",
+    "source": "https://www.daejeon.go.kr/ani/AniContentsHtmlView.do?menuSeq=5861",
+    "categories": [
+      "play",
+      "learn"
+    ],
+    "size": [
+      "중소형견·대형견 구역 분리",
+      "Separate small/medium and large dog zones"
+    ],
+    "facility": [
+      "문화센터, 실내 놀이터, 카페, 펫샤워실, 야외 훈련장",
+      "Culture centre, indoor play, cafe, pet showers and outdoor training"
+    ],
+    "hours": [
+      "문화센터 10:00–18:00; 야외시설 계절별 상이, 월요일·지정 휴일 휴무",
+      "Culture centre 10:00–18:00; outdoor hours vary by season; Monday/designated holidays closed"
+    ],
+    "conditions": [
+      "실내 매너밴드, 놀이터 외 목줄 2m 이내, 교육 일정 별도 확인",
+      "Indoor dog hygiene bands; leads up to 2m outside playground; check course schedules"
+    ],
+    "fee": [
+      "기본 이용 무료, 카페·펫샤워 별도 유료",
+      "General admission free; cafe and pet showers charged separately"
+    ]
+  },
+  {
+    "id": "daejeon-donggu",
+    "name": [
+      "대전 동구 반려동물 놀이터",
+      "Daejeon Dong-gu Dog Playground"
+    ],
+    "region": "daejeon",
+    "address": [
+      "대전 동구 동대전로 171 우송대 서캠퍼스",
+      "171 Dongdaejeon-ro, Woosong University West Campus"
+    ],
+    "phone": "042-251-6723",
+    "source": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=7710",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "대형견: 체고 40cm 또는 체중 25kg 초과 기준; 구역 분리",
+      "Large-dog threshold over 40cm or 25kg as published; separated areas"
+    ],
+    "facility": [
+      "야외 허들·시소·터널·쉼터",
+      "Outdoor hurdles, seesaws, tunnels and shelters"
+    ],
+    "hours": [
+      "3~6월·9~12월 10:00–18:00(12~13시 휴게); 목요일·공휴일·임시 휴장",
+      "Mar–Jun and Sep–Dec 10:00–18:00 (break noon–13:00); Thu, holidays and temporary closures"
+    ],
+    "conditions": [
+      "동물등록 QR 확인 및 보호자 동행",
+      "Dog registration QR and owner accompaniment"
+    ],
+    "fee": [
+      "놀이터 무료, 주차 별도 유료",
+      "Free playground; parking charged separately"
+    ]
+  },
+  {
+    "id": "daejeon-yuseong",
+    "name": [
+      "유성구 반려동물 놀이터",
+      "Yuseong Dog Playground"
+    ],
+    "region": "daejeon",
+    "address": [
+      "대전 유성구 자운로 62 자운동",
+      "62 Jaun-ro, Yuseong-gu, Daejeon"
+    ],
+    "phone": "042-611-2785",
+    "source": "https://www.daejeon.go.kr/drh/DrhContentsHtmlView.do?menuSeq=7986",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "체고 40cm 기준 체급별 이용 일정 구분",
+      "Size-based schedules using the 40cm threshold"
+    ],
+    "facility": [
+      "야외 오프리쉬 공간, 놀이기구, 피크닉 테이블",
+      "Outdoor off-leash space, play equipment and picnic tables"
+    ],
+    "hours": [
+      "평시 10:00–18:00, 월요일·공휴일 휴무; 12~2월 휴장",
+      "Usually 10:00–18:00; Mondays and holidays closed; Dec–Feb winter closure"
+    ],
+    "conditions": [
+      "등록 완료, 보호자 동행, 최대 2시간",
+      "Registered dog, owner present; max two hours"
+    ]
+  },
+  {
+    "id": "gyeongju-expo",
+    "name": [
+      "경주엑스포대공원 반려견 놀이터",
+      "Gyeongju Expo Dog Playground"
+    ],
+    "region": "gyeongbuk",
+    "address": [
+      "경북 경주시 경감로 614",
+      "614 Gyeonggam-ro, Gyeongju"
+    ],
+    "source": "https://www.gyeongju.go.kr/hwangridan/article/view.nm?article_id=664&bbsId=6",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "중소형견 25kg 미만, 대형견 25kg 이상",
+      "Small/medium under 25kg; large 25kg and over"
+    ],
+    "facility": [
+      "야외 놀이터, 순환 산책로, 쉼터",
+      "Outdoor play areas, loop paths and shelters"
+    ],
+    "hours": [
+      "10:00–18:00, 계절별 변경",
+      "10:00–18:00; varies seasonally"
+    ],
+    "conditions": [
+      "반려견은 전시·체험 시설 동반 불가",
+      "Dogs not allowed inside exhibition/experience facilities"
+    ]
+  },
+  {
+    "id": "cdtc",
+    "name": [
+      "고쳐줄개 청주애견훈련소",
+      "CDTC Cheongju Dog Training Centre"
+    ],
+    "region": "chungbuk",
+    "address": [
+      "충북 청주시 흥덕구 옥산면 옥산산단4로 19",
+      "19 Oksansandan 4-ro, Oksan-myeon, Cheongju"
+    ],
+    "phone": "0504-250-4854",
+    "source": "https://www.cdtc180.com/",
+    "categories": [
+      "learn"
+    ],
+    "facility": [
+      "실내외 운동장, 개별 실, 보호자 교육",
+      "Indoor/outdoor exercise areas, individual rooms, owner training"
+    ],
+    "conditions": [
+      "훈련·유치원 사전 상담; 업체는 입소견 상주 훈련사 안내",
+      "Prior consultation for training/daycare; operator describes on-site boarding trainers"
+    ]
+  },
+  {
+    "id": "jeju-petschool",
+    "name": [
+      "제주펫스쿨",
+      "Jeju Pet School"
+    ],
+    "region": "jeju",
+    "address": [
+      "제주 서귀포시 대정읍 칠전로 438",
+      "438 Chiljeon-ro, Daejeong-eup, Seogwipo"
+    ],
+    "phone": "0507-1365-4504",
+    "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000012728",
+    "categories": [
+      "stay",
+      "learn"
+    ],
+    "size": [
+      "소·중·대형견, 맹견·강한 공격성 제한",
+      "Small, medium and large dogs; restricted breeds/aggression excluded"
+    ],
+    "facility": [
+      "행동교육·유치원·호텔링",
+      "Behaviour training, daycare and boarding"
+    ],
+    "overnight": [
+      "호텔 운영",
+      "Boarding offered"
+    ],
+    "hours": [
+      "금요일 정기휴무",
+      "Fridays closed"
+    ],
+    "conditions": [
+      "기본 5차 예방접종, 연 1회 접종 안내; 전염성 질환 불가",
+      "Five initial vaccinations, annual vaccination guidance; contagious illness excluded"
+    ]
+  },
+  {
+    "id": "happy-jeju",
+    "name": [
+      "제주 해피애견",
+      "Happy Dog Jeju"
+    ],
+    "region": "jeju",
+    "address": [
+      "제주 제주시 오라로1길 20-9",
+      "20-9 Oraro 1-gil, Jeju City"
+    ],
+    "phone": "064-744-2702",
+    "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000012725",
+    "categories": [
+      "stay",
+      "learn",
+      "play"
+    ],
+    "size": [
+      "7kg 이하, 10세 이상 상담",
+      "Up to 7kg; consultation for age 10+"
+    ],
+    "facility": [
+      "애견 카페, 유치원, 호텔",
+      "Dog cafe, daycare and boarding"
+    ],
+    "overnight": [
+      "호텔 운영",
+      "Boarding offered"
+    ],
+    "hours": [
+      "호텔·유치원 07:30–19:30; 카페 09:00–19:00, 월요일 휴무",
+      "Boarding/daycare 07:30–19:30; cafe 09:00–19:00, Mondays closed"
+    ],
+    "conditions": [
+      "예방접종·중성화 완료, 건강 및 성향 조건",
+      "Vaccinations, neutering, health and temperament conditions"
+    ]
+  },
+  {
+    "id": "jejupet",
+    "name": [
+      "제주펫",
+      "Jeju Pet"
+    ],
+    "region": "jeju",
+    "address": [
+      "제주 서귀포시 남원읍 한신로531번길 22-3",
+      "22-3 Hansin-ro 531beon-gil, Namwon-eup, Seogwipo"
+    ],
+    "phone": "064-764-7888",
+    "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000013566",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "관광 안내상 체급·품종 구분 없이 이용; 최신 입장 기준 확인",
+      "Tourism guide welcomes all sizes/breeds; confirm current eligibility"
+    ],
+    "facility": [
+      "카페, 천연잔디 운동장",
+      "Cafe and natural-grass play area"
+    ],
+    "conditions": [
+      "공식 관광 안내에 유료 시설로 표기, 방문·예약 및 주말 운영 확인",
+      "Tourism guide lists paid access; check bookings and weekend operations"
+    ]
+  },
+  {
+    "id": "pawsome-jeju",
+    "name": [
+      "포썸도그 센터",
+      "Pawsome Dog Center"
+    ],
+    "region": "jeju",
+    "address": [
+      "제주 영어교육도시",
+      "Jeju Global Education City"
+    ],
+    "source": "https://pawsomedogcenter.com/",
+    "categories": [
+      "stay",
+      "learn"
+    ],
+    "size": [
+      "10kg 이상 사전 방문·성향 테스트",
+      "Dogs 10kg or over require a prior visit and temperament assessment"
+    ],
+    "facility": [
+      "유치원, 개별 숙박 객실, 이용견 대상 위생미용",
+      "Daycare, private boarding rooms and hygiene grooming for enrolled dogs"
+    ],
+    "overnight": [
+      "호텔 운영",
+      "Boarding offered"
+    ],
+    "hours": [
+      "유치원 월~금, 주말·공휴일 휴무; 호텔 별도 상담",
+      "Daycare Mon–Fri, closed weekends/holidays; boarding by consultation"
+    ],
+    "conditions": [
+      "사료 지참, 객실·요금·예약 및 성향 상담",
+      "Bring usual food; confirm rooms, fees, booking and temperament"
+    ]
+  },
+  {
+    "id": "playdog-gangneung",
+    "name": [
+      "플레이독 강릉",
+      "Playdog Gangneung"
+    ],
+    "region": "gangwon",
+    "address": [
+      "강원 강릉시 교동",
+      "Gyo-dong, Gangneung"
+    ],
+    "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=5934f8fe-e8d2-4a0a-ae2d-ba33cef07d7d",
+    "categories": [
+      "play",
+      "stay",
+      "learn"
+    ],
+    "facility": [
+      "애견카페, 놀이방, 유치원, 호텔, 셀프목욕·미용",
+      "Dog cafe, playroom, daycare, boarding, self-wash and grooming"
+    ],
+    "overnight": [
+      "호텔 운영",
+      "Boarding offered"
+    ],
+    "conditions": [
+      "서비스별 예약·입장 기준 확인",
+      "Check service-specific reservations and eligibility"
+    ]
+  },
+  {
+    "id": "dog-forest",
+    "name": [
+      "강아지숲",
+      "Dog Forest"
+    ],
+    "region": "gangwon",
+    "address": [
+      "강원 춘천시 남산면 충효로 437",
+      "437 Chunghyo-ro, Namsan-myeon, Chuncheon"
+    ],
+    "source": "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=174",
+    "categories": [
+      "play"
+    ],
+    "size": [
+      "운동장별 체급 제한 및 일정 확인",
+      "Check playground size limits and schedules"
+    ],
+    "facility": [
+      "전시실, 식음료 시설, 야외 운동장, 산책로",
+      "Exhibits, refreshments, outdoor play and trails"
+    ],
+    "hours": [
+      "관광 안내에 10:00–18:00, 계절별 휴무와 발권 마감 확인",
+      "Tourism guide lists 10:00–18:00; confirm seasonal closures and ticket cutoff"
+    ],
+    "conditions": [
+      "반려견 입장 규정 및 계절별 운영 확인",
+      "Check dog admission rules and seasonal operations"
+    ],
+    "fee": [
+      "성인 17,000원, 청소년 15,000원, 어린이 12,000원, 반려견 8,000원",
+      "Adult ₩17,000, youth ₩15,000, child ₩12,000, dog ₩8,000"
+    ]
+  },
+  {
+    "id": "osu-pet",
+    "name": [
+      "오수 반려누리",
+      "Osu Pet Culture Centre"
+    ],
+    "region": "jeonbuk",
+    "address": [
+      "전북 임실군 오수면 오수의견 관광지",
+      "Osu Dog Heritage Tourism Area, Imsil"
+    ],
+    "phone": "063-640-4481",
+    "source": "https://www.imsil.go.kr/tour/index.imsil?menuCd=DOM_000000202009002000",
+    "categories": [
+      "play"
+    ],
+    "facility": [
+      "야외 어질리티 놀이터, 반려문화 전시, 무인 펫카페, 셀프 목욕실",
+      "Outdoor agility area, pet culture exhibits, self-service cafe and wash"
+    ],
+    "hours": [
+      "공식 안내 09:00–18:00, 연중무휴",
+      "Published hours 09:00–18:00, year-round"
+    ],
+    "conditions": [
+      "교육시설 및 목욕실 별도 요금/이용 안내",
+      "Check separately priced education and wash facilities"
+    ],
+    "fee": [
+      "기본 입장 무료, 교육·셀프목욕 별도",
+      "Free general admission; education/wash fees separate"
+    ]
+  },
+  {
+    "id": "yeled-daejeon",
+    "name": [
+      "옐레드 대전선화점",
+      "Yeled Daejeon Seonhwa"
+    ],
+    "region": "daejeon",
+    "address": [
+      "대전 중구 선화동",
+      "Seonhwa-dong, Jung-gu, Daejeon"
+    ],
+    "source": "https://www.yeled.co.kr/notice/61",
+    "categories": [
+      "stay",
+      "learn"
+    ],
+    "size": [
+      "유치원 10kg 미만 소형견 정원제",
+      "Daycare: capacity-limited, small dogs under 10kg"
+    ],
+    "facility": [
+      "2~3층 실내 유치원, 옥상 테라스, 개별 호텔 객실",
+      "Indoor daycare on floors 2–3, roof terrace and private boarding rooms"
+    ],
+    "overnight": [
+      "호텔 운영",
+      "Boarding offered"
+    ],
+    "conditions": [
+      "입학 전 테스트; 호텔 입실 조건 별도 확인",
+      "Pre-enrolment assessment; confirm boarding criteria"
+    ]
+  },
+  {
+    "id": "fourseason-anseong",
+    "name": [
+      "포시즌애견테마파크",
+      "Four Season Dog Theme Park"
+    ],
+    "region": "gyeonggi",
+    "address": [
+      "경기 안성시",
+      "Anseong, Gyeonggi"
+    ],
+    "source": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=0274cd81-d1c6-4a6a-be2f-4a1701356157",
+    "categories": [
+      "play"
+    ],
+    "facility": [
+      "야외 카페, 잔디 운동장, 수영장, 셀프 목욕",
+      "Outdoor cafe, grass play area, pool and self-service wash"
+    ],
+    "conditions": [
+      "계절 운영 및 체급별 규정 확인",
+      "Check seasonal operation and size-based rules"
+    ],
+    "fee": [
+      "입장료 견주 7,000원 · 반려견 8,000원",
+      "Admission: owner ₩7,000; dog ₩8,000"
+    ]
+  }
+];
+
+const OVERSEAS = [
+  {
+    "name": "Camp Bow Wow Denver Southeast",
+    "country": [
+      "미국",
+      "United States"
+    ],
+    "area": "Denver, Colorado",
+    "source": "https://www.campbowwow.com/denver-southeast/services-pricing/dog-daycare/",
+    "service": [
+      "유치원·돌봄",
+      "Daycare"
+    ],
+    "criteria": [
+      "놀이 구역 체급·성향별 분리 안내",
+      "Play areas grouped by size, temperament and activity"
+    ],
+    "rate": [
+      "반일(5시간 이하) USD 36/마리",
+      "Half-day (up to 5h) USD 36 per dog"
+    ]
+  },
+  {
+    "name": "Doggy Dorchester",
+    "country": [
+      "영국",
+      "United Kingdom"
+    ],
+    "area": "Sewardstone Road, London",
+    "source": "https://www.doggydorchester.co.uk/daycareandboarding",
+    "service": [
+      "유치원·호텔",
+      "Daycare & boarding"
+    ],
+    "criteria": [
+      "예약 보증금, 식사 습관 공유; 추가시간 조건 확인",
+      "Deposit and feeding details required; check extended-hour rules"
+    ],
+    "rate": [
+      "유치원 종일 09:00–17:00 GBP 38",
+      "Full-day daycare (09:00–17:00) GBP 38"
+    ]
+  },
+  {
+    "name": "Dogtopia Liberty Village",
+    "country": [
+      "캐나다",
+      "Canada"
+    ],
+    "area": "120 Lynn Williams Street, Toronto, Ontario",
+    "source": "https://www.dogtopia.com/toronto-liberty-village/pricing/",
+    "service": [
+      "유치원·호텔·교육",
+      "Daycare, boarding and training"
+    ],
+    "criteria": [
+      "일일 이용·주간 회원권·회차권 요금 구분",
+      "Daily, weekly plan and prepaid pass pricing"
+    ],
+    "rate": [
+      "일회 유치원 종일 CAD 60, 반일 CAD 40",
+      "Drop-in daycare full day CAD 60, half day CAD 40"
+    ]
+  },
+  {
+    "name": "Lyndhurst Lodge Pet Resort",
+    "country": [
+      "호주",
+      "Australia"
+    ],
+    "area": "Melbourne, Victoria",
+    "source": "https://lyndhurstlodge.com.au/admissions/",
+    "service": [
+      "반려견 숙박 위탁",
+      "Dog boarding"
+    ],
+    "criteria": [
+      "공용 객실 2마리 이용 기준; 개별 객실·추가 목욕비 확인",
+      "Twin-share room basis; confirm private-room and added bathing charges"
+    ],
+    "rate": [
+      "실내 온도 조절 2마리 공유 객실 AUD 59/마리/일 (2025-05-01 이후 요금 안내)",
+      "Climate-controlled twin-share kennel AUD 59 per dog/day (rate stated effective 2025-05-01)"
+    ]
+  },
+  {
+    "name": "JARVIS Tokyo",
+    "country": [
+      "일본",
+      "Japan"
+    ],
+    "area": "Tokyo",
+    "source": "https://jarvis.anicom-med.co.jp/pethotel/pet-hotel/",
+    "service": [
+      "호텔·시간제 돌봄",
+      "Boarding and day care"
+    ],
+    "criteria": [
+      "객실별 5·18·40kg 기준; 첫 이용 연령 및 예방접종 제한, 야간 21:00~08:00 직원 비상주 안내",
+      "Room limits 5/18/40kg; first-visit age and vaccine restrictions; staff not on-site 21:00–08:00"
+    ],
+    "rate": [
+      "숙박 이코노미 JPY 6,000/박, 디럭스 JPY 10,000/박, VIP JPY 18,000/박(세금 포함)",
+      "Boarding: economy JPY 6,000/night, deluxe JPY 10,000/night, VIP JPY 18,000/night (tax included)"
+    ]
   }
 ];
 
 export default function FacilityFinder({ language }: { language: "ko" | "en" }) {
   const index = language === "ko" ? 0 : 1;
   const t = (ko: string, en: string) => index === 0 ? ko : en;
+  const [overseasCountry,setOverseasCountry]=useState("all");
   const [region, setRegion] = useState<Region | "all">("all");
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
@@ -483,10 +1136,10 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
       <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:p-8">
         <p className="mb-2 text-sm font-semibold tracking-wide text-teal-200">{t("포피츠 펫라이프 · 시설 정보", "FOURFEETZ PET LIFE · LOCAL FACILITIES")}</p>
         <h1 className="text-3xl font-black sm:text-4xl">{t("반려동물 시설 찾기", "Pet Facilities & Activities")}</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-100">{t("호텔·카페·운동장·유치원·훈련소를 지역과 이용 목적에 맞춰 찾고 실제 공개 조건을 비교하세요. 현재 일부 지역의 공식 공개 시설부터 안내합니다.", "Find boarding, cafes, parks, daycare and training by region and purpose. Compare published service details. This starter directory covers selected regions of Korea only.")}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-100">{t("호텔·카페·운동장·유치원·훈련소를 지역과 이용 목적에 맞춰 찾고 실제 공개 조건을 비교하세요. 국내 주요 지역의 공식 공개 시설을 안내하고, 해외 사례는 하단에서 별도로 확인할 수 있습니다.", "Find boarding, cafes, parks, daycare and training by region and purpose. Compare published service details. The main directory covers selected regions of Korea; separate overseas examples are listed below.")}</p>
       </div>
 
-      <div className={card}>
+      <a className="text-sm font-bold text-teal-800 underline" href="#international-facilities">{t("해외 시설 정보 바로 보기","View international facilities")} ↓</a><div className={card}>
         <div className="grid gap-4 sm:grid-cols-3">
           <label className="space-y-1 text-sm font-semibold">
             <span>{t("지역", "Region")}</span>
@@ -585,6 +1238,27 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
         </div>
       </section>}
 
+      <section id="international-facilities" className={card+" scroll-mt-20"} aria-label={t("해외 반려동물 시설","International pet facilities")}>
+        <p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · INTERNATIONAL</p>
+        <h2 className="mt-2 text-xl font-bold">{t("해외 시설 정보 · 5개국 사례","International facilities · five countries")}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">{t("국내 검색·비용 계산과 분리된 실제 해외 시설입니다. 현지 통화 및 서비스별 공개 요금이며, 환율 환산·가격 순위·예약 가능 여부는 제공하지 않습니다.","Separate real overseas examples, not included in the Korean filters or calculator. Rates are published in local currencies and service units; no conversion, ranking or booking availability is implied.")}</p>
+        <label className="mt-4 block max-w-sm text-sm font-bold">{t("해외 국가","International country")}<select className={input+" mt-1"} value={overseasCountry} onChange={e=>setOverseasCountry(e.target.value)}><option value="all">{t("모든 포함 국가","All included countries")}</option>{OVERSEAS.map(item=><option key={item.country[1]} value={item.country[1]}>{item.country[index]}</option>)}</select></label><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {OVERSEAS.filter(item=>overseasCountry==="all"||item.country[1]===overseasCountry).map(item => <article key={item.name} className="min-w-0 rounded-xl border border-slate-200 p-4">
+            <p className="text-xs font-bold text-teal-800">{item.country[index]} · {item.area}</p>
+            <h3 className="mt-2 text-base font-bold">{item.name}</h3>
+            <dl className="mt-3 space-y-2 text-sm leading-relaxed">
+              <div><dt className="font-semibold">{t("서비스","Service")}</dt><dd>{item.service[index]}</dd></div>
+              <div><dt className="font-semibold">{t("이용 조건","Criteria")}</dt><dd>{item.criteria[index]}</dd></div>
+              <div><dt className="font-semibold">{t("공개 요금","Published rates")}</dt><dd>{item.rate[index]}</dd></div>
+            </dl>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a className={link} href={item.source} target="_blank" rel="noopener noreferrer">{t("공식 출처","Official source")}</a>
+              <a className={link} href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(item.name+" "+item.area)} target="_blank" rel="noopener noreferrer">{t("지도 검색","Map search")}</a>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">{t("공개 자료 확인일","Public source checked")}: 2027-01-01</p>
+          </article>)}
+        </div>
+      </section>
       <DecisionWorksheet language={language} category="stay"/><div className={card}>
         <h3 className="text-xl font-bold">{t("방문·예약 전에 확인할 것", "Before visiting or booking")}</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
