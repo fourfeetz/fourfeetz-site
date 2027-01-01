@@ -18,7 +18,7 @@ export function PetLifeEntry({language}:{language:Lang}){
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><p className="text-xs font-black tracking-[.2em] text-[#50745a]">FOURFEETZ · PET LIFE</p>
           <h2 id="pet-life-entry" className="mt-2 text-3xl font-black tracking-tight text-[#223b2a] sm:text-4xl">{ko?"반려생활에 꼭 필요한 정보":"Practical help for life with pets"}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#536656] sm:text-base">{ko?"응급동물병원, 장례시설, 호텔·카페·훈련소를 찾고 지역별 지원사업과 요금, 생애별 준비를 확인하세요.":"Find vets, pet funeral services and facilities near you, plus official Korean benefits, local prices and life-stage checklists."}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#536656] sm:text-base">{ko?"응급동물병원, 장례시설, 호텔·카페·훈련소를 찾고 지역별 지원사업과 요금, 생애별 준비를 확인하세요.":"Find vets, pet funeral services and facilities near you, plus selected official benefits in six countries, Korean service prices and life-stage checklists."}</p>
         </div>
         <Link href={prefix+"/pet-life"} className="rounded-full border border-[#97b19a] bg-white px-5 py-3 text-sm font-black text-[#264c35] hover:bg-[#e4eee1]">{ko?"반려생활 센터 전체 보기":"Open Pet Life Center"} →</Link>
       </div>
@@ -50,7 +50,7 @@ export default function PetLifeHub({language}:{language:Lang}){
         <p className="mt-5 max-w-3xl text-lg leading-8 text-[#536656]">{ko?"반려동물과 함께 살아가는 데 필요한 시설과 정보를 한곳에서 찾으세요. 응급·장례·여가시설을 지도에서 검색하고, 우리 동네의 지원사업과 서비스 요금, 생애별 체크리스트도 비교할 수 있습니다.":"Discover local pet services worldwide through maps, compare selected Korean facility listings and service prices, find support programs and keep track of life-stage preparations."}</p>
         <div className="mt-6 rounded-2xl border border-[#d8e3d6] bg-white p-5 text-sm leading-7"><h2 className="text-xl font-black">{ko?"지도에서 찾고, 포피츠에서 결정하세요":"Find on a map. Decide with FourFeetz."}</h2><p className="mt-2">{ko?"병원은 진료 분야·공개 진료비, 장례식장은 체중별 기본 비용, 호텔·카페·훈련소는 이용 조건과 요금을 비교합니다. 전 세계 업체도 직접 확인한 조건과 견적을 무료 선택표에 기록해 비교할 수 있습니다.":"Compare clinic specialties and published fees, funeral base prices by weight, and boarding, activity and training rates. Use the free decision sheet to compare confirmed details of providers anywhere."}</p></div>
         <ServiceCards language={language}/>
-        <p className="mt-5 text-xs leading-6 text-[#677968]">{ko?"업체 직접 수록 자료, 지원사업과 서비스 요금은 국내 일부 지역 기준이며 전 세계 지도 검색을 별도로 제공합니다. 각 페이지의 출처와 확인일을 참고하고 실제 신청·예약 전 해당 기관 또는 업체에 최종 확인하세요.":"Published directory, program and quoted-price information covers selected Korean regions. Worldwide results open on the map provider. Check each source and verification date, and confirm current conditions with the provider before applying or booking."}</p>
+        <p className="mt-5 text-xs leading-6 text-[#677968]">{ko?"업체·서비스 요금은 국내 일부 지역, 지원사업은 한국·미국·영국·캐나다·호주·일본의 선별 자료입니다. 전 세계 지도 검색을 별도로 제공합니다. 각 페이지의 출처와 확인일을 참고하고 실제 신청·예약 전 해당 기관 또는 업체에 최종 확인하세요.":"Facility listings and quoted prices cover selected Korean regions; benefits cover selected programs in Korea, the US, UK, Canada, Australia and Japan. Worldwide map results open on the map provider. Check each source and verification date, and confirm current conditions with the provider before applying or booking."}</p>
       </div>
     </div>
     <NearbyMapSearch language={language} />

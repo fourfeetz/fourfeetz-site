@@ -39,13 +39,13 @@ export const petLifeSections = [
     "slug": "benefits",
     "ko": "반려동물 혜택·지원사업 찾기",
     "en": "Pet Benefits Finder",
-    "koDesc": "지역별 지자체 지원사업, 신청 대상·기간·준비서류와 공식 공고를 확인하세요.",
-    "enDesc": "Find local pet support programs in Korea, eligibility, application windows and official notices.",
+    "koDesc": "한국·미국·영국·캐나다·호주·일본의 선별된 반려동물 지원사업, 대상·기간·준비서류와 공식 공고를 확인하세요.",
+    "enDesc": "Explore selected government and local pet benefits across South Korea, the US, UK, Canada, Australia and Japan. Compare eligibility, dates and official notices.",
     "tagKo": "지원사업 · 공식 공고",
     "tagEn": "Benefits · official notices",
     "icon": "calendar",
-    "detailKo": "내 지역에서 신청할 수 있는지 먼저 확인하고 필요한 서류와 일정까지 정리합니다.",
-    "detailEn": "Check which programs may apply in your region and organize documents and dates."
+    "detailKo": "6개국의 국가·지역별 지원금, 신청 자격과 필요한 일정·서류를 확인합니다.",
+    "detailEn": "Find selected benefits across six countries and check eligibility, documents and dates."
   },
   {
     "slug": "local-prices",
