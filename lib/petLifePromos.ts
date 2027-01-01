@@ -41,7 +41,7 @@ export const petLifePromos: PetLifePromo[] = [
       ko: "갑작스러운 이별을 준비할 때 가까운 장례식장, 공개된 비용과 제공 서비스 정보를 찾아볼 수 있습니다. 비용과 이용 조건을 업체에 확인하세요.",
       en: "Find pet funeral and cremation facilities and compare published rates and service information. Confirm the current cost and terms with the provider.",
     },
-    youtubeId: "",
+    youtubeId: "bfajUHh316E",
   },
   {
     slug: "local-prices",
@@ -50,7 +50,7 @@ export const petLifePromos: PetLifePromo[] = [
       ko: "일부 국내 지역의 공개된 미용·호텔·유치원 가격 정보를 비교하고 예상 비용을 계획하세요. 최종 견적은 업체에서 확인하세요.",
       en: "Compare published grooming, boarding and daycare rates in selected Korean regions to plan your budget. Get an up-to-date quote from the provider.",
     },
-    youtubeId: "",
+    youtubeId: "-zZBP_hkWCk",
   },
   {
     slug: "life-checklist",
@@ -59,6 +59,6 @@ export const petLifePromos: PetLifePromo[] = [
       ko: "입양 준비부터 일상 관리, 노령기 돌봄과 추억 보관까지 단계별 체크리스트로 정리해 보세요.",
       en: "Prepare for each stage of life, from adoption and daily care to senior care and remembrance, with a practical checklist.",
     },
-    youtubeId: "",
+    youtubeId: "hyNYN09ukag",
   },
 ];
