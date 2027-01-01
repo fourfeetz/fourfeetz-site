@@ -469,10 +469,10 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
   const link = "inline-flex rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600";
 
   return (
-    <section className="space-y-7 text-slate-900" aria-label={t("반려동물 여가 시설 찾기", "Pet facility finder")}>
+    <main className="mx-auto max-w-7xl space-y-7 px-5 py-10 text-slate-900 sm:px-8 sm:py-14" aria-label={t("반려동물 여가 시설 찾기", "Pet facility finder")}>
       <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:p-8">
         <p className="mb-2 text-sm font-semibold tracking-wide text-teal-200">{t("포피츠 펫라이프 · 시설 정보", "FOURFEETZ PET LIFE · LOCAL FACILITIES")}</p>
-        <h2 className="text-2xl font-bold sm:text-3xl">{t("우리 아이와 갈 곳, 맡길 곳 찾기", "Find places to visit, train and board your dog")}</h2>
+        <h1 className="text-3xl font-black sm:text-4xl">{t("반려동물 시설 찾기", "Pet Facilities & Activities")}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-100">{t("호텔·카페·운동장·유치원·훈련소를 지역과 이용 목적에 맞춰 찾고 실제 공개 조건을 비교하세요. 현재 일부 지역의 공식 공개 시설부터 안내합니다.", "Find boarding, cafes, parks, daycare and training by region and purpose. Compare published service details. This starter directory covers selected regions of Korea only.")}</p>
       </div>
 
@@ -583,6 +583,6 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
         </div>
         <p className="mt-4 text-xs leading-relaxed text-slate-500">{t("포피츠는 시설 운영자 또는 예약 대행사가 아닙니다. 이 목록은 공개 안내에서 선별한 정보이며 전국 전체 목록·인증·추천·협찬 순위가 아닙니다. 실제 운영, 입장 조건 및 비용은 방문 전 공식 안내에 확인하세요.", "FOURFEETZ is not a facility operator or booking agent. This selected directory is not nationwide coverage, certification, endorsement or a sponsored ranking. Confirm actual operations, entry conditions and costs before visiting.")}</p>
       </div>
-    </section>
+    </main>
   );
 }
