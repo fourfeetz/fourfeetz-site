@@ -95,6 +95,7 @@ export const verifiedCoupangLinks: VerifiedCoupangPick[] = ([
   },
   {
     slug: "coupang-8423144896", href: "https://link.coupang.com/a/jWQV3gHuE0",
+    image: "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/ip06ynsl/c33df8ee6201420c969a6b62ccb14193.jpg",
     name: { ko: "리카리카 강아지 커들리 히트 패딩", en: "LIKALIKA Cuddly Heat dog padded coat" },
     option: { ko: "크림 · 2XL · 1개", en: "Cream · 2XL · 1 item" },
     check: { ko: "가슴둘레, 등길이와 세탁 방법을 확인하세요.", en: "Check chest girth, back length and care instructions." },

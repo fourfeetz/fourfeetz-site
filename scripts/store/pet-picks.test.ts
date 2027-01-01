@@ -55,9 +55,8 @@ test("official merchant thumbnail is tied to the product banner's exact product 
   assert.equal(validCoupangProductImage("http://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/product.jpg"), false);
 });
 
-test("four product images from verified official banners match their product IDs", () => {
+test("five product images from verified official banners match their product IDs", () => {
   assert.deepEqual(verifiedCoupangLinks.filter(p => validCoupangProductImage(p.image)).map(p => p.slug), [
-    "coupang-8321608024", "coupang-7299719601", "coupang-8482755750", "coupang-9267624246",
+    "coupang-8321608024", "coupang-7299719601", "coupang-8482755750", "coupang-8423144896", "coupang-9267624246",
   ]);
-  assert.equal(verifiedCoupangLinks.find(p => p.slug === "coupang-8423144896")?.image, undefined);
 });
