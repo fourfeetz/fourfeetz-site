@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { petPicks, resolvePetPickLink, validCoupangAffiliateLink, verifiedCoupangLinks } from "../../lib/petPicks.ts";
+import { petPicks, resolvePetPickLink, validCoupangAffiliateLink, verifiedCoupangLinks, validCoupangProductImage } from "../../lib/petPicks.ts";
 
 test("four distinct, bilingual picks have direct official product URLs and no fabricated affiliate links", () => {
   assert.equal(petPicks.length, 4);
@@ -45,4 +45,19 @@ test("owner screenshot titles and options are displayed in the supplied link ord
     "티파스펫 VPetBr 강아지 디자이너 하네스 패딩 롱코트",
   ]);
   assert.ok(verifiedCoupangLinks.every(p => p.option.ko && p.option.en && p.name.en));
+});
+
+test("official merchant thumbnail is tied to the product banner's exact product ID", () => {
+  const coat = verifiedCoupangLinks.find(p => p.slug === "coupang-9267624246");
+  assert.ok(coat && validCoupangProductImage(coat.image));
+  assert.equal(validCoupangProductImage("https://example.com/product.jpg"), false);
+  assert.equal(validCoupangProductImage("https://thumbnail11.coupangcdn.com.evil.test/thumbnails/remote/212x212ex/image/product.jpg"), false);
+  assert.equal(validCoupangProductImage("http://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/product.jpg"), false);
+});
+
+test("four product images from verified official banners match their product IDs", () => {
+  assert.deepEqual(verifiedCoupangLinks.filter(p => validCoupangProductImage(p.image)).map(p => p.slug), [
+    "coupang-8321608024", "coupang-7299719601", "coupang-8482755750", "coupang-9267624246",
+  ]);
+  assert.equal(verifiedCoupangLinks.find(p => p.slug === "coupang-8423144896")?.image, undefined);
 });

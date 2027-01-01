@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Lightbulb, ListChecks, PawPrint, Heart } from "lucide-react";
-import { petPicks, resolvePetPickLink, verifiedCoupangLinks } from "@/lib/petPicks";
+import { petPicks, resolvePetPickLink, verifiedCoupangLinks, validCoupangProductImage } from "@/lib/petPicks";
 import { PetPickLink } from "@/components/store/PetPickLink";
 
 const categories = {
@@ -47,14 +47,18 @@ export default function PetPicksPage({ language }: {language: "ko" | "en"}) {
         <p className="mt-2 mb-5 text-sm leading-6 text-[#485573]">{ko ? "쿠팡에서 구매할 수 있는 반려용품입니다. 제휴 링크 여부는 상품별로 표시됩니다." : "Explore pet supplies on Coupang. Affiliate links are identified on each relevant card."}</p>
         {verifiedCoupangLinks.length > 0 && <div className="mb-8 rounded-[26px] border border-[#e2d7ca] bg-white p-5 sm:p-7">
           <h3 className="text-xl font-black">{ko ? "쿠팡 파트너스 제휴 상품" : "Coupang Partners products"}</h3>
-          <p className="mt-2 text-sm leading-6 text-[#485573]">{ko ? "겨울 산책용 패딩과 실내 배변 용품을 골랐습니다. 최신 가격·재고와 상품 사진은 쿠팡에서 확인하세요." : "Explore winter walking coats and indoor training pads. Check current prices, stock and photos on Coupang."}</p>
+          <p className="mt-2 text-sm leading-6 text-[#485573]">{ko ? "겨울 산책용 패딩과 실내 배변 용품을 골랐습니다. 최신 가격·재고는 쿠팡에서 확인하세요." : "Explore winter walking coats and indoor training pads. Check current prices and stock on Coupang."}</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {verifiedCoupangLinks.map(link => {
               const category = link.category === "care" ? categories.care : categories.walk;
               const Icon = category.icon;
               return <article key={link.slug} className="flex flex-col rounded-2xl border border-[#e5dacd] p-4">
                 <div className="flex items-center gap-3">
-                  <div className={"grid size-14 shrink-0 place-items-center rounded-xl " + category.color}><Icon size={25} aria-hidden="true" /></div>
+                  {validCoupangProductImage(link.image) ? (
+                    // Use the exact thumbnail supplied by the merchant's official affiliate banner.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={link.image} alt={link.name[language]} width={106} height={106} loading="lazy" referrerPolicy="no-referrer" className="size-24 shrink-0 rounded-xl border border-[#e5dacd] bg-white object-contain sm:size-[106px]" />
+                  ) : <div className={"grid size-14 shrink-0 place-items-center rounded-xl " + category.color}><Icon size={25} aria-hidden="true" /></div>}
                   <div><p className="text-xs font-bold text-[#78679e]">{category[language]} · {ko ? "제휴 광고" : "Affiliate"}</p>
                     <h4 className="mt-1 break-keep text-lg font-black leading-7">{link.name[language]}</h4>
                     <p className="mt-1 text-sm text-[#485573]">{link.option[language]}</p>

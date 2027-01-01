@@ -66,16 +66,20 @@ export function resolvePetPickLink(pick: PetPick, affiliateUrl?: string): { href
 
 
 /** Owner-generated links, matched in the order of the owner's product screenshots. */
-export const verifiedCoupangLinks = [
+type VerifiedCoupangPick = { slug: string; href: string; name: Copy; option: Copy; check: Copy; category: "care" | "walk"; image?: string };
+
+export const verifiedCoupangLinks: VerifiedCoupangPick[] = ([
   {
     slug: "coupang-8321608024", href: "https://link.coupang.com/a/jWQEjU7wbc",
+    image: "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/43f6f4e6-2930-4f52-9e4f-d62d10389c0810737149079595817613.png",
     name: { ko: "하웃 강아지 두꺼운 배변패드 71g", en: "HOUT thick dog training pads, 71 g" },
-    option: { ko: "60 × 75cm · 4팩", en: "60 × 75 cm · 4 packs" },
+    option: { ko: "60 × 75cm · 25매 × 4팩", en: "60 × 75 cm · 25 pads × 4 packs" },
     check: { ko: "반려견 크기와 배변 공간에 맞는지 확인하세요.", en: "Check the dimensions against your dog's size and toilet area." },
     category: "care",
   },
   {
     slug: "coupang-7299719601", href: "https://link.coupang.com/a/jWQQNY1Gsm",
+    image: "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1773581683249931-fa42c3ab-5e91-4375-b560-0f961cf33577.jpg",
     name: { ko: "탐사 실속형 배변패드", en: "Tamsa value training pads" },
     option: { ko: "76 × 60cm · 50개입 · 1팩", en: "76 × 60 cm · 50 pads · 1 pack" },
     check: { ko: "패드 크기와 매수, 교체 빈도를 확인하세요.", en: "Check pad dimensions, count and replacement frequency." },
@@ -83,6 +87,7 @@ export const verifiedCoupangLinks = [
   },
   {
     slug: "coupang-8482755750", href: "https://link.coupang.com/a/jWQTPBSE6m",
+    image: "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1a3d/59cd830c049d487094c385275247a2d7036d5f2a25b68468caa026cbc1d1.jpg",
     name: { ko: "독스랩 강아지 패딩 하네스 산책 조끼", en: "DOGSLAB padded dog harness walking vest" },
     option: { ko: "L · 카키 · 1개", en: "L · Khaki · 1 item" },
     check: { ko: "가슴둘레와 등길이, 하네스 착용 상태를 확인하세요.", en: "Check chest girth, back length and harness fit." },
@@ -97,9 +102,20 @@ export const verifiedCoupangLinks = [
   },
   {
     slug: "coupang-9267624246", href: "https://link.coupang.com/a/jWQXadGzYq",
+    image: "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3199/6744a2faf969c877bd2c57887b09ff4242e6f5df8f6951e5972fe694f016.jpg",
     name: { ko: "티파스펫 VPetBr 강아지 디자이너 하네스 패딩 롱코트", en: "VPetBr designer padded dog harness long coat" },
     option: { ko: "베이지 · 2XL · 1개", en: "Beige · 2XL · 1 item" },
     check: { ko: "등길이와 가슴둘레, 움직임에 불편함이 없는지 확인하세요.", en: "Check back length, chest girth and freedom of movement." },
     category: "walk",
   },
-].filter(link => validCoupangAffiliateLink(link.href));
+] satisfies VerifiedCoupangPick[]).filter(link => validCoupangAffiliateLink(link.href));
+
+export function validCoupangProductImage(value: string | undefined): value is string {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && /^(?:thumbnail\d+|t1a)\.coupangcdn\.com$/.test(url.host)
+      && !url.username && !url.password && !url.search && !url.hash
+      && /^\/thumbnails\/remote\/212x212ex\/image\/[A-Za-z0-9_./-]+\.(jpg|jpeg|png|webp)$/i.test(url.pathname);
+  } catch { return false; }
+}
