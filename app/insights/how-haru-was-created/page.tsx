@@ -1,8 +1,8 @@
+import { createPairedEditionMetadata } from "@/lib/pairedInsightEditions";
 import ProductionInsightArticle from "@/components/ProductionInsightArticle";
 import { howHaruInsight } from "@/lib/howHaruInsight";
-import { createProductionInsightMetadata } from "@/lib/productionInsights";
 
-export const metadata = createProductionInsightMetadata(howHaruInsight);
+export const metadata = createPairedEditionMetadata(howHaruInsight, "en");
 
 export default function Page() {
   return <ProductionInsightArticle article={howHaruInsight} />;

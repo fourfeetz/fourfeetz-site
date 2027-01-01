@@ -9,6 +9,7 @@ import { isPublishedContent, sortByPublishedAt, type PublishStatus } from "@/lib
 import { toolNewsInsights } from "@/lib/toolNewsInsights";
 import { isKoreanInsightRedirect } from "@/lib/koreanInsightAvailability";
 import { koreanMemorialInsights } from "@/lib/koreanMemorialInsights";
+import { englishRestoredEditions } from "@/lib/pairedInsightEditions";
 
 export type InsightArticle = {
   slug: string;
@@ -85,6 +86,7 @@ export const insightArticles: InsightArticle[] = [
   })),
   fromProductionInsight(magicLightInsight),
   fromProductionInsight(howHaruInsight),
+  ...Object.values(englishRestoredEditions).map((article) => fromProductionInsight(article)),
   ...Object.values(newProductionGuides).map((article) =>
     fromProductionInsight(article.en, { en: article.en.heroAlt, ko: article.ko.heroAlt }),
   ),
@@ -183,7 +185,7 @@ export function getKoreanInsightArticles(now = new Date()) {
   }));
 
   return sortByPublishedAt([
-    ...getPublishedInsightArticles(now).filter((article) => !isKoreanInsightRedirect(article.slug)),
+    ...getPublishedInsightArticles(now).filter((article) => !isKoreanInsightRedirect(article.slug) && !(article.slug in englishRestoredEditions)),
     ...koreanOnlyArticles,
   ]);
 }

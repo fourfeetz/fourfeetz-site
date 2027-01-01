@@ -286,7 +286,7 @@ export default function ProductionInsightArticle({
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    image: `${siteUrl}${article.hero}`,
+    image: new URL(article.hero, siteUrl).href,
     datePublished: article.published,
     dateModified: article.updated,
     mainEntityOfPage: canonical,

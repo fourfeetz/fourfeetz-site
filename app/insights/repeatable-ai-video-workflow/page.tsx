@@ -1,6 +1,7 @@
+import { createPairedEditionMetadata } from "@/lib/pairedInsightEditions";
 import ProductionInsightArticle from "@/components/ProductionInsightArticle";
-import { createProductionInsightMetadata, getProductionInsight } from "@/lib/productionInsights";
+import { getProductionInsight } from "@/lib/productionInsights";
 
 const slug = "repeatable-ai-video-workflow" as const;
-export const metadata = createProductionInsightMetadata(slug);
+export const metadata = createPairedEditionMetadata(getProductionInsight(slug), "en");
 export default function Page() { return <ProductionInsightArticle article={getProductionInsight(slug)} />; }

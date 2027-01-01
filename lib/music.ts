@@ -58,7 +58,6 @@ export const musicTracks: MusicTrack[] = [
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     publishStatus: "published",
-    koreanOnly: true,
   },
   {
     slug: "lingering-piano-notes",

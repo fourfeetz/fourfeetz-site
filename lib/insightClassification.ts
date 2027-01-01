@@ -2,6 +2,7 @@ export type InsightContentType = "production-record" | "production-guide" | "stu
 
 const productionRecordSlugs = new Set([
   "animal-character-short-publishing-checklist",
+  "ai-video-editing-checklist",
   "calming-dog-music-puppy-kitten-fireplace-rain",
   "cozy-retriever-kitten-sleep-short",
   "from-first-image-to-final-short",

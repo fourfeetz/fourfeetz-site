@@ -229,7 +229,7 @@ export function createKoreanMemorialInsightMetadata(slug: KoreanMemorialInsightS
     title: { absolute: title },
     description: article.description,
     keywords: article.keywords,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: { ko: path, en: `/insights/${slug}`, "x-default": path } },
     openGraph: {
       type: "article",
       siteName: "FourFeetz Studios",
