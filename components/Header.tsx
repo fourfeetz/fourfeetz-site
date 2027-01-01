@@ -11,6 +11,7 @@ import { storeCategories } from "@/lib/store";
 import { toEnglishPath, toKoreanPath } from "@/lib/localization";
 import { useLanguage } from "@/components/LanguageProvider";
 import SearchModal from "@/components/SearchModal";
+import { petLifeSections } from "@/lib/pet-life/sections";
 
 export default function Header() {
   const { lang, t } = useLanguage();
@@ -23,6 +24,9 @@ export default function Header() {
   const desktopVideoButton = useRef<HTMLButtonElement>(null);
   const [desktopStoreMode, setDesktopStoreMode] = useState<"hover" | "click" | null>(null);
   const desktopStoreButton = useRef<HTMLButtonElement>(null);
+  const [mobileLifeOpen, setMobileLifeOpen] = useState(false);
+  const [desktopLifeMode, setDesktopLifeMode] = useState<"hover" | "click" | null>(null);
+  const desktopLifeButton = useRef<HTMLButtonElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -33,6 +37,8 @@ export default function Header() {
       setDesktopVideoMode(null);
       setDesktopStoreMode(null);
       setMobileStoreOpen(false);
+      setDesktopLifeMode(null);
+      setMobileLifeOpen(false);
       setSearchOpen(false);
     }, 0);
     return () => window.clearTimeout(closeMenus);
@@ -78,12 +84,23 @@ export default function Header() {
   const storeItems = [...storeCategories.map(({ id, label }) => ({ href: `${storeHref}#category-${id}`, label: label[lang] })), { href: `${storeHref}/pet-picks`, label: lang === "ko" ? "추천 반려동물 용품" : "Recommended Pet Supplies" }];
   const storeIsActive = isActive(storeHref);
   const desktopStoreOpen = desktopStoreMode !== null;
+  const lifePrefix = lang === "ko" ? "/ko" : "";
+  const lifeHref = lifePrefix + "/pet-life";
+  const lifeLabel = lang === "ko" ? "반려생활" : "Pet Life";
+  const lifeToggleLabel = lang === "ko" ? "반려생활 하위 메뉴" : "Pet Life submenu";
+  const lifeItems = [
+    ...petLifeSections.map(section => ({href: lifeHref + "/" + section.slug, label: lang === "ko" ? section.ko : section.en})),
+    {href: lifePrefix + "/tools", label: lang === "ko" ? "무료 도구" : "Free Tools"},
+  ];
+  const lifeIsActive = isActive(lifeHref) || isActive(lifePrefix + "/tools");
+  const desktopLifeOpen = desktopLifeMode !== null;
 
   function closeMobileMenu() {
     setMobileOpen(false);
     setMobilePersonalOpen(false);
     setMobileVideoOpen(false);
     setMobileStoreOpen(false);
+    setMobileLifeOpen(false);
   }
 
   return (
@@ -170,6 +187,54 @@ export default function Header() {
                 <div className="rounded-2xl border border-[#e6d8c8] bg-[#fbf7f0] p-2 shadow-xl shadow-[#6f4e37]/10">
                   {videoItems.map(({ href, label }) => (
                     <Link key={href} href={href} onClick={() => setDesktopVideoMode(null)} aria-current={pathname === href ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-bold hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-[#a67c52] ${videoIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#6f4e37]"}`}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : item.key === "tools" ? (
+            <div
+              key={item.href}
+              className="relative py-2"
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setDesktopLifeMode((mode) => mode ?? "hover");
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+                  setDesktopLifeMode(null);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setDesktopLifeMode(null);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape" || !desktopLifeOpen) return;
+                event.preventDefault();
+                setDesktopLifeMode(null);
+                desktopLifeButton.current?.focus();
+              }}
+            >
+              <div className={`group relative inline-flex items-center whitespace-nowrap text-sm font-semibold transition after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-2.5 after:h-0.5 after:bg-[#6f4e37] ${lifeIsActive ? "text-[#2b2119] after:scale-x-100" : "text-[#6f4e37] after:scale-x-0 hover:after:scale-x-100"}`}>
+                <Link href={lifeHref} aria-current={pathname === lifeHref ? "page" : undefined} onClick={() => setDesktopLifeMode(null)} className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a67c52]">
+                  {lifeLabel}
+                </Link>
+              <button
+                ref={desktopLifeButton}
+                type="button"
+                aria-label={lifeToggleLabel}
+                aria-expanded={desktopLifeOpen}
+                aria-controls="desktop-life-submenu"
+                onClick={() => setDesktopLifeMode((mode) => mode === "click" ? null : "click")}
+                className="grid min-h-6 min-w-7 place-items-center rounded focus-visible:outline-2 focus-visible:outline-[#a67c52]"
+              >
+                <ChevronDown className={`size-3.5 transition ${desktopLifeOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              </div>
+              <div id="desktop-life-submenu" hidden={!desktopLifeOpen} className="absolute left-1/2 top-full z-20 w-56 -translate-x-1/2 pt-3">
+                <div className="rounded-2xl border border-[#e6d8c8] bg-[#fbf7f0] p-2 shadow-xl shadow-[#6f4e37]/10">
+                  {lifeItems.map(({ href, label }) => (
+                    <Link key={href} href={href} onClick={() => setDesktopLifeMode(null)} aria-current={pathname === href ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-bold hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-[#a67c52] ${lifeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#6f4e37]"}`}>
                       {label}
                     </Link>
                   ))}
@@ -298,6 +363,24 @@ export default function Header() {
               <div id="mobile-video-submenu" hidden={!mobileVideoOpen}>
                 {videoItems.map(({ href, label }) => (
                   <Link key={href} href={href} onClick={closeMobileMenu} aria-current={pathname === href ? "page" : undefined} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52] ${videoIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70"}`}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : item.key === "tools" ? (
+            <div key={item.href}>
+              <div className={`flex items-stretch rounded-xl transition ${lifeIsActive ? "bg-white text-[#2b2119] shadow-sm" : "text-[#6f4e37] hover:bg-white/70"}`}>
+                <Link href={lifeHref} aria-current={pathname === lifeHref ? "page" : undefined} onClick={closeMobileMenu} className="flex flex-1 items-center rounded-l-xl px-4 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52]">
+                  {lifeLabel}
+                </Link>
+                <button type="button" aria-label={lifeToggleLabel} aria-expanded={mobileLifeOpen} aria-controls="mobile-life-submenu" onClick={() => setMobileLifeOpen((open) => !open)} className="grid w-12 shrink-0 place-items-center rounded-r-xl border-l border-[#e6d8c8] focus-visible:outline-2 focus-visible:outline-[#a67c52]">
+                  <ChevronDown className={`size-4 transition ${mobileLifeOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                </button>
+              </div>
+              <div id="mobile-life-submenu" hidden={!mobileLifeOpen}>
+                {lifeItems.map(({ href, label }) => (
+                  <Link key={href} href={href} onClick={closeMobileMenu} aria-current={pathname === href ? "page" : undefined} className={`ml-4 mt-1 block rounded-xl border-l-2 border-[#d8c3ad] px-5 py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#a67c52] ${lifeIsActive && isActive(href) ? "bg-white text-[#2b2119]" : "text-[#76685d] hover:bg-white/70"}`}>
                     {label}
                   </Link>
                 ))}

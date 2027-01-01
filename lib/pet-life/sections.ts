@@ -1,0 +1,39 @@
+export const petLifeSections = [
+  {
+    "slug": "benefits",
+    "ko": "반려동물 혜택·지원사업 찾기",
+    "en": "Pet Benefits Finder",
+    "koDesc": "지역별 지자체 지원사업, 신청 대상·기간·준비서류와 공식 공고를 확인하세요.",
+    "enDesc": "Find local pet support programs in Korea, eligibility, application windows and official notices.",
+    "tagKo": "지원사업 · 공식 공고",
+    "tagEn": "Benefits · official notices",
+    "icon": "calendar",
+    "detailKo": "내 지역에서 신청할 수 있는지 먼저 확인하고 필요한 서류와 일정까지 정리합니다.",
+    "detailEn": "Check which programs may apply in your region and organize documents and dates."
+  },
+  {
+    "slug": "local-prices",
+    "ko": "우리 동네 반려동물 물가지도",
+    "en": "Local Pet Service Prices",
+    "koDesc": "지역과 업종별 미용·호텔·유치원 공개 요금을 확인하고 예상 비용을 비교하세요.",
+    "enDesc": "Compare published grooming, boarding and daycare prices across selected Korean regions.",
+    "tagKo": "미용 · 호텔 · 유치원",
+    "tagEn": "Grooming · boarding · daycare",
+    "icon": "chart",
+    "detailKo": "어떤 항목이 기본 요금에 포함되는지 확인하고 추가 요금을 직접 비교합니다.",
+    "detailEn": "Check what is included in listed rates and compare additional fees."
+  },
+  {
+    "slug": "life-checklist",
+    "ko": "반려동물 생애 준비센터",
+    "en": "Pet Life-stage Checklist",
+    "koDesc": "입양 준비부터 일상 돌봄, 노령기와 추모까지 단계별로 할 일을 확인하고 저장하세요.",
+    "enDesc": "Keep a practical checklist from adoption and everyday care through senior years and remembrance.",
+    "tagKo": "입양 · 돌봄 · 노령기",
+    "tagEn": "Adoption · care · senior years",
+    "icon": "check",
+    "detailKo": "준비할 사항을 한 번에 보고 완료한 항목을 표시해 다음 방문 때 이어갈 수 있습니다.",
+    "detailEn": "Review each stage, mark completed tasks and continue on the same device later."
+  }
+] as const;
+export const petLifePaths = ["/pet-life", ...petLifeSections.map(section => "/pet-life/" + section.slug)];

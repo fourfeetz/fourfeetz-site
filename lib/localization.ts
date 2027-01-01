@@ -19,6 +19,7 @@ const koreanPrefixes = new Set([
   "shorts",
   "store",
   "tools",
+  "pet-life",
   "terms",
   "videos",
 ]);

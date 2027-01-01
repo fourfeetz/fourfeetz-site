@@ -1,4 +1,5 @@
 import ToolCards from "@/components/creator-tools/ToolCards";
+import { PetLifeEntry } from "@/components/pet-life/PetLifeHub";
 import HomeCustomerPaths from "@/components/HomeCustomerPaths";
 import HomeStoreHighlights from "@/components/HomeStoreHighlights";
 import HomeServiceAnswers from "@/components/HomeServiceAnswers";
@@ -51,6 +52,7 @@ export default function KoreanSalesHome({ newsSection }: { newsSection?: React.R
         </div>
       </section>
 
+    <PetLifeEntry language="ko" />
     <HomeStoreHighlights language="ko" />
     <HomeServiceAnswers language="ko" />
     <section className="border-y border-[#eadfce] bg-white px-6 py-16"><div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">

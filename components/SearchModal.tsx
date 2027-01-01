@@ -27,7 +27,7 @@ export default function SearchModal({ onClose }: SearchModalProps) {
 
     return searchableContent
       .filter((item) =>
-        [item.title, item.description, item.type, item.category, ...(item.characters ?? []), ...(item.tools ?? []), ...(item.keywords ?? [])]
+        [item.title, item.description, item.titleKo ?? "", item.descriptionKo ?? "", item.type, item.category, ...(item.characters ?? []), ...(item.tools ?? []), ...(item.keywords ?? [])]
           .join(" ")
           .toLocaleLowerCase()
           .includes(normalizedQuery),
@@ -103,13 +103,13 @@ export default function SearchModal({ onClose }: SearchModalProps) {
           {results.length ? (
             <div className="grid gap-3 sm:grid-cols-2">
               {results.map((item) => (
-                <Link key={`${item.type}-${item.href}-${item.title}`} href={item.href.startsWith("/tools/") ? localizedHref(item.href, lang) : item.href} onClick={onClose} aria-label={`Open ${item.title}`} className="group rounded-2xl border border-[#eadfce] bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#d4b99d] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6f4e37]">
+                <Link key={`${item.type}-${item.href}-${item.title}`} href={(item.href.startsWith("/tools/") || item.href === "/pet-life" || item.href.startsWith("/pet-life/")) ? localizedHref(item.href, lang) : item.href} onClick={onClose} aria-label={lang==="ko"&&item.titleKo?item.titleKo:`Open ${item.title}`} className="group rounded-2xl border border-[#eadfce] bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#d4b99d] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6f4e37]">
                   <div className="flex items-start justify-between gap-3">
                     <span className="rounded-full bg-[#f2e8dc] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-[#6f4e37]">{item.type}</span>
                     <ArrowUpRight size={17} className="text-[#a67c52] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-3 text-lg font-black leading-snug text-[#2b2119]">{item.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#76685d]">{item.description}</p>
+                  <h3 className="mt-3 text-lg font-black leading-snug text-[#2b2119]">{lang==="ko"&&item.titleKo?item.titleKo:item.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#76685d]">{lang==="ko"&&item.descriptionKo?item.descriptionKo:item.description}</p>
                 </Link>
               ))}
             </div>

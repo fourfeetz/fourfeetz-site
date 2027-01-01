@@ -1,4 +1,5 @@
 import { shorts } from "@/data/shorts";
+import { petLifeSections } from "@/lib/pet-life/sections";
 import { films } from "@/lib/films";
 import { musicTracks } from "@/lib/music";
 import { indexableCharacterDetails } from "@/lib/characterDetails";
@@ -22,6 +23,10 @@ export default async function ContentDirectory({ lang }: { lang: "ko" | "en" }) 
   const sections: [string, Entry[]][] = [
     [ko ? "멍냥마음" : "Pet Mind", stories.filter(e => e.published && notes[e.id - 1]).map(e =>
       ["/services/pet-mind/ep" + e.id, notes[e.id - 1][lang][0]])],
+    [ko ? "반려생활 정보" : "Pet Life", [
+      ["/pet-life", ko ? "반려생활 정보센터" : "Pet Life Center"],
+      ...petLifeSections.map((section): Entry=>["/pet-life/"+section.slug,ko?section.ko:section.en]),
+    ]],
     [ko ? "영상 제작과 서비스" : "Video services", [
       ["/services", ko ? "제작 서비스 안내" : "All services"],
       ["/services/personal-pet-video", ko ? "반려동물 영상" : "Personal pet videos"],
@@ -38,7 +43,8 @@ export default async function ContentDirectory({ lang }: { lang: "ko" | "en" }) 
     [ko ? "무료 도구" : "Tools", [
       ["/tools/aspect-ratio-calculator", ko ? "화면 비율 계산기" : "Aspect ratio calculator"],
       ["/tools/video-file-size-calculator", ko ? "영상 용량 계산기" : "Video file size calculator"],
-      ["/tools/ai-video-cost-calculator", ko ? "AI 영상 비용 계산기" : "AI video cost calculator"]
+      ["/tools/ai-video-cost-calculator", ko ? "AI 영상 비용 계산기" : "AI video cost calculator"],
+      ["/tools/pet-pad-cost-calculator", ko ? "배변패드 비용 계산기" : "Pet pad cost calculator"]
     ]],
     [ko ? "제작 자료" : "Resources", [
       ...resourceDetails.map((r): Entry => ["/resources/" + r.slug, ko ? koreanResourceTitles[r.slug] ?? r.title : r.title]),

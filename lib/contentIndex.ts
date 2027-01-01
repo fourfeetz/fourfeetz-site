@@ -1,3 +1,4 @@
+import { petLifeSections } from "@/lib/pet-life/sections";
 import { creatorTools } from "@/lib/creator-tools/content";
 import { shorts } from "@/data/shorts";
 import { indexableCharacterDetails } from "@/lib/characterDetails";
@@ -12,6 +13,8 @@ export type ContentType = "Films" | "Shorts" | "Characters" | "Insights" | "Reso
 export type SiteContentItem = {
   title: string;
   description: string;
+  titleKo?: string;
+  descriptionKo?: string;
   href: string;
   type: ContentType;
   category: string;
@@ -120,7 +123,14 @@ const creatorToolContent: SiteContentItem[] = creatorTools.map(tool => ({
   category: "Free Creator Tools", keywords: [tool.ko.title, tool.ko.description, "calculator", "계산기", "무료"], searchable: true, detail: false,
 }));
 
+const petLifeContent: SiteContentItem[] = [
+  ...petLifeSections.map(section => ({title:section.en,description:section.enDesc,titleKo:section.ko,descriptionKo:section.koDesc,href:"/pet-life/"+section.slug,type:"Resources" as const,category:"Pet Life",keywords:[section.ko,section.koDesc,section.tagKo,section.detailKo,"반려생활","반려동물"],searchable:true,detail:false})),
+  {title:"Pet Life Center",description:"Official pet benefits, local service prices and life-stage preparation.",titleKo:"반려생활 정보센터",descriptionKo:"공식 지원사업, 지역별 서비스 요금, 반려동물 생애 준비",href:"/pet-life",type:"Resources",category:"Pet Life",keywords:["반려생활","정보센터","반려동물"],searchable:true,detail:false},
+  {title:"Dog Training Pad Cost Calculator",description:"Compare pad unit and purchase costs",titleKo:"배변패드 장당 비용 비교 계산기",descriptionKo:"배변패드 가격, 배송비, 한 달 사용 비용 비교",href:"/tools/pet-pad-cost-calculator",type:"Resources",category:"Pet Life",keywords:["배변패드","비용","계산기"],searchable:true,detail:false},
+];
+
 export const siteContent: SiteContentItem[] = [
+  ...petLifeContent,
   ...creatorToolContent,
   ...filmContent,
   ...shortContent,

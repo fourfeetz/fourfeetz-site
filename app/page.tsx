@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import ToolCards from "@/components/creator-tools/ToolCards";
+import { PetLifeEntry } from "@/components/pet-life/PetLifeHub";
 import Image from "next/image";
 import Link from "next/link";
 import CinematicHero from "@/components/CinematicHero";
@@ -57,6 +58,7 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
         </div>
       </section>
 
+      <PetLifeEntry language="en" />
       <HomeStoreHighlights language="en" />
       <HomeServiceAnswers language="en" />
 
