@@ -1,12 +1,13 @@
 import Link from "next/link";
+import NearbyMapSearch from "@/components/pet-life/NearbyMapSearch";
 import { petLifeSections } from "@/lib/pet-life/sections";
 
 type Lang = "ko" | "en";
 
 function ServiceIcon({kind}:{kind:string}) {
   return <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true" className="shrink-0" xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="19" fill="#E6EEE4"/>
-    {kind==="calendar"?<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><rect x="13" y="17" width="38" height="35" rx="6"/><path d="M22 12v10M42 12v10M13 28h38M24 39l5 5 11-10"/></g>:kind==="chart"?<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 50h37M20 50V35h8v15M34 50V26h8v24M48 50V17h4v33"/><path d="m17 27 14-9 9 4 11-12"/></g>:<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><rect x="15" y="12" width="36" height="40" rx="6"/><path d="m22 25 3 3 6-7m-9 16 3 3 6-7m5-9h8m-8 12h8"/></g>}
+    <rect width="64" height="64" rx="19" fill={kind==="emergency"?"#F9E4DE":"#E6EEE4"}/>
+    {kind==="emergency"?<g stroke="#973e33" strokeWidth="4" strokeLinecap="round"><rect x="13" y="13" width="38" height="38" rx="10"/><path d="M32 22v20M22 32h20"/></g>:kind==="memorial"?<g stroke="#527160" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M32 50V25M32 35c-10 0-17-7-18-17 10 0 18 7 18 17M32 28c10 0 17-6 19-15-10 0-19 6-19 15M24 51h16"/></g>:kind==="facility"?<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 30L32 13l20 17M18 27v24h28V27M27 51V37h10v14"/><circle cx="32" cy="28" r="4"/></g>:kind==="calendar"?<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><rect x="13" y="17" width="38" height="35" rx="6"/><path d="M22 12v10M42 12v10M13 28h38M24 39l5 5 11-10"/></g>:kind==="chart"?<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 50h37M20 50V35h8v15M34 50V26h8v24M48 50V17h4v33"/><path d="m17 27 14-9 9 4 11-12"/></g>:<g stroke="#3A654C" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><rect x="15" y="12" width="36" height="40" rx="6"/><path d="m22 25 3 3 6-7m-9 16 3 3 6-7m5-9h8m-8 12h8"/></g>}
   </svg>;
 }
 
@@ -17,7 +18,7 @@ export function PetLifeEntry({language}:{language:Lang}){
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><p className="text-xs font-black tracking-[.2em] text-[#50745a]">FOURFEETZ · PET LIFE</p>
           <h2 id="pet-life-entry" className="mt-2 text-3xl font-black tracking-tight text-[#223b2a] sm:text-4xl">{ko?"반려생활에 꼭 필요한 정보":"Practical help for life with pets"}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#536656] sm:text-base">{ko?"공식 지원사업 확인부터 우리 동네 서비스 비용, 생애별 준비까지. 반려생활을 더 잘 계획하는 무료 도구와 정보를 만나보세요.":"Find official support notices, local service prices, and practical life-stage checklists in one place."}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#536656] sm:text-base">{ko?"응급동물병원, 장례시설, 호텔·카페·훈련소를 찾고 지역별 지원사업과 요금, 생애별 준비를 확인하세요.":"Find vets, pet funeral services and facilities near you, plus official Korean benefits, local prices and life-stage checklists."}</p>
         </div>
         <Link href={prefix+"/pet-life"} className="rounded-full border border-[#97b19a] bg-white px-5 py-3 text-sm font-black text-[#264c35] hover:bg-[#e4eee1]">{ko?"반려생활 센터 전체 보기":"Open Pet Life Center"} →</Link>
       </div>
@@ -29,7 +30,7 @@ export function PetLifeEntry({language}:{language:Lang}){
 function ServiceCards({language}:{language:Lang}){
   const ko=language==="ko";const prefix=ko?"/ko":"";
   return <div className="mt-7 grid gap-4 md:grid-cols-3">
-    {petLifeSections.map((s,i)=><Link key={s.slug} href={prefix+"/pet-life/"+s.slug} className="group flex h-full flex-col rounded-3xl border border-[#d8e3d6] bg-white p-6 text-[#263b2c] shadow-sm transition hover:border-[#87a68b] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#547b5d]">
+    {petLifeSections.map((s,i)=><Link key={s.slug} href={prefix+"/pet-life/"+s.slug} className={"group flex h-full flex-col rounded-3xl border bg-white p-6 text-[#263b2c] shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#547b5d] "+(s.slug==="emergency-vets"?"border-[#e5b1a5] hover:border-[#aa655a]":"border-[#d8e3d6] hover:border-[#87a68b]")}>
       <div className="flex items-center justify-between gap-3"><ServiceIcon kind={s.icon}/><span className="text-xs font-extrabold tracking-[.18em] text-[#68816a]">0{i+1}</span></div>
       <p className="mt-5 text-xs font-bold text-[#547b5d]">{ko?s.tagKo:s.tagEn}</p>
       <h3 className="mt-2 text-xl font-black leading-snug">{ko?s.ko:s.en}</h3>
@@ -46,11 +47,12 @@ export default function PetLifeHub({language}:{language:Lang}){
       <div className="mx-auto max-w-7xl">
         <p className="text-xs font-black tracking-[.2em] text-[#50745a]">FOURFEETZ · PET LIFE CENTER</p>
         <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-6xl">{ko?"포피츠 반려생활 정보센터":"FourFeetz Pet Life Center"}</h1>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-[#536656]">{ko?"반려동물과 함께 살아가는 데 필요한 세 가지 결정을 돕습니다. 받을 수 있는 혜택을 찾고, 일상 서비스 비용을 비교하며, 시기별 준비사항을 놓치지 마세요.":"Make informed decisions throughout life with your pet: discover support programs, compare local services, and keep track of important preparations."}</p>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-[#536656]">{ko?"반려동물과 함께 살아가는 데 필요한 시설과 정보를 한곳에서 찾으세요. 응급·장례·여가시설을 지도에서 검색하고, 우리 동네의 지원사업과 서비스 요금, 생애별 체크리스트도 비교할 수 있습니다.":"Discover local pet services worldwide through maps, compare selected Korean facility listings and service prices, find support programs and keep track of life-stage preparations."}</p>
         <ServiceCards language={language}/>
-        <p className="mt-5 text-xs leading-6 text-[#677968]">{ko?"지원사업과 서비스 요금은 국내 기준입니다. 각 페이지의 출처와 확인일을 참고하고 실제 신청·예약 전 해당 기관 또는 업체에 최종 확인하세요.":"Program and service-price information covers selected Korean regions. Check each source and verification date, and confirm current conditions with the provider before applying or booking."}</p>
+        <p className="mt-5 text-xs leading-6 text-[#677968]">{ko?"업체 직접 수록 자료, 지원사업과 서비스 요금은 국내 일부 지역 기준이며 전 세계 지도 검색을 별도로 제공합니다. 각 페이지의 출처와 확인일을 참고하고 실제 신청·예약 전 해당 기관 또는 업체에 최종 확인하세요.":"Published directory, program and quoted-price information covers selected Korean regions. Worldwide results open on the map provider. Check each source and verification date, and confirm current conditions with the provider before applying or booking."}</p>
       </div>
     </div>
+    <NearbyMapSearch language={language} />
     <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
       <h2 className="text-3xl font-black">{ko?"함께 사용하면 더 유용한 자료":"More practical resources"}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
