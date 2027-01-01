@@ -33,6 +33,17 @@ export default async function NonCreatorProductPage({product,language}:{product:
       {product.usage?<p className="mt-6 rounded-2xl bg-[#fbf7f0] p-5 leading-7">{product.usage[language]}</p>:null}
       {!custom?<><p className="mt-6">{ko?"한국어 ZIP 디지털 콘텐츠이며 결제 후 구매 권한이 확인되면 비공개 다운로드로 제공합니다. 다운로드 전 상품 구성과 이용 범위, 환불정책을 확인하세요.":"English-language digital ZIP, delivered privately only after purchase verification. Review contents, permitted use and refund policy before purchasing."}</p><Link href={prefix+"/refund-policy"} className="mt-4 inline-block underline">{ko?"환불정책":"Refund policy"}</Link></>:null}
     </section>
+    {product.slug==="custom-pet-photo-album" && <section className="mt-9 rounded-[28px] border border-[#eadfce] bg-white p-6 sm:p-8">
+      <h2 className="text-2xl font-black">{ko?"사진 앨범에 담을 이야기를 준비하는 방법":"Preparing the story for a pet memory album"}</h2>
+      <p className="mt-4 leading-8">{ko?"사진 6~12장과 짧은 추억의 문장을 바탕으로 한 마리의 반려동물을 위한 6~8페이지 디지털 PDF 앨범을 제작합니다. 아래는 가상의 7페이지 구성 예시로 실제 고객의 사진이나 사연이 아닙니다.":"The custom service builds a 6–8 page digital PDF album for one pet, based on 6–12 photographs and short personal memories. The following seven-page outline is fictional, not a real customer's story."}</p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {(ko?[["1 · 표지","얼굴과 이름이 분명한 대표 사진을 한 장 고릅니다."],["2 · 첫 만남","처음 함께한 날, 사진 한 장과 기억을 설명하는 짧은 문장."],["3–4 · 일상","산책·놀이·휴식처럼 자주 떠올리는 두 순간을 사진으로 배치합니다."],["5 · 특별한 순간","가족과 함께한 날 또는 남겨두고 싶은 장소를 한 장면으로 기록합니다."],["6 · 기억 한 줄","아이의 특징이나 평소 좋아하던 것을 보호자 목소리로 남깁니다."],["7 · 마무리","대표 사진과 전하고 싶은 마지막 인사로 마칩니다."]]:[["1 · Cover","Select one clear portrait that identifies the pet."],["2 · First meeting","Use a photo and short memory of the first day together."],["3–4 · Everyday moments","Arrange two ordinary memories: walks, play or rest."],["5 · Special moment","Choose a meaningful place or family moment."],["6 · A line to remember","Describe a favorite habit or feature in the guardian’s own voice."],["7 · Closing","Finish with a signature photograph and personal message."]]).map(([label,body])=><article className="rounded-xl border border-[#eadfce] bg-[#fbf7f0] p-4" key={label}><h3 className="font-black">{label}</h3><p className="mt-2 text-sm leading-7">{body}</p></article>)}
+      </div>
+      <h3 className="mt-7 text-xl font-black">{ko?"사진 전달 전 체크리스트":"Photo-transfer checklist"}</h3>
+      <ul className="mt-3 list-disc space-y-2 pl-6 leading-7">
+        {(ko?["원본 파일을 준비하고 지나치게 어두운 사진이나 크게 확대된 캡처는 구분합니다.","보호자나 가족이 나온 사진은 공개 여부가 아니라 제작에 필요한 사용 동의를 먼저 확인합니다.","시안 확인 단계에서 사진 순서, 이름, 날짜, 문장과 사진 잘림 여부를 검토합니다.","인쇄물이 아니라 디지털 PDF이며, 실제 제공 범위는 상담을 거쳐 합의합니다."]:["Prepare original files and identify very dark photos or enlarged screenshots.","Confirm permission to use images showing guardians or family members; public release requires separate consent.","Review order, spelling, dates, wording and crops during the draft review.","Delivery is digital PDF, not printed; exact scope is agreed during consultation."]).map(t=><li key={t}>{t}</li>)}
+      </ul>
+    </section>}
     {guide?<aside className="mt-8 rounded-2xl border border-[#eadfce] bg-white p-5"><p className="font-black">{ko?"구매·상담 전에 읽어 보세요":"Read before purchasing or requesting a consultation"}</p><Link href={guide.href} className="mt-2 inline-block font-bold text-[#6f4e37] underline underline-offset-4">{guide.label} →</Link></aside>:null}
     <Link href={prefix+"/store/support"} className="mt-8 inline-block font-bold underline">{ko?"스토어 고객 지원":"Store support"}</Link>
   </div></main>;

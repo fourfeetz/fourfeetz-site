@@ -387,7 +387,7 @@ export default function ProductionInsightArticle({
             {article.sections.map((section, index) => (
               <div key={section.id}>
                 <ArticleSection section={section} language={language} />
-                {article.secondaryCta && index === Math.floor(article.sections.length / 2) - 1
+                {article.secondaryCta && article.secondaryCta.href !== article.serviceCta?.href && index === Math.floor(article.sections.length / 2) - 1
                   ? <SecondaryAffiliateCta cta={article.secondaryCta} language={language} />
                   : null}
               </div>

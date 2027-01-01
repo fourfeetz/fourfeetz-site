@@ -1,3 +1,4 @@
+import MediaStudyPanel from "@/components/content/MediaStudyPanel";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -65,6 +66,10 @@ export default async function Page({ params }: Props) {
         </div>
         <div className="relative aspect-square overflow-hidden rounded-[32px] border border-[#eadfce] bg-white shadow-xl shadow-[#6f4e37]/10"><Image src={track.cover} alt={`${track.title} cover artwork`} fill priority sizes="(min-width: 768px) 560px, 100vw" className="object-contain p-5" /></div>
       </section>
+
+      <MediaStudyPanel slug={track.slug} kind="music" language="en" title={track.title}
+        figures={[{src:track.cover,alt:track.title + " artwork"}]}
+        reference={track.insight ? {href:track.insight.href,label:"Read the related production record"} : undefined} />
 
       <section className="border-y border-[#eadfce] bg-white px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">

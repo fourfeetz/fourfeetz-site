@@ -1,3 +1,4 @@
+import MediaStudyPanel from "@/components/content/MediaStudyPanel";
 import Image from "next/image";
 import Link from "next/link";
 import type { Short } from "@/data/shorts";
@@ -70,6 +71,10 @@ export default function ShortDetailPage({ short }: { short: Short }) {
           <SyncedVideoPlayer src={short.video} poster={short.poster} audioSrc={short.soundtrack} label={`Play ${short.title}`} className="aspect-[9/16] h-auto max-h-[76svh] w-full object-contain" />
         </div>
       </section>
+
+      <MediaStudyPanel slug={short.slug} kind="video" language="en" title={short.title}
+        figures={[...(short.gallery?.map(f => ({src:f.src,alt:f.alt,caption:f.caption})) ?? []), ...(!short.gallery?.length && short.poster ? [{src:short.poster,alt:short.title}] : []), ...(short.endFrame ? [{src:short.endFrame,alt:short.title + " final frame"}] : [])]}
+        reference={short.insight ? {href:short.insight.href,label:"Read the related production record"} : undefined} />
 
       {short.affiliate ? (
         <section className="px-6 pb-20">

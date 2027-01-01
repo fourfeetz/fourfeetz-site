@@ -45,6 +45,16 @@ export default function PetMusicVideos({ lang }: { lang: "ko" | "en" }) {
             </a>
           </div>
         </article>
+        <section className="mt-10 rounded-3xl border border-[#eadfce] bg-white p-6 md:p-9">
+          <p className="text-xs font-black tracking-[.18em] text-[#8b6044]">FOURFEETZ · VISUAL STORYBOARD</p>
+          <h2 className="mt-3 text-2xl font-black">{ko ? "반려동물 이야기에서 감정의 흐름을 설계하는 방법" : "How to shape an emotional visual story about a pet"}</h2>
+          <p className="mt-4 leading-8 text-[#705849]">{ko ? "공개 작품의 시각적 주제는 겨울 풍경과 시간이 흐르며 달라진 반려견과 보호자의 관계입니다. 아래는 특정 곡의 가사나 음악 구조를 재현하지 않고 독립적인 영상 이야기를 만드는 기획 실습입니다." : "The published visual theme is a winter setting and a changing relationship between a pet and guardian over time. The following exercise is an independent visual storytelling plan, not a reproduction of lyrics or musical structure."}</p>
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            {(ko?[["01 시작","어린 반려견과 보호자가 함께했던 일상","사진의 무늬와 체형, 보호자의 표현을 기록합니다."],["02 변화","오랜 시간이 지나 달라진 모습","동일한 동물의 외형을 유지하면서 나이 변화는 점진적으로 표현합니다."],["03 결말","보호자가 곁을 지키는 조용한 장면","과장된 동작보다 표정과 자세, 머무는 시간을 확인합니다."]]:[["01 Beginning","An everyday moment together","Record coat markings, proportions and the guardian's expression."],["02 Change","Life changes gradually over time","Keep the same pet recognizable while aging it gradually."],["03 Closure","A quiet moment of companionship","Review expression, pose and the time held rather than exaggerated movement."]]).map(([label,title,detail]) => <article key={label} className="rounded-xl bg-[#fbf7f0] p-5"><p className="text-xs font-bold text-[#805532]">{label}</p><h3 className="mt-2 font-black">{title}</h3><p className="mt-2 text-sm leading-7">{detail}</p></article>)}
+          </div>
+          <p className="mt-5 text-sm leading-7 text-[#705849]">{ko ? "실제 음원을 사용한 공개·상업 배포에는 별도의 권리 확인이 필요합니다. 제시한 스토리보드는 영상 기획 예시로, 특정 노래의 음원·가사·멜로디를 제공하지 않습니다." : "Publishing or commercially distributing music requires appropriate rights clearance. This visual storyboard exercise does not provide any recording, lyrics or melody."}</p>
+          <Link className="mt-5 inline-block font-bold underline underline-offset-4" href={(ko?"/ko":"")+"/services/personal-pet-video"}>{ko?"사진으로 제작하는 반려동물 영상 안내":"Explore photo-based pet videos"} →</Link>
+        </section>
       </div>
     </main>
   );

@@ -1,3 +1,4 @@
+import MediaStudyPanel from "@/components/content/MediaStudyPanel";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -88,6 +89,10 @@ export default function CatMemorialVideoPage() {
           </div>
         </div>
       </section>
+
+      <MediaStudyPanel slug="cat-memorial-video" kind="video" language="ko" title="고양이 추모영상"
+        figures={[{src:posterSrc,alt:"꽃밭 속 고양이",caption:"꽃밭 속 고양이의 공개 대표 이미지."},{src:memoryImageSrc,alt:"보호자와 고양이",caption:"함께한 기억을 보여주는 AI 제작 예시 이미지입니다."}]}
+        reference={{href:"/ko/insights/pet-memorial-video-photo-guide",label:"추모영상 사진 준비 가이드"}} />
 
       <section className="px-6 py-16 md:px-10 lg:py-24">
         <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[30px] border border-[#e8ddd3] bg-white shadow-[0_12px_42px_rgba(91,65,43,.07)] md:grid-cols-[.82fr_1.18fr]">

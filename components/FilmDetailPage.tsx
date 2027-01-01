@@ -1,4 +1,5 @@
 "use client";
+import MediaStudyPanel from "@/components/content/MediaStudyPanel";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -70,6 +71,10 @@ export default function FilmDetailPage({ film }: { film: Film }) {
           <video src={film.video} poster={film.thumbnail} controls playsInline preload="metadata" className="aspect-video h-auto w-full object-cover" aria-label={`Play ${film.title}`} />
         </div>
       </section>
+
+      <MediaStudyPanel slug={film.slug} kind="video" language="en" title={film.title}
+        figures={film.gallery.length ? film.gallery.map(f => ({src:f.image,alt:f.title,caption:f.title})) : [{src:film.thumbnail,alt:film.title}]}
+        reference={film.relatedInsights?.[0] ? {href:film.relatedInsights[0].href,label:"Read the related production record"} : undefined} />
 
       <section className="border-y border-[#eadfce] bg-white px-6 py-20 md:py-24">
         <div className="mx-auto max-w-7xl">

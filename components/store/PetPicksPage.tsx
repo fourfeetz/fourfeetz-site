@@ -41,6 +41,12 @@ export default function PetPicksPage({ language }: {language: "ko" | "en"}) {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-9 sm:py-14" aria-label={ko ? "추천 상품 목록" : "Product picks"}>
+        <aside className="mb-8 rounded-3xl border border-[#c8dfcf] bg-[#f1f8f2] p-5 sm:p-7">
+          <p className="text-xs font-black text-[#17623d]">FOURFEETZ · FREE PET TOOL</p>
+          <h2 className="mt-2 text-xl font-black">{ko ? "배변패드 가격, 한 장당 얼마나 될까요?" : "How much does each training pad cost?"}</h2>
+          <p className="mt-3 text-sm leading-7 text-[#335d47]">{ko ? "팩 가격과 매수·배송비·할인을 비교해야 실제 비용을 알 수 있습니다. 선택한 상품의 최신 정보로 한 달 사용 비용까지 계산해 보세요." : "Compare pack price, quantity, shipping and discounts before purchasing. Estimate your actual usage cost using current retailer details."}</p>
+          <Link href={prefix + "/tools/pet-pad-cost-calculator"} className="mt-4 inline-flex items-center gap-2 font-extrabold text-[#17623d] hover:underline">{ko?"무료 장당 비용 계산기":"Free pad cost comparison"}<ArrowRight size={17}/></Link>
+        </aside>
         <section id="coupang" className="scroll-mt-28" aria-labelledby="coupang-heading">
         <p className="text-xs font-black tracking-[0.17em] text-[#6648c7]">COUPANG</p>
         <h2 id="coupang-heading" className="mt-2 text-3xl font-black">{ko ? "쿠팡 추천 상품" : "Coupang product picks"}</h2>
