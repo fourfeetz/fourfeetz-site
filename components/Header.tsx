@@ -75,7 +75,7 @@ export default function Header() {
   const storeHref = lang === "ko" ? "/ko/store" : "/store";
   const storeLabel = lang === "ko" ? "스토어" : "Store";
   const storeToggleLabel = lang === "ko" ? "스토어 하위 메뉴" : "Store submenu";
-  const storeItems = storeCategories.map(({ id, label }) => ({ href: `${storeHref}#category-${id}`, label: label[lang] }));
+  const storeItems = [...storeCategories.map(({ id, label }) => ({ href: `${storeHref}#category-${id}`, label: label[lang] })), { href: `${storeHref}/pet-picks`, label: lang === "ko" ? "추천 반려동물 용품" : "Recommended Pet Supplies" }];
   const storeIsActive = isActive(storeHref);
   const desktopStoreOpen = desktopStoreMode !== null;
 
