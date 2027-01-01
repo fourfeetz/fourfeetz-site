@@ -63,3 +63,13 @@ export function resolvePetPickLink(pick: PetPick, affiliateUrl?: string): { href
     ? { href: affiliateUrl, affiliate: true }
     : { href: pick.directUrl, affiliate: false };
 }
+
+
+/** Owner-generated links whose exact product names have not yet been confirmed. */
+export const verifiedCoupangLinks = [
+  { slug: "coupang-8321608024", href: "https://link.coupang.com/a/jWQEjU7wbc" },
+  { slug: "coupang-7299719601", href: "https://link.coupang.com/a/jWQQNY1Gsm" },
+  { slug: "coupang-8482755750", href: "https://link.coupang.com/a/jWQTPBSE6m" },
+  { slug: "coupang-8423144896", href: "https://link.coupang.com/a/jWQV3gHuE0" },
+  { slug: "coupang-9267624246", href: "https://link.coupang.com/a/jWQXadGzYq" },
+].filter(link => validCoupangAffiliateLink(link.href));

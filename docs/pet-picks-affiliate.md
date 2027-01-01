@@ -13,3 +13,7 @@ After the owner has an active Coupang Partners account and the site is registere
 Only standard HTTPS link.coupang.com/a/ links are accepted; invalid/missing values retain the ordinary link and no commission claim. Do not use YouTube Shopping links here. Preserve product/variant matching. When a valid affiliate URL is configured, the site displays an up-front affiliate disclosure and marks that link rel=sponsored.
 
 On-click GA events use pet_pick_outbound_click with item_id, merchant, affiliate, and language. Do not treat clicks as sales; reconcile paid transactions and commissions in the Partners report. Do not automatically redirect visitors.
+
+The merchant sections are separate. Naver's existing creator-shop link belongs only in the Naver Shopping Connect section and records merchant=naver. Coupang cards remain in the Coupang section and use merchant=coupang. Match affiliate URLs by product slug, never by array position. Do not publish a product name, photo, or variant against an unconfirmed destination.
+
+Five owner-supplied affiliate URLs redirect to distinct Coupang products with the owner’s partner tag. Product pages denied detail access. Until the owner confirms each exact title, list those links generically without names, images, prices or claimed attributes; replace the generic labels with verified product information after confirmation.
