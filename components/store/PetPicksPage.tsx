@@ -47,12 +47,23 @@ export default function PetPicksPage({ language }: {language: "ko" | "en"}) {
         <p className="mt-2 mb-5 text-sm leading-6 text-[#485573]">{ko ? "쿠팡에서 구매할 수 있는 반려용품입니다. 제휴 링크 여부는 상품별로 표시됩니다." : "Explore pet supplies on Coupang. Affiliate links are identified on each relevant card."}</p>
         {verifiedCoupangLinks.length > 0 && <div className="mb-8 rounded-[26px] border border-[#e2d7ca] bg-white p-5 sm:p-7">
           <h3 className="text-xl font-black">{ko ? "쿠팡 파트너스 제휴 상품" : "Coupang Partners products"}</h3>
-          <p className="mt-2 text-sm leading-6 text-[#485573]">{ko ? "상품명, 사진, 가격과 옵션은 쿠팡 상세 페이지에서 확인하실 수 있습니다." : "See product names, photos, current prices and options on Coupang's product pages."}</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {verifiedCoupangLinks.map((link, index) => <div key={link.slug} className="rounded-xl border border-[#e5dacd] p-3">
-              <p className="mb-2 text-sm font-bold">{ko ? "제휴 상품" : "Affiliate product"} {String(index + 1).padStart(2, "0")}</p>
-              <PetPickLink href={link.href} affiliate={true} slug={link.slug} language={language} />
-            </div>)}
+          <p className="mt-2 text-sm leading-6 text-[#485573]">{ko ? "겨울 산책용 패딩과 실내 배변 용품을 골랐습니다. 최신 가격·재고와 상품 사진은 쿠팡에서 확인하세요." : "Explore winter walking coats and indoor training pads. Check current prices, stock and photos on Coupang."}</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {verifiedCoupangLinks.map(link => {
+              const category = link.category === "care" ? categories.care : categories.walk;
+              const Icon = category.icon;
+              return <article key={link.slug} className="flex flex-col rounded-2xl border border-[#e5dacd] p-4">
+                <div className="flex items-center gap-3">
+                  <div className={"grid size-14 shrink-0 place-items-center rounded-xl " + category.color}><Icon size={25} aria-hidden="true" /></div>
+                  <div><p className="text-xs font-bold text-[#78679e]">{category[language]} · {ko ? "제휴 광고" : "Affiliate"}</p>
+                    <h4 className="mt-1 break-keep text-lg font-black leading-7">{link.name[language]}</h4>
+                    <p className="mt-1 text-sm text-[#485573]">{link.option[language]}</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm leading-6 text-[#485573]">{link.check[language]}</p>
+                <div className="mt-auto pt-4"><PetPickLink href={link.href} affiliate={true} slug={link.slug} language={language} /></div>
+              </article>;
+            })}
           </div>
         </div>}
         <h3 className="mb-4 text-xl font-black">{ko ? "함께 살펴볼 상품" : "More products to explore"}</h3>

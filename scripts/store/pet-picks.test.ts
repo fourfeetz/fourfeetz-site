@@ -35,3 +35,14 @@ test("five owner-provided affiliate links are distinct and use only the approved
   ]);
   assert.ok(verifiedCoupangLinks.every(p => validCoupangAffiliateLink(p.href)));
 });
+
+test("owner screenshot titles and options are displayed in the supplied link order", () => {
+  assert.deepEqual(verifiedCoupangLinks.map(p => p.name.ko), [
+    "하웃 강아지 두꺼운 배변패드 71g",
+    "탐사 실속형 배변패드",
+    "독스랩 강아지 패딩 하네스 산책 조끼",
+    "리카리카 강아지 커들리 히트 패딩",
+    "티파스펫 VPetBr 강아지 디자이너 하네스 패딩 롱코트",
+  ]);
+  assert.ok(verifiedCoupangLinks.every(p => p.option.ko && p.option.en && p.name.en));
+});

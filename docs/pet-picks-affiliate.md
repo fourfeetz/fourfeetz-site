@@ -16,4 +16,4 @@ On-click GA events use pet_pick_outbound_click with item_id, merchant, affiliate
 
 The merchant sections are separate. Naver's existing creator-shop link belongs only in the Naver Shopping Connect section and records merchant=naver. Coupang cards remain in the Coupang section and use merchant=coupang. Match affiliate URLs by product slug, never by array position. Do not publish a product name, photo, or variant against an unconfirmed destination.
 
-Five owner-supplied affiliate URLs redirect to distinct Coupang products with the owner’s partner tag. Product pages denied detail access. Until the owner confirms each exact title, list those links generically without names, images, prices or claimed attributes; replace the generic labels with verified product information after confirmation.
+Five owner-supplied affiliate URLs redirect to distinct Coupang products with the owner’s partner tag. Product pages denied detail access. The owner supplied five product-detail screenshots in link order; the names and options are based on those screenshots. Current price and availability are not claimed. Product images await approved affiliate image assets.
