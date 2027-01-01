@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import DecisionWorksheet from "@/components/pet-life/DecisionWorksheet";
+import {funeralWeightFee} from "@/lib/pet-life/decisionCosts";
 
 type Lang = "ko" | "en";
 type LocalText = [string, string];
@@ -413,6 +415,10 @@ export default function FuneralFinder({language}: {language: Lang}) {
   const [filter,setFilter]=useState("all");
   const [selected,setSelected]=useState<string[]>([]);
   const [quotes,setQuotes]=useState<Record<string, string[]>>({});
+ const [weight,setWeight]=useState("5");
+ const weightValue=weight.trim()===""?NaN:Number(weight);
+ const estimate=(f:Facility)=>funeralWeightFee(f.id,weightValue);
+ const weightLabel=(f:Facility)=>{const e=estimate(f);return e===null?t("체중에 맞는 공개 금액 미확인 · 문의","No verified rate for this weight; inquire"):money(e)+" · "+(f.tax==="included"?t("부가세 포함","VAT included"):f.tax==="excluded"?t("부가세 별도","VAT excluded"):t("세금 확인 필요","Tax not stated"));};
   const name=(f: Facility)=>ko ? f.n : f.en;
   const tax=(f: Facility)=>f.tax==="included" ? t("부가세 포함","VAT included") : f.tax==="excluded" ? t("부가세 별도","VAT excluded") : t("부가세 확인 필요","VAT not stated");
   const consult=(f: Facility)=>f.consult?loc(f.consult):f.hot?t("24시간 상담 안내","24-hour consultation advertised"):t("시간 확인 필요","Confirm consultation hours");
@@ -470,7 +476,8 @@ export default function FuneralFinder({language}: {language: Lang}) {
         </div>
         <p className="mt-3 text-xs leading-relaxed text-slate-600">{t("거리 순·광고 순이 아닌 참고 목록입니다. 실제 거리와 이동 시간은 지도에서 확인하세요. 지역에 없는 업체는 공식 조회를 이용하세요.","This is a reference list, not ranked by distance or advertising. Check driving time on the map; use the official registry for other areas.")}</p>
       </section>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <section className={card+" mb-6"}><p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · WEIGHT & COST</p><h2 className="mt-2 text-xl font-bold">{t("우리 아이 체중 기준 장례비 비교","Compare published funeral costs for your pet's weight")}</h2><label className="mt-3 block max-w-xs text-sm font-bold">{t("체중 (kg)","Weight (kg)")}<input className={input+" mt-1"} type="number" min="0.1" max="100" step="0.1" value={weight} onChange={e=>setWeight(e.target.value)}/></label><p className="mt-2 text-sm leading-6">{t("일반 반려동물의 공개 기본 장례 또는 화장 비용만 계산합니다. 상품 구성·세금·운구 등이 달라 총액이 아닙니다. 포포즈의 10kg 초과 소수점 체중은 산정 방식이 불명확하여 문의로 표시합니다. 소동물은 별도 요금이며 최대 수용 체중과 실제 예약은 직접 확인하세요.","Shows advertised base funeral or cremation fees for regular pets, not a total. Packages, taxes and transport vary. Fractional weights over 10 kg at Four Paws require confirmation. Small pets have separate rates; confirm actual capacity and availability.")}</p><a href="https://magazine.fourpaws.co.kr/blog/aegyeon-funeral-cost/" target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm underline">{t("포포즈 체중별 기준 및 지점별 최대 체중 출처","Four Paws formula and branch limits")} ↗</a></section>
+ <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-bold" aria-live="polite">{t("검색 결과","Results")} · {visible.length}</h2>
         <a href="#funeral-compare" className="text-sm font-semibold text-teal-700 underline">{t("비교하기","Compare")} ({selected.length}/3)</a>
       </div>
@@ -480,7 +487,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
           <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-semibold text-teal-700">{ko?f.region:regions.find(r=>r[0]===f.region)?.[1]}</p><h3 className="mt-1 text-xl font-bold">{name(f)}</h3><p className="mt-1 text-sm text-slate-600">{f.addr}</p></div><label className="flex shrink-0 items-center gap-1 text-sm font-semibold"><input type="checkbox" checked={selected.includes(f.id)} disabled={selected.length===3&&!selected.includes(f.id)} onChange={()=>toggle(f.id)}/>{t("비교","Compare")}</label></div>
           <div className="my-4 rounded-xl bg-slate-50 p-3">
             <p className="text-sm text-slate-600">{loc(f.scope)}</p><p className="mt-1 text-2xl font-bold">{money(f.price)} <span className="text-xs font-normal text-slate-600">{tax(f)}</span></p>
-            <p className="mt-2 text-xs text-slate-600">{loc(f.inclusion)}</p><p className="mt-1 text-xs text-slate-600">{t("추가: ","Extras: ")}{loc(f.extra)}</p>
+            <p className="mt-2 rounded-lg bg-teal-50 p-2 text-sm font-bold" aria-live="polite">{t("입력 체중 기준","For entered weight")}: {weightLabel(f)}</p><p className="mt-2 text-xs text-slate-600">{loc(f.inclusion)}</p><p className="mt-1 text-xs text-slate-600">{t("추가: ","Extras: ")}{loc(f.extra)}</p>
           </div>
           <dl className="grid gap-2 text-sm">
             <div><dt className="font-semibold">{t("상담","Consultation")}</dt><dd>{consult(f)} · {f.phone}</dd></div>
@@ -504,7 +511,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           {compare.map(f=><div key={f.id} className="min-w-0 rounded-xl border border-slate-200 p-4">
             <div className="flex justify-between gap-2"><h3 className="font-bold">{name(f)}</h3><button className="text-sm text-slate-600 underline" type="button" onClick={()=>toggle(f.id)}>{t("제거","Remove")}</button></div>
-            <p className="mt-2 font-bold text-teal-700">{money(f.price)} · {tax(f)}</p><p className="mt-1 text-xs">{loc(f.scope)}</p>
+            <p className="mt-2 font-bold text-teal-700">{money(f.price)} · {tax(f)}</p><p className="mt-1 text-xs">{loc(f.scope)}</p><p className="mt-2 rounded-lg bg-teal-50 p-2 text-sm font-bold">{t("입력 체중 기준","For entered weight")}: {weightLabel(f)}</p>
             <p className="mt-3 text-sm"><strong>{t("포함: ","Included: ")}</strong>{loc(f.inclusion)}</p><p className="mt-2 text-sm"><strong>{t("추가: ","Extras: ")}</strong>{loc(f.extra)}</p>
             <p className="mt-2 text-sm"><strong>{t("장례 시간: ","Hours: ")}</strong>{hours(f)}</p>
             <p className="mt-2 text-sm"><strong>{t("운구: ","Transport: ")}</strong>{f.pickup?loc(f.pickup):t("문의","Ask provider")}</p>
@@ -518,7 +525,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
           </div>)}
         </div>
       </section>
-      <section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+      <DecisionWorksheet language={language} category="funeral"/><section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
         <h2 className="text-xl font-bold">{t("전화하기 전 확인할 6가지","Six questions before booking")}</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
           <li>{t("현재 영업 중인 허가 시설이며 실제 화장 장소는 어디인가요?","Is the facility currently permitted, and where does cremation occur?")}</li>

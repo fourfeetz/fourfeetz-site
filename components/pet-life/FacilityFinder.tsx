@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import DecisionWorksheet from "@/components/pet-life/DecisionWorksheet";
+import {visitCost} from "@/lib/pet-life/decisionCosts";
 
 type Localized = readonly [string, string];
 type Category = "stay" | "play" | "learn";
@@ -431,7 +433,14 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
-  const [notice, setNotice] = useState("");
+  const [notice,setNotice]=useState("");
+ const [purpose,setPurpose]=useState<"stay"|"play"|"learn"|"training">("stay");
+ const [units,setUnits]=useState("3");
+ const [weight,setWeight]=useState("4");
+ const [people,setPeople]=useState("1");
+ const u=Number(units),w=Number(weight),p=Number(people);
+ const estimate=(item:Facility)=>visitCost(item.id,purpose,u,w,p);
+ const estimated=(item:Facility)=>{const q=estimate(item);if(!q)return t("해당 조건의 공개 요금 미확인","No published rate for these conditions");const money=(v:number)=>"₩"+v.toLocaleString("ko-KR");return money(q[0])+(q[0]!==q[1]?"–"+money(q[1]):"");};
   const unknown = t("공개 정보 없음 · 업체 확인", "Not disclosed; confirm with provider");
   const value = (field?: Localized) => field ? field[index] : unknown;
   const names = (item: Facility) => item.categories.map((key) => CATEGORIES[key][index]).join(" · ");
@@ -462,6 +471,7 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
     { label: t("운영 시간", "Published hours"), get: (item: Facility) => value(item.hours) },
     { label: t("이용 조건", "Service conditions"), get: (item: Facility) => value(item.conditions) },
     { label: t("공개 요금 예시", "Published fee examples"), get: (item: Facility) => value(item.fee) },
+    { label: t("입력 조건 비용 참고", "Cost for entered plan"), get: (item: Facility) => estimated(item) },
     { label: t("연락처", "Phone"), get: (item: Facility) => item.phone ?? unknown },
   ];
   const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
@@ -503,7 +513,15 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
         </div>
       </div>
 
-      <div className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm leading-relaxed text-teal-950">
+      <section className={card}><p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · TRIP COST</p><h2 className="mt-2 text-xl font-bold">{t("내 이용 조건으로 비용 계산","Calculate a visit based on your plans")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-4">
+ <label className="text-sm font-bold">{t("이용 목적","Service")}<select className={input} value={purpose} onChange={e=>{const v=e.target.value as typeof purpose;setPurpose(v);setUnits(v==="training"?"3":"1");}}><option value="stay">{t("호텔 24시간/일","Boarding day / 24h")}</option><option value="play">{t("놀이터·카페 (음료 미주문 입장)","Play/cafe (admission without drinks)")}</option><option value="learn">{t("유치원 시간 단위","Hourly daycare")}</option><option value="training">{t("훈련 위탁 월 단위","Monthly training boarding")}</option></select></label>
+ <label className="text-sm font-bold">{purpose==="stay"?t("이용 일수","Days"):purpose==="play"?t("방문 횟수","Visits"):purpose==="training"?t("개월 (3~5개월)","Months (3–5)"):t("이용 시간","Hours")}<input className={input} type="number" min="1" max="365" step="1" value={units} onChange={e=>setUnits(e.target.value)}/></label>
+ <label className="text-sm font-bold">{t("반려견 체중 (kg)","Dog weight (kg)")}<input className={input} type="number" min="0.1" max="100" step="0.1" value={weight} onChange={e=>setWeight(e.target.value)}/></label>
+ {purpose==="play"&&<label className="text-sm font-bold">{t("보호자 인원","People")}<input className={input} type="number" min="1" max="20" step="1" value={people} onChange={e=>setPeople(e.target.value)}/></label>}
+ </div><p className="mt-3 text-sm leading-6 text-slate-600">{t("반려견 1마리의 공개 요금 기준 참고 금액입니다. 세금·추가금·예약 가능 여부 제외. 체중별 정확한 가격이 확인되지 않으면 공개 범위를 표시합니다. 숙박일/24시간 단위와 이용 가능 체중은 시설에 확인하세요.","Reference for one dog using published rates. Excludes taxes, extras and availability. Where exact weight-tier rates are unknown, a published range is shown. Confirm day/24-hour definitions and eligibility with the provider.")}</p>
+ <div className="mt-3 grid gap-2 sm:grid-cols-2">{results.filter(item=>estimate(item)!==null).map(item=><div key={item.id} className="rounded-lg bg-teal-50 p-3 text-sm"><b>{item.name[index]}</b><p className="font-bold" aria-live="polite">{estimated(item)}</p><a className="underline" href={item.source} target="_blank" rel="noopener noreferrer">{t("요금 출처","Rate source")} ↗</a></div>)}</div>
+ {!results.some(item=>estimate(item)!==null)&&<p className="mt-3 text-sm font-semibold">{t("검색 결과 중 계산 가능한 공개 요금이 없습니다. 직접 견적을 받아 아래 선택표에서 비교하세요.","No calculable published rates in these results. Compare confirmed quotes in the decision sheet below.")}</p>}<a className="mt-3 inline-block text-sm font-bold underline" href={(index===0?"/ko":"")+"/pet-life/local-prices"}>{t("반려생활 지역별 추가 요금 자료","More regional pet service prices")} →</a></section>
+ <div className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm leading-relaxed text-teal-950">
         <strong>{t("비교 방법", "How to compare")}</strong>{" "}
         {t("최대 3곳을 선택하면 공개 정보가 표로 정리됩니다. 호텔은 숙박 단위, 카페·놀이터는 입장 단위, 교육은 시간·월 단위가 달라 단순 가격 순위로 비교할 수 없습니다.", "Select up to three facilities to compare published details. Overnight, admission, hourly and monthly fees represent different services and are not directly comparable.")}
         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -567,7 +585,7 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
         </div>
       </section>}
 
-      <div className={card}>
+      <DecisionWorksheet language={language} category="stay"/><div className={card}>
         <h3 className="text-xl font-bold">{t("방문·예약 전에 확인할 것", "Before visiting or booking")}</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
           <li>{t("호텔·유치원: 동물위탁관리업 등록 여부, 야간 상주 여부, 개별 휴식 공간, 응급 시 이송 계획, 예방접종 및 취소 조건.", "Boarding/daycare: check animal boarding registration, overnight staffing, rest space, emergency procedures, vaccination and cancellation policies.")}</li>
