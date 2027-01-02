@@ -108,7 +108,21 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#e6d8c8] bg-[#fbf7f0]/90 backdrop-blur-xl print:hidden">
       <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-[clamp(1rem,2vw,2rem)] sm:gap-[clamp(0.75rem,1.5vw,1.5rem)] py-4">
-        <Link href={homeHref} className="relative shrink-0">
+        <Link
+          href={homeHref}
+          aria-label={lang === "ko" ? "FourFeetz Studios 홈으로 이동" : "FourFeetz Studios home"}
+          aria-current={pathname === homeHref ? "page" : undefined}
+          scroll
+          onClick={(event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            closeMobileMenu();
+            if (pathname === homeHref && !window.location.search && !window.location.hash) {
+              event.preventDefault();
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            }
+          }}
+          className="relative inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a67c52]"
+        >
           <Image
             src="/images/ui/logos/fourfeetz-logo.png"
             alt="FourFeetz Studios"
