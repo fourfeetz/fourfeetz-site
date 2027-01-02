@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useGuideTransfer } from "@/components/pet-life/useGuideTransfer";
+import { overseasCountryLabel, type GuideTransfer } from "@/lib/pet-life/guideTransfer";
 import DecisionWorksheet from "@/components/pet-life/DecisionWorksheet";
 import {funeralWeightFee} from "@/lib/pet-life/decisionCosts";
 
@@ -944,12 +946,15 @@ export default function FuneralFinder({language}: {language: Lang}) {
   const t = (k: string, e: string) => ko ? k : e;
   const loc = (x: LocalText) => x[ko ? 0 : 1];
   const [overseasCountry,setOverseasCountry]=useState("all");
+  const [overseasArea,setOverseasArea]=useState("");
   const [region,setRegion]=useState("all");
   const [keyword,setKeyword]=useState("");
   const [filter,setFilter]=useState("all");
   const [selected,setSelected]=useState<string[]>([]);
   const [quotes,setQuotes]=useState<Record<string, string[]>>({});
  const [weight,setWeight]=useState("5");
+  const applyGuide=useCallback((data:GuideTransfer)=>{if(data.country==="kr"){setKeyword(data.area);}else{setOverseasCountry(overseasCountryLabel(data.country));setOverseasArea(data.area);}},[]);
+  useGuideTransfer("funerals",applyGuide);
  const weightValue=weight.trim()===""?NaN:Number(weight);
  const estimate=(f:Facility)=>{
    const w=weightValue;
@@ -1068,7 +1073,7 @@ export default function FuneralFinder({language}: {language: Lang}) {
           </div>)}
         </div>
       </section>
-      <DecisionWorksheet language={language} category="funeral"/><section id="international-funeral-directory" className={card+" mt-8 scroll-mt-20"}><p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · INTERNATIONAL</p><h2 className="mt-2 text-2xl font-bold">{t("해외 지역별 장례 서비스 참고","Selected international funeral services")}</h2><p className="mt-2 text-sm leading-relaxed">{t("미국·영국·캐나다·호주·일본의 공식 업체 홈페이지에서 공개된 비용과 서비스 예시입니다. 국내 인허가·가격 및 견적 비교에 포함되지 않으며, 현지 통화 기준입니다. 현지 법규·세금·운구 가능 범위와 실제 예약을 업체 및 해당 지역 기관에서 확인하세요.","Published examples from provider websites in the United States, United Kingdom, Canada, Australia and Japan. These are separate from Korean permits, fees and quote comparison, and use local currencies. Confirm local regulations, tax, service areas and availability independently.")}</p><label className="mt-4 block max-w-sm text-sm font-bold">{t("해외 국가","International country")}<select className={input+" mt-1"} value={overseasCountry} onChange={e=>setOverseasCountry(e.target.value)}><option value="all">{t("모든 포함 국가","All included countries")}</option>{international.map(f=><option value={f.country[1]} key={f.country[1]}>{loc(f.country)}</option>)}</select></label><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{international.filter(f=>overseasCountry==="all"||f.country[1]===overseasCountry).map(f=><article key={f.url} className="rounded-xl border border-slate-200 p-4"><p className="text-xs font-semibold text-teal-700">{loc(f.country)} · {loc(f.city)}</p><h3 className="mt-2 font-bold">{f.name}</h3><p className="mt-2 text-xl font-bold">{f.price}</p><p className="mt-1 text-sm">{loc(f.scope)}</p><p className="mt-2 text-xs leading-relaxed text-slate-600">{loc(f.detail)}</p><div className="mt-3 flex flex-wrap gap-2"><a className={links} href={f.url} target="_blank" rel="noreferrer">{t("공식 요금표 ↗","Provider prices ↗")}</a>{f.phone&&<a className={links} href={"tel:"+f.phone}>{t("전화","Call")} {f.phone}</a>}<a className={links} href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.name+" "+f.city[1])} rel="noreferrer" target="_blank">{t("현지 지도 ↗","Local map ↗")}</a></div></article>)}</div></section><section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+      <DecisionWorksheet language={language} category="funeral"/><section id="international-funeral-directory" className={card+" mt-8 scroll-mt-20"}><p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · INTERNATIONAL</p><h2 className="mt-2 text-2xl font-bold">{t("해외 지역별 장례 서비스 참고","Selected international funeral services")}</h2><p className="mt-2 text-sm leading-relaxed">{t("미국·영국·캐나다·호주·일본의 공식 업체 홈페이지에서 공개된 비용과 서비스 예시입니다. 국내 인허가·가격 및 견적 비교에 포함되지 않으며, 현지 통화 기준입니다. 현지 법규·세금·운구 가능 범위와 실제 예약을 업체 및 해당 지역 기관에서 확인하세요.","Published examples from provider websites in the United States, United Kingdom, Canada, Australia and Japan. These are separate from Korean permits, fees and quote comparison, and use local currencies. Confirm local regulations, tax, service areas and availability independently.")}</p><label className="mt-4 block max-w-sm text-sm font-bold">{t("해외 국가","International country")}<select className={input+" mt-1"} value={overseasCountry} onChange={e=>setOverseasCountry(e.target.value)}><option value="all">{t("모든 포함 국가","All included countries")}</option>{international.map(f=><option value={f.country[1]} key={f.country[1]}>{loc(f.country)}</option>)}</select></label><label className="mt-3 block max-w-sm text-sm font-bold">{t("해외 도시·지역","International city or area")}<input type="search" className={input+" mt-1"} value={overseasArea} onChange={e=>setOverseasArea(e.target.value)} /></label><p className="mt-2 text-xs text-slate-600">{t("수록 시설이 없으면 상단 지도 검색을 이용하세요.","If no examples match, use the map search above.")}</p><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{international.filter(f=>(overseasCountry==="all"||f.country[1]===overseasCountry)&&(!overseasArea.trim()||[f.name,...f.city,...f.country].join(" ").toLowerCase().includes(overseasArea.trim().toLowerCase()))).map(f=><article key={f.url} className="rounded-xl border border-slate-200 p-4"><p className="text-xs font-semibold text-teal-700">{loc(f.country)} · {loc(f.city)}</p><h3 className="mt-2 font-bold">{f.name}</h3><p className="mt-2 text-xl font-bold">{f.price}</p><p className="mt-1 text-sm">{loc(f.scope)}</p><p className="mt-2 text-xs leading-relaxed text-slate-600">{loc(f.detail)}</p><div className="mt-3 flex flex-wrap gap-2"><a className={links} href={f.url} target="_blank" rel="noreferrer">{t("공식 요금표 ↗","Provider prices ↗")}</a>{f.phone&&<a className={links} href={"tel:"+f.phone}>{t("전화","Call")} {f.phone}</a>}<a className={links} href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(f.name+" "+f.city[1])} rel="noreferrer" target="_blank">{t("현지 지도 ↗","Local map ↗")}</a></div></article>)}</div></section><section className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
         <h2 className="text-xl font-bold">{t("전화하기 전 확인할 6가지","Six questions before booking")}</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
           <li>{t("현재 영업 중인 허가 시설이며 실제 화장 장소는 어디인가요?","Is the facility currently permitted, and where does cremation occur?")}</li>

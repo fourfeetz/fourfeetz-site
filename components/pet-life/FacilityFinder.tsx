@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useGuideTransfer } from "@/components/pet-life/useGuideTransfer";
+import { overseasCountryLabel, type GuideTransfer } from "@/lib/pet-life/guideTransfer";
 import DecisionWorksheet from "@/components/pet-life/DecisionWorksheet";
 import {visitCost} from "@/lib/pet-life/decisionCosts";
 
@@ -1082,6 +1084,7 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
   const index = language === "ko" ? 0 : 1;
   const t = (ko: string, en: string) => index === 0 ? ko : en;
   const [overseasCountry,setOverseasCountry]=useState("all");
+  const [overseasArea,setOverseasArea]=useState("");
   const [region, setRegion] = useState<Region | "all">("all");
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
@@ -1091,6 +1094,8 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
  const [units,setUnits]=useState("3");
  const [weight,setWeight]=useState("4");
  const [people,setPeople]=useState("1");
+  const applyGuide=useCallback((data:GuideTransfer)=>{if(data.country==="kr"){setQuery(data.area);}else{setOverseasCountry(overseasCountryLabel(data.country));setOverseasArea(data.area);}},[]);
+  useGuideTransfer("facilities",applyGuide);
  const u=Number(units),w=Number(weight),p=Number(people);
  const estimate=(item:Facility)=>visitCost(item.id,purpose,u,w,p);
  const estimated=(item:Facility)=>{const q=estimate(item);if(!q)return t("해당 조건의 공개 요금 미확인","No published rate for these conditions");const money=(v:number)=>"₩"+v.toLocaleString("ko-KR");return money(q[0])+(q[0]!==q[1]?"–"+money(q[1]):"");};
@@ -1242,8 +1247,8 @@ export default function FacilityFinder({ language }: { language: "ko" | "en" }) 
         <p className="text-xs font-bold tracking-widest text-teal-800">FOURFEETZ · INTERNATIONAL</p>
         <h2 className="mt-2 text-xl font-bold">{t("해외 시설 정보 · 5개국 사례","International facilities · five countries")}</h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">{t("국내 검색·비용 계산과 분리된 실제 해외 시설입니다. 현지 통화 및 서비스별 공개 요금이며, 환율 환산·가격 순위·예약 가능 여부는 제공하지 않습니다.","Separate real overseas examples, not included in the Korean filters or calculator. Rates are published in local currencies and service units; no conversion, ranking or booking availability is implied.")}</p>
-        <label className="mt-4 block max-w-sm text-sm font-bold">{t("해외 국가","International country")}<select className={input+" mt-1"} value={overseasCountry} onChange={e=>setOverseasCountry(e.target.value)}><option value="all">{t("모든 포함 국가","All included countries")}</option>{OVERSEAS.map(item=><option key={item.country[1]} value={item.country[1]}>{item.country[index]}</option>)}</select></label><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {OVERSEAS.filter(item=>overseasCountry==="all"||item.country[1]===overseasCountry).map(item => <article key={item.name} className="min-w-0 rounded-xl border border-slate-200 p-4">
+        <label className="mt-4 block max-w-sm text-sm font-bold">{t("해외 국가","International country")}<select className={input+" mt-1"} value={overseasCountry} onChange={e=>setOverseasCountry(e.target.value)}><option value="all">{t("모든 포함 국가","All included countries")}</option>{OVERSEAS.map(item=><option key={item.country[1]} value={item.country[1]}>{item.country[index]}</option>)}</select></label><label className="mt-3 block max-w-sm text-sm font-bold">{t("해외 도시·지역","International city or area")}<input type="search" className={input+" mt-1"} value={overseasArea} onChange={e=>setOverseasArea(e.target.value)} /></label><p className="mt-2 text-xs text-slate-600">{t("수록 시설이 없으면 상단 지도 검색을 이용하세요.","If no examples match, use the map search above.")}</p><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {OVERSEAS.filter(item=>(overseasCountry==="all"||item.country[1]===overseasCountry)&&(!overseasArea.trim()||[item.area,item.name,...item.country].join(" ").toLowerCase().includes(overseasArea.trim().toLowerCase()))).map(item => <article key={item.name} className="min-w-0 rounded-xl border border-slate-200 p-4">
             <p className="text-xs font-bold text-teal-800">{item.country[index]} · {item.area}</p>
             <h3 className="mt-2 text-base font-bold">{item.name}</h3>
             <dl className="mt-3 space-y-2 text-sm leading-relaxed">

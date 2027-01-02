@@ -9,6 +9,32 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "**.public.blob.vercel-storage.com" }],
   },
+  // Narrow, compatible browser protections. Avoid restrictive third-party
+  // script/frame policies until checkout, Turnstile, analytics and embedded
+  // YouTube have been tested under a complete CSP allowlist.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "geolocation=(self)" },
+          { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'" },
+        ],
+      },
+      {
+        // Protect authenticated admin screens against clickjacking without
+        // blocking merchant-hosted payment or public media iframe flows.
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ];
+  },
   // Identical assets omitted from Vercel builds still resolve at their previous paths.
   async rewrites() {
     return [

@@ -1,0 +1,32 @@
+name: Owner notice recovery
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: fourfeetz-owner-notice-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    # Avoid allocating a runner (or consuming minutes) before opt-in setup.
+    if: vars.OWNER_NOTICE_RECOVERY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retry recent owner notices in production (only when configured)
+        env:
+          OWNER_NOTICE_RETRY_SECRET: ${{ secrets.OWNER_NOTICE_RETRY_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$OWNER_NOTICE_RETRY_SECRET" ]]; then
+            echo "Notice recovery is not configured. Immediate post-request retries remain active."
+            exit 0
+          fi
+          if [[ ! "$OWNER_NOTICE_RETRY_SECRET" =~ ^[A-Za-z0-9_-]{32,}$ ]]; then
+            echo "Notice recovery secret format is invalid."
+            exit 1
+          fi
+          printf 'header = "Authorization: Bearer %s"\n' "$OWNER_NOTICE_RETRY_SECRET" |
+            curl --config - --silent --show-error --fail --max-time 80 --request POST 'https://fourfeetz.com/api/internal/notifications/retry'

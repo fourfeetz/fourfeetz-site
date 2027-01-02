@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { annualBudget, countries, goals, guideLinks, guideMapSearch, type GuideInput, type GuideLink } from "@/lib/pet-life/navigator";
 import { trackAction } from "@/lib/commerceEvents";
+import { rememberGuideTransfer } from "@/components/pet-life/useGuideTransfer";
 
 type Language = "ko" | "en";
 type Resource = {path:string;ko:string;en:string;detailKo:string;detailEn:string;paid?:boolean;affiliate?:boolean};
@@ -79,7 +80,7 @@ export default function PetLifeNavigator({language}:{language:Language}){
        </div>
        {emergency?<div className="mt-5 rounded-xl border border-[#e3c1b8] bg-[#fff7f2] p-4"><p className="font-black text-[#923b31]">{ko?"지금 도움이 필요하다면 진단을 기다리지 마세요. 가까운 병원에 전화하세요.":"If your pet needs urgent care, don't wait for a guide. Call a nearby vet now."}</p><div className="mt-3 flex flex-wrap gap-2">{mapLinks}</div></div>:null}
        <div className="mt-6 flex flex-wrap gap-3"><button type="submit" className="min-h-12 rounded-full bg-[#286142] px-6 py-3 font-black text-white hover:bg-[#1c4932]">{ko?"맞춤 안내 보기":"Show my guide"} →</button><button type="button" onClick={()=>{setInput(defaultInput(language));setResult(null);}} className="min-h-12 rounded-full border border-[#b8cabc] px-5 py-3 font-bold">{ko?"초기화":"Reset"}</button></div>
-       <p className="mt-4 text-xs leading-6 text-[#52655a]">{ko?"입력한 지역·체중·예산은 저장하거나 서버로 전송하지 않습니다. 지도 검색을 누르면 입력 지역이 해당 지도 서비스에 전달됩니다. 사이트 이용 통계는 기존 개인정보 처리방침에 따릅니다.":"Location, weight and budget are neither saved nor sent to our server. Clicking a map search sends the location to that map provider. Site usage statistics follow our privacy policy."}</p>
+       <p className="mt-4 text-xs leading-6 text-[#52655a]">{ko?"체중·예산은 저장하지 않습니다. 상세 검색을 누르면 국가·지역만 이 탭에 2분간 임시 전달되며 서버나 통계로 보내지 않습니다. 지도 버튼을 누르면 입력 지역이 지도 서비스에 전달됩니다. 사이트 이용 통계는 기존 개인정보 처리방침에 따릅니다.":"Weight and budget are not saved. Opening a directory carries only country and area within this tab for up to two minutes, never to our server or analytics. Clicking a map sends the area to that provider. Site usage statistics follow our privacy policy."}</p>
      </form>
      {active&&<section className="mt-7 rounded-3xl border border-[#cfded1] bg-[#f4f8f3] p-5 sm:p-8" aria-labelledby="guide-result" aria-live="polite">
        <h2 ref={outputRef} id="guide-result" tabIndex={-1} className="text-3xl font-black outline-offset-4">{ko?"지금 필요한 맞춤 안내":"Your recommended next steps"}</h2>
@@ -92,7 +93,7 @@ export default function PetLifeNavigator({language}:{language:Language}){
        <ol className="mt-6 grid gap-3 sm:grid-cols-2">{resultLinks.map((id,i)=>{const r=resources[id];return <li key={id} className="rounded-2xl border border-[#d5e1d6] bg-white p-5">
         <p className="text-xs font-black uppercase tracking-widest text-[#427454]">{String(i+1).padStart(2,"0")} · {r.affiliate?(ko?"제휴 상품":"Affiliate shopping"):r.paid?(ko?"유료 상품 · 무료 미리보기":"Paid product · free preview"):(ko?"무료 안내":"Free resource")}</p>
         <h3 className="mt-2 text-xl font-black">{r[language]}</h3><p className="mt-2 text-sm leading-7 text-[#52655a]">{ko?r.detailKo:r.detailEn}</p>
-        <Link className="mt-4 inline-flex min-h-11 items-center font-bold text-[#286142] underline underline-offset-4" href={prefix+r.path} onClick={()=>trackAction("pet_life_guide_resource_click",{language,resource:id})}>{ko?"자세히 보기":"Open resource"} →</Link>
+        <Link className="mt-4 inline-flex min-h-11 items-center font-bold text-[#286142] underline underline-offset-4" href={prefix+r.path} onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) rememberGuideTransfer(id,active);trackAction("pet_life_guide_resource_click",{language,resource:id});}}>{ko?"자세히 보기":"Open resource"} →</Link>
        </li>})}</ol>
        <p className="mt-5 text-xs leading-6 text-[#52655a]">{ko?"건강 진단이나 예약을 대신하지 않습니다. 제휴 링크로 구매 시 포피츠가 수수료를 받을 수 있으며 추천 순위와 응급 정보에는 영향을 주지 않습니다.":"This is not a medical diagnosis or booking. FourFeetz may earn a commission on eligible affiliate purchases; commissions do not determine guidance order or emergency information."}</p>
      </section>}

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useGuideTransfer } from "@/components/pet-life/useGuideTransfer";
+import { directoryCountry, type GuideTransfer } from "@/lib/pet-life/guideTransfer";
 
 type Lang = "ko" | "en";
 type Text = Record<Lang, string>;
@@ -193,6 +195,8 @@ export default function InternationalVets({language}:{language:Lang}) {
   const [city,setCity]=useState("all");
   const [intake,setIntake]=useState<Intake|"all">("all");
   const [query,setQuery]=useState("");
+  const applyGuide=useCallback((data:GuideTransfer)=>{if(data.country!=="kr"){const c=directoryCountry(data.country);if(c!=="kr")setCountry(c);setCity("all");setQuery(data.area);}},[]);
+  useGuideTransfer("emergency",applyGuide);
   const countryVets=vets.filter(v=>country==="all"||v.country===country);
   const cities=[...new Map(countryVets.map(v=>[v.city.en,v.city])).entries()];
   const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
