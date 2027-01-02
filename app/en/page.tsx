@@ -6,8 +6,8 @@ import { getNewsArticles } from "@/lib/news";
 import { loadEnglishNewsTranslations } from "@/lib/news-english";
 import { englishLanguageAlternates } from "@/lib/localization";
 
-const title = "Custom Pet Videos, Pet Business Content & Digital Store | FourFeetz";
-const description = "Custom pet memorial and celebration videos, pet business promotional content, printable care records, editable business forms and digital photo album consultations from FourFeetz Studios.";
+const title = "FourFeetz Pet Life Guide, Facilities & Free Tools";
+const description = "Find emergency vets, pet facilities, benefits and funeral services; plan pet costs, use our free personalized guide and explore care templates and custom pet films.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

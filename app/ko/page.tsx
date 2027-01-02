@@ -5,8 +5,8 @@ import { NEWS_PUBLIC } from "@/lib/news-visibility";
 import { getNewsArticles } from "@/lib/news";
 import { languageAlternates } from "@/lib/localization";
 
-const title = "반려동물 맞춤 영상·업체 홍보영상·디지털 스토어 | FourFeetz";
-const description = "반려동물 맞춤 추모·기념 영상, 펫호텔·미용실 업체 홍보영상 제작과 돌봄 기록지·고객관리 서식·맞춤 사진 앨범을 만나보세요.";
+const title = "포피츠 반려생활 정보·시설 찾기·무료 도구 | FourFeetz";
+const description = "응급 동물병원·반려동물 시설·지원사업·장례식장 찾기, 맞춤 반려생활 안내, 양육비 계산기와 디지털 돌봄 자료 및 맞춤 영상까지.";
 const socialDescription = description;
 
 export const metadata: Metadata = {

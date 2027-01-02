@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import PetLifeHomeHero from "@/components/pet-life/PetLifeHomeHero";
 import ToolCards from "@/components/creator-tools/ToolCards";
 import { PetLifeEntry } from "@/components/pet-life/PetLifeHub";
 import Image from "next/image";
@@ -46,6 +47,9 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
 
   return (
     <main>
+      <PetLifeHomeHero language="en" />
+      <PetLifeEntry language="en" />
+      <HomeStoreHighlights language="en" />
       <HomeCustomerPaths language="en" />
       <CinematicHero />
       <section className="bg-[#f5ebdf] px-6 py-9 text-[#352319]">
@@ -58,8 +62,6 @@ export default function Home({ newsSection }: { newsSection?: React.ReactNode })
         </div>
       </section>
 
-      <PetLifeEntry language="en" />
-      <HomeStoreHighlights language="en" />
       <HomeServiceAnswers language="en" />
 
       <section className="px-6 py-20 md:py-24">

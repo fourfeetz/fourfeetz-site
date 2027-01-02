@@ -250,9 +250,9 @@ export default function CinematicHero() {
         <p className="text-sm font-black uppercase tracking-[0.35em] text-[#a67c52]">
           {t.home.eyebrow}
         </p>
-        <h1 className="mt-4 whitespace-pre-line text-[3rem] font-black leading-[0.88] tracking-tight text-[#2b2119] md:text-[4.65rem]">
+        <h2 className="mt-4 whitespace-pre-line text-[3rem] font-black leading-[0.88] tracking-tight text-[#2b2119] md:text-[4.65rem]">
           {t.home.title}
-        </h1>
+        </h2>
         <p className="mt-5 max-w-xl text-lg leading-8 text-[#76685d]">
           {t.home.desc}
         </p>

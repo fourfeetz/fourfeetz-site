@@ -1,5 +1,5 @@
 import { shorts } from "@/data/shorts";
-import { petLifeSections } from "@/lib/pet-life/sections";
+import { petLifeSections, petLifeGuide } from "@/lib/pet-life/sections";
 import { films } from "@/lib/films";
 import { musicTracks } from "@/lib/music";
 import { indexableCharacterDetails } from "@/lib/characterDetails";
@@ -25,7 +25,7 @@ export default async function ContentDirectory({ lang }: { lang: "ko" | "en" }) 
       ["/services/pet-mind/ep" + e.id, notes[e.id - 1][lang][0]])],
     [ko ? "반려생활 정보" : "Pet Life", [
       ["/pet-life", ko ? "반려생활 정보센터" : "Pet Life Center"],
-      ...petLifeSections.map((section): Entry=>["/pet-life/"+section.slug,ko?section.ko:section.en]),
+      ...[...petLifeSections,petLifeGuide].map((section): Entry=>["/pet-life/"+section.slug,ko?section.ko:section.en]),
     ]],
     [ko ? "영상 제작과 서비스" : "Video services", [
       ["/services", ko ? "제작 서비스 안내" : "All services"],

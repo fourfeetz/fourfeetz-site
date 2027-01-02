@@ -72,4 +72,5 @@ export const petLifeSections = [
     "detailEn": "Review each stage, mark completed tasks and continue on the same device later."
   }
 ] as const;
-export const petLifePaths = ["/pet-life", ...petLifeSections.map(section => "/pet-life/" + section.slug)];
+export const petLifeGuide = { slug:"guide",ko:"1분 반려생활 맞춤 안내",en:"One-minute Pet Life Guide" } as const;
+export const petLifePaths = ["/pet-life", "/pet-life/guide", ...petLifeSections.map(section => "/pet-life/" + section.slug)];
