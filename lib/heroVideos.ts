@@ -3,7 +3,7 @@ import type { HeroVideoConfig } from "@/components/CinematicHero";
 export const koreanHeroVideos = {
   home: {
     src: "/images/works/haru-first-journey/haru-home-optimized.mp4",
-    poster: "/images/works/haru-first-journey/haru-home-poster.webp",
+    poster: "/images/works/haru-first-journey/haru-home-opening.webp",
     accessibleLabel: "HARU의 첫 여정을 담은 FourFeetz 공개 필름",
     posterAlt: "FourFeetz 오리지널 캐릭터 HARU의 첫 여정",
     badge: "FourFeetz 공개 제작 사례",
