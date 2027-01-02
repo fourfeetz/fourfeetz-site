@@ -1,32 +1,23 @@
 import Link from "next/link";
-import { ArrowRight, Heart, MapPin, Calculator, ClipboardCheck } from "lucide-react";
+import { ArrowRight, ClipboardCheck, MapPin, PawPrint } from "lucide-react";
 
+// Supplement the existing homepage's Pet Life section, without replacing the studio hero.
 export default function PetLifeHomeHero({language}:{language:"ko"|"en"}){
  const ko=language==="ko", prefix=ko?"/ko":"";
- return <section className="border-b border-[#d8e3d6] bg-[#edf4ed] px-5 py-10 sm:px-8 lg:py-16">
-  <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.15fr_.85fr]">
-   <div>
-    <p className="text-xs font-black uppercase tracking-[.22em] text-[#42654b]">FOURFEETZ · PET LIFE</p>
-    <h1 className="mt-4 max-w-3xl break-keep text-4xl font-black leading-[1.14] tracking-tight text-[#223b2a] sm:text-5xl lg:text-6xl">{ko?<>우리 아이의 반려생활,<br/>필요한 정보를 한곳에.</>:<>Life with your pet,<br/>made a little easier.</>}</h1>
-    <p className="mt-5 max-w-2xl text-base leading-8 text-[#536656] sm:text-lg">{ko?"병원·호텔·지원사업부터 양육비와 돌봄 준비까지. 반려동물과 가족의 상황에 맞는 정보를 찾아 비교하고 준비하세요.":"Find, compare and plan for your pet’s everyday care, local facilities, benefits, costs and life-stage needs."}</p>
-    <div className="mt-6 flex flex-wrap gap-3">
-      <Link className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#286142] px-6 py-3 font-black text-white shadow-md hover:bg-[#1c4932] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#286142]" href={prefix+"/pet-life/guide"}>{ko?"1분 맞춤 안내 시작":"Start your 1-minute guide"} <ArrowRight className="size-5" aria-hidden="true"/></Link>
-      <Link className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#a6bdac] bg-white px-5 py-3 font-bold text-[#285340]" href={prefix+"/pet-life"}>{ko?"전체 정보 보기":"Explore all information"}</Link>
-    </div>
-    <p className="mt-4 text-sm font-semibold text-[#536656]">{ko?"무료 · 로그인 불필요 · 한국어 / English":"Free · no sign-in · Korean / English"}</p>
-   </div>
-   <div className="rounded-[2rem] border border-[#cadccf] bg-white p-5 shadow-lg shadow-[#294733]/5 sm:p-7">
-    <p className="text-xs font-black tracking-[.16em] text-[#50745a]">{ko?"어떤 도움이 필요하세요?":"WHAT DO YOU NEED TODAY?"}</p>
-    <Link href={prefix+"/pet-life/emergency-vets"} className="mt-4 flex min-h-16 items-center gap-3 rounded-2xl border border-[#e3bfb6] bg-[#fff5f0] p-4 font-black text-[#923b31] hover:bg-[#fbe8e2]"><Heart className="size-6 shrink-0" aria-hidden="true"/><span>{ko?"응급·야간·주말 병원 바로 찾기":"Find urgent or after-hours veterinary care"}</span><ArrowRight className="ml-auto size-5 shrink-0" aria-hidden="true"/></Link>
-    <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-      {[
-        {icon:MapPin,path:"/pet-life/facilities",title:ko?"근처 시설 찾기":"Find pet facilities",sub:ko?"호텔·카페·훈련소":"Boarding, cafes, training"},
-        {icon:Calculator,path:"/tools/pet-monthly-budget-calculator",title:ko?"양육비 계산":"Plan pet costs",sub:ko?"월간·연간 예상 지출":"Monthly and annual costs"},
-        {icon:ClipboardCheck,path:"/pet-life/benefits",title:ko?"혜택·지원사업":"Find pet benefits",sub:ko?"공식 공고 확인":"Official notices"},
-        {icon:ClipboardCheck,path:"/pet-life/life-checklist",title:ko?"생애별 준비":"Life-stage checklist",sub:ko?"입양부터 노령기까지":"Adoption to senior care"}
-      ].map(({icon:Icon,path,title,sub})=><Link key={path} href={prefix+path} className="flex items-start gap-3 rounded-xl border border-[#dce6d9] bg-[#f8faf7] p-3 text-[#294733] hover:border-[#7b987e]"><Icon className="mt-1 size-5 shrink-0" aria-hidden="true"/><div><p className="font-black">{title}</p><p className="mt-1 text-xs leading-5 text-[#536656]">{sub}</p></div></Link>)}
-    </div>
-   </div>
+ return <div className="mt-6 grid gap-5 rounded-3xl border border-[#c8dbcb] bg-white p-5 shadow-sm sm:p-7 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
+  <div>
+   <p className="text-xs font-black uppercase tracking-[.18em] text-[#42654b]">{ko?"NEW · 무료 맞춤 안내":"NEW · FREE PERSONALIZED GUIDE"}</p>
+   <h3 className="mt-2 break-keep text-2xl font-black leading-tight tracking-tight text-[#223b2a] sm:text-3xl">{ko?"우리 아이에게 맞는 반려생활 정보, 1분이면 충분해요.":"Find the right information for your pet in one minute."}</h3>
+   <p className="mt-3 max-w-xl text-sm leading-7 text-[#536656]">{ko?"지역과 반려동물의 종류·생애 단계·필요한 도움을 선택해 시설, 혜택, 비용 계산 도구와 돌봄 체크리스트를 만나보세요.":"Choose your location, pet type, life stage and needs to discover facilities, benefits, budget tools and care checklists."}</p>
+   <Link className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#286142] px-6 py-3 font-black text-white shadow-sm hover:bg-[#1c4932] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#286142]" href={prefix+"/pet-life/guide"}>{ko?"1분 맞춤 안내 시작":"Start your 1-minute guide"} <ArrowRight className="size-5" aria-hidden="true"/></Link>
+   <p className="mt-3 text-xs font-semibold text-[#536656]">{ko?"무료 · 로그인 불필요 · 입력값 저장 없음":"Free · no sign-in · profile inputs not saved"}</p>
   </div>
- </section>;
+  <ol className="grid gap-2 rounded-2xl bg-[#f1f6ee] p-4 sm:grid-cols-3 lg:grid-cols-1">
+   {[
+    {icon:MapPin,title:ko?"01 · 사는 지역":"01 · Your location",text:ko?"국가·도시 선택":"Choose country and city"},
+    {icon:PawPrint,title:ko?"02 · 우리 아이 정보":"02 · Your pet",text:ko?"종류·생애 단계·예산":"Type, life stage, budget"},
+    {icon:ClipboardCheck,title:ko?"03 · 맞춤 정보 확인":"03 · Explore next steps",text:ko?"무료 도구와 필요한 자료":"Free tools and relevant resources"}
+   ].map(({icon:Icon,title,text})=><li key={title} className="flex items-center gap-3 rounded-xl border border-[#dce6d9] bg-white p-3 text-[#294733]"><Icon aria-hidden="true" className="size-5 shrink-0"/><div><p className="text-sm font-black">{title}</p><p className="mt-1 text-xs leading-5 text-[#536656]">{text}</p></div></li>)}
+  </ol>
+ </div>;
 }
