@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const haruVideoSrc = "/images/works/haru-first-journey/haru-home-optimized.mp4";
-const haruPosterSrc = "/images/works/haru-first-journey/haru-home-poster.webp";
+const haruPosterSrc = "/images/works/haru-first-journey/haru-home-opening.webp";
 const mutePreferenceKey = "fourfeetz-hero-muted";
 
 type HeroVideoLocale = "en" | "ko";
