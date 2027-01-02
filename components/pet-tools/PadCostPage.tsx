@@ -24,11 +24,6 @@ export default function PadCostPage({language}:{language:Lang}){
           {(ko?["같은 사용 공간과 패드 크기를 비교합니다. 50×40cm와 76×60cm는 같은 한 장이라도 사용 목적이 다릅니다.","흡수량이나 두께는 제조사가 제시한 조건과 직접 확인한 사용량을 구분하세요. 낮은 장당 가격이 실제 교체 횟수 감소를 보장하지 않습니다.","한 팩당 배송비가 아니라 총 주문 기준 배송비라면 해당 비용을 실제 구매 조건에 맞게 배분해 입력하세요.","패드가 찢어지거나 씹고 삼키는 행동이 있으면 접근을 제한하고, 제품의 안전 안내를 확인하세요."]:["Compare pads suitable for the same toilet area. A small and large pad are not interchangeable merely because both count as one.","Distinguish manufacturer specifications from observed usage. A low unit price does not guarantee fewer changes.","If shipping is charged per order rather than pack, allocate it according to the actual basket conditions.","Keep torn pads away from animals that chew or swallow materials and follow product safety instructions."]).map(t=><li key={t} className="border-b border-[#e8e9e4] pb-3 last:border-0">{t}</li>)}
         </ul>
       </section>
-      <section className="mt-8 rounded-3xl bg-[#e9f3ea] p-6 sm:p-8">
-        <h2 className="text-2xl font-black">{ko?"실제 상품을 비교하며 사용해 보세요":"Use with actual product listings"}</h2>
-        <p className="mt-3 leading-7 text-[#52655a]">{ko?"포피츠 추천 용품 페이지의 제품 상세에서 최신 가격과 옵션을 확인한 뒤 위 계산기에 직접 넣어 보세요. 이는 판매사가 공개한 가격·구성의 비교 방법이며 특정 제품의 직접 사용 후기나 의학적 권고가 아닙니다.":"Check each retailer's current price and options in FourFeetz Pet Picks before entering them. This is a price comparison method, not a hands-on product review or a medical recommendation."}</p>
-        <Link href={prefix+"/store/pet-picks"} className="mt-5 inline-flex rounded-xl bg-[#17623d] px-5 py-3 font-bold text-white">{ko?"추천 용품과 구매 전 확인사항 보기":"View pet supplies and buying checks"} →</Link>
-      </section>
     </div>
   </main>;
 }

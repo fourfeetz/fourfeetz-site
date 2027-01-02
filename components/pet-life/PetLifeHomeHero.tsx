@@ -10,7 +10,7 @@ export default function PetLifeHomeHero({language}:{language:"ko"|"en"}){
    <h3 className="mt-2 break-keep text-2xl font-black leading-tight tracking-tight text-[#223b2a] sm:text-3xl">{ko?"우리 아이에게 맞는 반려생활 정보, 1분이면 충분해요.":"Find the right information for your pet in one minute."}</h3>
    <p className="mt-3 max-w-xl text-sm leading-7 text-[#536656]">{ko?"지역과 반려동물의 종류·생애 단계·필요한 도움을 선택해 시설, 혜택, 비용 계산 도구와 돌봄 체크리스트를 만나보세요.":"Choose your location, pet type, life stage and needs to discover facilities, benefits, budget tools and care checklists."}</p>
    <Link className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#286142] px-6 py-3 font-black text-white shadow-sm hover:bg-[#1c4932] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#286142]" href={prefix+"/pet-life/guide"}>{ko?"1분 맞춤 안내 시작":"Start your 1-minute guide"} <ArrowRight className="size-5" aria-hidden="true"/></Link>
-   <p className="mt-3 text-xs font-semibold text-[#536656]">{ko?"무료 · 로그인 불필요 · 입력값 저장 없음":"Free · no sign-in · profile inputs not saved"}</p>
+   <p className="mt-3 text-xs font-semibold text-[#536656]">{ko?"무료 · 로그인 불필요 · 브라우저 내 안내":"Free · no sign-in · in-browser guidance"}</p>
   </div>
   <ol className="grid gap-2 rounded-2xl bg-[#f1f6ee] p-4 sm:grid-cols-3 lg:grid-cols-1">
    {[

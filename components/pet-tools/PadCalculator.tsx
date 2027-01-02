@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import PetToolNextSteps from "./PetToolNextSteps";
 import {calculatePadCost, type Pack} from "@/lib/pet-tools/padCost";
 import type {Lang} from "@/lib/content/mediaStudies";
 
@@ -53,6 +54,7 @@ export default function PadCalculator({language}:{language:Lang}){
         ].map(([label,x,y])=><tr key={label} className="border-t border-[#e2e9e3]"><th scope="row" className="p-3 font-semibold">{label}</th><td className="p-3">{x}</td><td className="p-3">{y}</td></tr>)}</tbody></table></div>
         <p className="mt-3 text-xs leading-6 text-[#51675b]">{ko?"기존 재고가 없고 팩마다 동일한 배송비·할인 조건을 적용한다고 가정한 계산입니다. 묶음 주문 할인, 무료배송 조건은 실제 주문 화면을 확인하세요.":"Assumes no existing stock and the same shipping and discount per pack. Check actual basket discounts and free-shipping conditions."}</p></>:<p className="rounded-xl bg-[#fdf0df] p-4 text-sm text-[#643a24]">{ko?"빈 칸 없이 올바른 숫자를 입력하세요. 총액은 음수가 될 수 없으며 매수·일수는 양의 정수여야 합니다.":"Enter valid numbers in all fields. Total cost cannot be negative; counts and days must be positive integers."}</p>}
     </div>
+    {ra&&rb && <PetToolNextSteps kind="pad" language={language} koreanShoppingAvailable={currency==="krw"}/>}
     <button type="button" onClick={()=>reset(currency)} className="mt-5 rounded-xl border border-[#92b6a0] px-5 py-3 text-sm font-bold text-[#2c6044]">{ko?"예시값 초기화":"Reset sample inputs"}</button>
   </div>;
 }

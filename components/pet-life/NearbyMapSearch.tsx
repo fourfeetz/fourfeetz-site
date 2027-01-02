@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useGuideTransfer } from "@/components/pet-life/useGuideTransfer";
+import { transferMapArea, type GuideTransfer } from "@/lib/pet-life/guideTransfer";
 import {googleMap,naverMap,kakaoMap} from "@/lib/pet-life/emergencyVets";
 type Lang="ko"|"en";
 type Category="all"|"vet"|"funeral"|"facility";
@@ -21,6 +23,8 @@ export default function NearbyMapSearch({language,category="all"}:{language:Lang
  const [choice,setChoice]=useState<string>(choices[0].id);
  const [area,setArea]=useState("");
  const [scope,setScope]=useState<"korea"|"world">(ko?"korea":"world");
+ const applyGuide=useCallback((data:GuideTransfer)=>{setScope(data.country==="kr"?"korea":"world");setArea(transferMapArea(data));},[setScope,setArea]);
+ useGuideTransfer(category==="vet"?"emergency":category==="facility"?"facilities":category==="funeral"?"funerals":null,applyGuide);
  const item=choices.find(q=>q.id===choice)??choices[0];
  const place=area.trim();
  const googleQuery=item.en+(place?" in "+place:" near me");

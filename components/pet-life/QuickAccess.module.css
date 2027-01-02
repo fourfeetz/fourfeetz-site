@@ -124,3 +124,15 @@
   .rail { display: none !important; }
   .pageArea { padding-left: 0; }
 }
+
+/* Keep the left-side shortcut accessible without covering the middle of mobile content. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .pageArea { padding-left: 2.75rem; }
+}
+@media (max-width: 767px) {
+  .pageArea { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+  .rail { top: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+  .toggle { min-height: 2.75rem; width: 2.75rem; border-radius: 0 0.75rem 0.75rem 0; }
+  .toggle svg { width: 1.15rem; height: 1.15rem; }
+  .panel { top: auto; bottom: 0; max-height: min(58dvh, 25rem); }
+}

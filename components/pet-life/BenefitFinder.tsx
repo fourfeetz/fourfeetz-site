@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useGuideTransfer } from "@/components/pet-life/useGuideTransfer";
+import { directoryCountry, type GuideTransfer } from "@/lib/pet-life/guideTransfer";
 
 type Lang = "ko" | "en";
 type Text = Record<Lang, string>;
@@ -417,7 +419,9 @@ export default function BenefitFinder({ language }: { language: Lang }) {
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<Saved>(empty);
   const [persistFailed, setPersistFailed] = useState(false);
-  useEffect(() => { setToday(seoulDate()); setSaved(readSaved()); }, []);
+  useEffect(() => { const timer=window.setTimeout(()=>{setToday(seoulDate());setSaved(readSaved());},0); return ()=>window.clearTimeout(timer); }, []);
+  const applyGuide=useCallback((data:GuideTransfer)=>{setCountry(directoryCountry(data.country));setRegion("all");setQuery(data.area);},[]);
+  useGuideTransfer("benefits",applyGuide);
   const toggle = (field: keyof Saved, value: string) => {
     const next = { ...saved, [field]: saved[field].includes(value) ? saved[field].filter(x => x !== value) : [...saved[field], value] };
     setSaved(next);

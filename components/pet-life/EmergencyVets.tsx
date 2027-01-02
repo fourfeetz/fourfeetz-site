@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { useGuideTransfer } from "@/components/pet-life/useGuideTransfer";
+import type { GuideTransfer } from "@/lib/pet-life/guideTransfer";
 import DecisionWorksheet from "@/components/pet-life/DecisionWorksheet";
 import InternationalVets from "@/components/pet-life/InternationalVets";
 import NearbyMapSearch from "@/components/pet-life/NearbyMapSearch";
@@ -203,6 +205,8 @@ export default function EmergencyVets({language}:{language:Lang}){
  const [query,setQuery]=useState("");
  const [specialty,setSpecialty]=useState("all");
  const [selected,setSelected]=useState<string[]>([]);
+ const applyGuide=useCallback((data:GuideTransfer)=>{if(data.country==="kr"){setQuery(data.area);setMode("night");}},[]);
+ useGuideTransfer("emergency",applyGuide);
  const list=filterVets(region,mode,query).filter(v=>specialty==="all"||specialties[v.id]?.tags.includes(specialty));
  const compare=vetListings.filter(v=>selected.includes(v.id));
  const unknown=ko?"공개 자료 미확인 · 전화 확인":"Not documented; call to confirm";
