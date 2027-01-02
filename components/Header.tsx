@@ -12,7 +12,7 @@ import { toEnglishPath, toKoreanPath } from "@/lib/localization";
 import { useLanguage } from "@/components/LanguageProvider";
 import SearchModal from "@/components/SearchModal";
 import AddShortcut from "@/components/AddShortcut";
-import { petLifeSections } from "@/lib/pet-life/sections";
+import { petLifeSections, petLifeGuide } from "@/lib/pet-life/sections";
 
 export default function Header() {
   const { lang, t } = useLanguage();
@@ -91,6 +91,7 @@ export default function Header() {
   const lifeToggleLabel = lang === "ko" ? "반려생활 정보 하위 메뉴" : "Pet Life Info submenu";
   const lifeItems = [
     ...petLifeSections.map(section => ({href: lifeHref + "/" + section.slug, label: lang === "ko" ? section.ko : section.en})),
+    {href: lifeHref + "/" + petLifeGuide.slug, label: lang === "ko" ? petLifeGuide.ko : petLifeGuide.en},
     {href: lifePrefix + "/tools", label: lang === "ko" ? "무료 도구" : "Free Tools"},
   ];
   const lifeIsActive = isActive(lifeHref) || isActive(lifePrefix + "/tools");

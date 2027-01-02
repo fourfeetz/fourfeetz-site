@@ -1,6 +1,6 @@
 import Link from "next/link";
 import NearbyMapSearch from "@/components/pet-life/NearbyMapSearch";
-import { petLifeSections } from "@/lib/pet-life/sections";
+import { petLifeSections, petLifeGuide } from "@/lib/pet-life/sections";
 
 type Lang = "ko" | "en";
 
@@ -49,6 +49,7 @@ export default function PetLifeHub({language}:{language:Lang}){
         <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-6xl">{ko?"포피츠 반려생활 정보센터":"FourFeetz Pet Life Center"}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-[#536656]">{ko?"반려동물과 함께 살아가는 데 필요한 시설과 정보를 한곳에서 찾으세요. 응급·장례·여가시설을 지도에서 검색하고, 우리 동네의 지원사업과 서비스 요금, 생애별 체크리스트도 비교할 수 있습니다.":"Discover local pet services worldwide through maps, compare selected Korean facility listings and service prices, find support programs and keep track of life-stage preparations."}</p>
         <div className="mt-6 rounded-2xl border border-[#d8e3d6] bg-white p-5 text-sm leading-7"><h2 className="text-xl font-black">{ko?"지도에서 찾고, 포피츠에서 결정하세요":"Find on a map. Decide with FourFeetz."}</h2><p className="mt-2">{ko?"병원은 진료 분야·공개 진료비, 장례식장은 체중별 기본 비용, 호텔·카페·훈련소는 이용 조건과 요금을 비교합니다. 국내외 117개 시설의 선별 자료를 확인하세요. 전 세계 업체도 직접 확인한 조건과 견적을 무료 선택표에 기록해 비교할 수 있습니다.":"Compare clinic specialties and published fees, funeral base prices by weight, and boarding, activity and training rates. Explore 117 selected facility listings across six countries. Use the free decision sheet to compare confirmed details of providers anywhere."}</p></div>
+        <Link href={prefix+"/pet-life/guide"} className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#b7cdbb] bg-white p-5 text-[#285340] hover:border-[#547b5d]"><div><h2 className="text-xl font-black">{ko?"어디서 시작해야 할까요? 1분 맞춤 안내":"Not sure where to begin? Take the one-minute guide"}</h2><p className="mt-2 text-sm leading-6">{ko?"지역과 반려동물의 상황에 맞는 시설·도구·체크리스트를 연결합니다.":"Find relevant facilities, tools and checklists for your own circumstances."}</p></div><span className="rounded-full bg-[#286142] px-4 py-3 text-sm font-black text-white">{ko?"무료로 시작":"Start free"} →</span></Link>
         <ServiceCards language={language}/>
         <p className="mt-5 text-xs leading-6 text-[#677968]">{ko?"국내 업체와 미국·영국·캐나다·호주·일본의 선별 시설·지원사업 자료를 제공하며, 해외 업체의 공개 요금은 현지 통화로 표시합니다. 전 세계 지도 검색도 함께 제공합니다. 각 페이지의 출처와 확인일을 참고하고 실제 신청·예약 전 해당 기관 또는 업체에 최종 확인하세요.":"Selected directories and benefits cover Korea, the US, UK, Canada, Australia and Japan. Overseas published fees use local currency, and worldwide map results open on the map provider. Check each source and verification date, and confirm current conditions with the provider before applying or booking."}</p>
       </div>
@@ -73,7 +74,7 @@ export function PetLifeNav({language,current}:{language:Lang;current:string}){
   return <nav aria-label={ko?"반려생활 센터 메뉴":"Pet Life Center navigation"} className="border-b border-[#d9e4d7] bg-[#f1f6ee] px-5 py-3 sm:px-8">
     <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 text-sm">
       <Link href={prefix+"/pet-life"} className="rounded-full px-3 py-2 font-black text-[#375740] hover:bg-white">{ko?"← 반려생활 전체":"← Pet Life Center"}</Link>
-      {petLifeSections.map(s=><Link key={s.slug} href={prefix+"/pet-life/"+s.slug} aria-current={s.slug===current?"page":undefined} className={s.slug===current?"rounded-full bg-[#356146] px-3 py-2 font-bold text-white":"rounded-full bg-white px-3 py-2 font-semibold text-[#3b6046] hover:underline"}>{ko?s.ko:s.en}</Link>)}
+      {[...petLifeSections,petLifeGuide].map(s=><Link key={s.slug} href={prefix+"/pet-life/"+s.slug} aria-current={s.slug===current?"page":undefined} className={s.slug===current?"rounded-full bg-[#356146] px-3 py-2 font-bold text-white":"rounded-full bg-white px-3 py-2 font-semibold text-[#3b6046] hover:underline"}>{ko?s.ko:s.en}</Link>)}
     </div>
   </nav>;
 }
