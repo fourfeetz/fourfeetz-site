@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PetLifeHomeHero from "@/components/pet-life/PetLifeHomeHero";
 import NearbyMapSearch from "@/components/pet-life/NearbyMapSearch";
 import { petLifeSections, petLifeGuide } from "@/lib/pet-life/sections";
 
@@ -22,6 +23,7 @@ export function PetLifeEntry({language}:{language:Lang}){
         </div>
         <Link href={prefix+"/pet-life"} className="rounded-full border border-[#97b19a] bg-white px-5 py-3 text-sm font-black text-[#264c35] hover:bg-[#e4eee1]">{ko?"반려생활 센터 전체 보기":"Open Pet Life Center"} →</Link>
       </div>
+      <PetLifeHomeHero language={language}/>
       <ServiceCards language={language}/>
     </div>
   </section>;
